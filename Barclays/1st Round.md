@@ -110,100 +110,76 @@
 
 ---
 
+# 🎯 Summary Insight
+
+* **Linux operations and security patching:** explain change control, risk assessment, phased rollout, validation and rollback.
+* **Kernel troubleshooting:** know how to boot the previous kernel, inspect logs, verify `/boot`, and rebuild initramfs when required.
+* **AWS networking:** be clear about public/private subnet placement, NAT Gateway, stateful Security Groups, stateless NACLs and route tables.
+* **High availability and ALB:** explain multi-AZ traffic flow, target health, cross-zone balancing, access logs and sticky sessions.
+* **Terraform:** focus on reusable modules, environment-specific configuration, isolated remote state and controlled production applies.
+* **Scripting:** use real examples and measured savings. Do not claim production automation or numerical savings that you cannot explain.
+* **Kubernetes:** distinguish a successful manifest deployment from a healthy application, and know the complete `kubectl` troubleshooting sequence.
+
 # Answers
 
-## 1. Introduction / Profile
 
-### 1. Please introduce yourself and describe your current role, day-to-day responsibilities and projects.
+# 1. Please introduce yourself and describe your current role, day-to-day responsibilities and projects.
 
-#### Answer
+### Answer
 
-I have over 6 years of IT experience, mainly in Linux system administration, cloud infrastructure support and production operations.
+Sure. I’m a Cloud and Infrastructure Engineer with over five years of experience in IT infrastructure, Linux administration and cloud operations. I started with infrastructure and Linux operations, and gradually expanded my work towards AWS DevOps and Site Reliability Engineering, with a focus on automation, application deployments, production support and reliability.
 
-Currently, I am working as a Cloud Support Engineer / System Engineer with Tata Consultancy Services, supporting an enterprise SAP engagement. My day-to-day responsibilities include:
+Currently, I’m working with Tata Consultancy Services as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My current project is a cloud-native banking application built around Java Spring Boot microservices and deployed on AWS EKS. The platform supports customer authentication, accounts, payments, card transactions, loans, statements and fraud detection.
 
-* Handling production incidents, service requests and change activities through the ITSM process.
-* Managing Linux servers across RHEL, SUSE, CentOS and Ubuntu environments.
-* Performing user and group administration, access management, file-system checks, LVM activities and permission troubleshooting.
-* Supporting OS package updates and security patching, including pre-checks, maintenance activities and post-patch validation.
-* Monitoring server health and application dependencies using tools such as Nagios and Grafana.
-* Investigating CPU, memory, disk, service and connectivity-related issues and coordinating with application, database and network teams.
-* Supporting infrastructure changes and working with virtualised and cloud environments such as VMware and GCP, while building further hands-on experience with AWS.
+From the infrastructure and DevOps side, I support AWS and Linux operations, Kubernetes workloads, application deployments, CI/CD workflows and infrastructure changes through Terraform and CloudFormation. I also work with Docker and Helm for application packaging and Kubernetes deployment support. For monitoring and troubleshooting, I use tools such as CloudWatch, Prometheus and Grafana, along with centralised log-search tools such as Splunk and Kibana.
 
-I hold RHCSA and Azure Fundamentals certifications, and I have also cleared the AWS Solutions Architect – Associate certification. My focus is on reliable infrastructure operations, automation, cloud platforms and production troubleshooting.
+My day-to-day work includes reviewing application and infrastructure health, investigating deployment or pod issues, supporting approved infrastructure changes, working on incidents and coordinating with development and QA teams. In a banking environment, I pay particular attention to service availability and transaction-related behaviour, not just whether the infrastructure is running.
 
-### 2. You graduated in Mechanical Engineering. How did you move from Mechanical Engineering into IT?
+I hold RHCSA, Azure Fundamentals and AWS Solutions Architect – Associate certifications. I’m now looking to continue growing in cloud DevOps and SRE, especially around automation, platform reliability and production operations.
 
-#### Answer
+# 2. You graduated in Mechanical Engineering. How did you move from Mechanical Engineering into IT?
 
-I completed my Mechanical Engineering degree in 2019. During my final year and after graduation, I became interested in IT because I enjoyed troubleshooting, logical problem-solving and working with technology.
+### Answer
 
-I started learning Linux and basic system administration, and gradually built my knowledge through practical labs and certification preparation. I completed RHCSA, which gave me a strong foundation in Linux, users, permissions, storage, services and troubleshooting.
+I completed my Bachelor of Engineering in Mechanical Engineering from the University of Mumbai in 2019. After graduation, I decided to build my career in IT, so I focused on developing a strong foundation in Linux and system administration.
 
-I then got an opportunity to start my IT career with TCS. I learned through real production support work, incidents, changes and day-to-day infrastructure activities. Over time, I expanded into cloud and DevOps-related technologies.
+I prepared for and completed the RHCSA certification, which helped me understand Linux administration, users and permissions, storage, services and troubleshooting. I joined Tata Consultancy Services in April 2021 and gained practical experience through infrastructure and production operations.
 
-So, my move was a planned transition based on continuous learning and practical experience, rather than a sudden change.
+As my experience grew, I expanded into cloud infrastructure, AWS, automation, CI/CD, Docker and Kubernetes. So the transition happened through structured learning followed by hands-on work, and I have continued building on that foundation.
 
-### 3. Have you completed an AWS certification, or are you preparing for the AWS Solutions Architect certification?
+# 3. Have you completed an AWS certification, or are you preparing for the AWS Solutions Architect certification?
 
-#### Answer
+### Answer
 
-Yes. I have cleared the **AWS Certified Solutions Architect – Associate** certification on **21 November 2026**.
+Yes. I have cleared the **AWS Certified Solutions Architect – Associate (SAA-C03)** exam on **21 November 2026**.
 
-During the preparation, I covered core AWS services and architecture concepts such as VPC, subnets, route tables, Security Groups, Network ACLs, EC2, EBS, S3, load balancing, Auto Scaling, IAM, high availability, backup and disaster recovery.
+During my preparation, I covered AWS architecture and services including VPC, subnets, route tables, Security Groups, Network ACLs, EC2, EBS, S3, load balancing, Auto Scaling, IAM, high availability, backup and disaster recovery. I’m now concentrating on strengthening the practical side by implementing and troubleshooting these services in hands-on environments.
 
-I am now focusing on applying these concepts through hands-on implementation and real-world architecture scenarios.
+# 4. How did you manage monthly security patching across a large commercial banking server estate of around 8,000 servers?
 
----
+### Answer
 
-## 2. Linux Security Patching / Vulnerability Response
+For an estate of that size, patching has to be controlled, prioritised and completed in waves. It would not be safe to patch all servers together because applications have different availability requirements, dependencies and maintenance windows.
 
-### 4. How did you manage monthly security patching across a large commercial banking server estate of around 8,000 servers?
+My approach is to first validate the inventory and classify servers by operating system, environment, application owner, business criticality and internet exposure. Then I review the security advisory, identify the affected packages, assess severity and exploitability, check whether a reboot is required, and review known compatibility issues.
 
-#### Answer
+I coordinate the change with the application and infrastructure owners. The change record should include the server scope, implementation steps, expected impact, validation checks, rollback or recovery plan, maintenance window and required approvals.
 
-For an estate of that size, patching has to be handled as a controlled, wave-based process. We cannot patch every server at the same time because different applications have different availability, dependency and business requirements.
+I would start with a small pilot group, review the result, and then move through non-production and production waves. For clustered or load-balanced servers, I would patch one node at a time and verify that the remaining nodes can carry the traffic before proceeding.
 
-My approach is:
-
-### Step 1: Inventory and classification
-
-First, I make sure the server inventory is accurate. I group servers by:
-
-* Operating system and version, such as RHEL or SUSE.
-* Production, UAT, test and development environments.
-* Business application and application owner.
-* Criticality, internet exposure and whether the server is part of a cluster or load-balanced group.
-
-### Step 2: Review and assess patches
-
-I review the vendor security advisories and vulnerability details. I check the severity, affected package or kernel, whether the server is actually vulnerable, and whether a reboot is required.
-
-I also check application compatibility, known patch issues and dependencies before scheduling the change.
-
-### Step 3: Plan the change
-
-I raise or update the change record with the server list, patch details, impact, implementation steps, validation plan, rollback plan, outage requirement and approvals. I coordinate the maintenance window with the application and infrastructure owners.
-
-### Step 4: Execute in waves
-
-I start with a small pilot group, validate the result, and then move to non-production and production waves. For clustered or load-balanced systems, I patch one node at a time, confirm the remaining capacity, and continue only after the node is healthy.
-
-Typical package commands depend on the operating system and approved patching process. For example:
+For example, the package commands depend on the RHEL release and approved repository process:
 
 ```bash
-# RHEL-based systems
+# RHEL 8/9 (use the approved repository and patching policy)
 sudo dnf check-update
 sudo dnf update --security
 
-# SUSE systems
+# SUSE
 sudo zypper refresh
 sudo zypper patch
 ```
 
-### Step 5: Validate and report
-
-After patching, I check the running kernel, package status, services, application health and monitoring alerts. For example:
+After patching, I would validate the installed and running kernel, failed services, filesystems and application health:
 
 ```bash
 uname -r
@@ -212,13 +188,11 @@ systemctl --failed
 df -h
 ```
 
-I update the change record and patch-compliance report. Any failed or deferred server is recorded with an owner, reason, compensating control and target date.
+I would update the patch-compliance tracker with completed, failed, pending and exception servers, along with an owner and target date. My own contribution should be described accurately as the servers and activities I handled within the wider team; I would not claim that I personally owned all 8,000 servers end to end.
 
-The important point is controlled execution, clear ownership, phased rollout and evidence of post-patch validation. The overall estate size should not be confused with the number of servers personally patched by one engineer; I would clearly explain my own responsibility within the team.
+# 5. How would you plan and execute an urgent P1 vulnerability response affecting 100 critical servers, including 30 internet-facing servers, while leading a team of engineers?
 
-### 5. How would you plan and execute an urgent P1 vulnerability response affecting 100 critical servers, including 30 internet-facing servers, while leading a team of engineers?
-
-#### Answer
+### Answer
 
 I would treat this as an emergency security incident and take ownership of coordination. My first priority would be to reduce exposure without creating an uncontrolled outage.
 
@@ -253,9 +227,9 @@ We would verify package versions, running kernel where applicable, service healt
 
 I would not push all 100 servers at once. I would keep a named owner, rollback plan and clear go/no-go decision for every wave.
 
-### 6. How would you avoid downtime during the urgent patching exercise, and what would you do if downtime or an exception were required?
+# 6. How would you avoid downtime during the urgent patching exercise, and what would you do if downtime or an exception were required?
 
-#### Answer
+### Answer
 
 To avoid downtime, I would first check whether the application has redundancy. If it has multiple nodes behind a load balancer, I would patch one node at a time.
 
@@ -275,9 +249,9 @@ If downtime is unavoidable, I would document the business impact, obtain the req
 
 If a server cannot be patched safely, I would not silently skip it. I would record the exception, obtain risk acceptance from the authorised owner, apply compensating controls, assign a remediation owner and set a target date.
 
-### 7. What would you do if the P1 vulnerability response fell outside the normal patching or maintenance window?
+# 7. What would you do if the P1 vulnerability response fell outside the normal patching or maintenance window?
 
-#### Answer
+### Answer
 
 I would not wait for the next monthly patching window when an actively exploitable P1 vulnerability creates an immediate business risk.
 
@@ -295,11 +269,10 @@ The key is to balance the risk of leaving the vulnerability open against the ope
 
 ---
 
-## 3. Linux Kernel Troubleshooting
 
-### 8. A RHEL server fails to boot after a kernel update. How would you investigate and recover it?
+# 8. A RHEL server fails to boot after a kernel update. How would you investigate and recover it?
 
-#### Answer
+### Answer
 
 First, I would confirm the exact failure from the VM or hardware console. I would check whether it is a kernel panic, an initramfs issue, a missing root device, a GRUB issue or a filesystem problem.
 
@@ -318,16 +291,17 @@ sudo grubby --default-kernel
 
 ### Step 2: Check the failed boot
 
-I would review the previous boot logs and system errors:
+I would check whether journald retained logs from the failed boot, then review the previous boot and current recovery environment:
 
 ```bash
+sudo journalctl --list-boots
 sudo journalctl -b -1 -p err
 sudo journalctl -b -1
 sudo dmesg -T | tail -100
 systemctl --failed
 ```
 
-I would look for storage-driver issues, missing modules, filesystem errors, boot-space problems or service failures.
+The `journalctl -b -1` commands are useful when persistent journaling captured the failed boot. If those logs are unavailable, I would use the VM or hardware console and RHEL rescue environment to inspect the boot failure. I would look for storage-driver or initramfs issues, missing modules, filesystem errors, boot-space problems and service failures.
 
 ### Step 3: Check initramfs and boot files
 
@@ -351,9 +325,9 @@ If the GRUB configuration itself is damaged, I would regenerate it using the cor
 
 I would set the known-good kernel as the default if needed, reboot in a controlled window, and confirm the server boots correctly. Then I would check filesystems, services, application health and monitoring. I would keep the failed kernel details for root-cause analysis and raise a vendor or platform support case if required.
 
-### 9. What pre-checks would you perform before applying a kernel update to reduce the chance of a boot failure?
+# 9. What pre-checks would you perform before applying a kernel update to reduce the chance of a boot failure?
 
-#### Answer
+### Answer
 
 Before a kernel update, I would check the server's health, boot configuration, storage and recovery readiness.
 
@@ -396,11 +370,10 @@ Finally, I would have an approved change, maintenance window, validation checkli
 
 ---
 
-## 4. AWS Networking / Three-Tier Architecture
 
-### 10. What do you understand by a three-tier architecture?
+# 10. What do you understand by a three-tier architecture?
 
-#### Answer
+### Answer
 
 A three-tier architecture separates an application into three logical layers so that each layer has a clear responsibility.
 
@@ -410,9 +383,9 @@ A three-tier architecture separates an application into three logical layers so 
 
 The main benefits are separation of responsibilities, better security, independent scaling, easier maintenance and improved availability. The tiers communicate only through required network paths and ports.
 
-### 11. For a three-tier application with a web tier, middleware tier such as JBoss, Tomcat or Apache, and a database tier, which components would you place in public subnets and which in private subnets?
+# 11. For a three-tier application with a web tier, middleware tier such as JBoss, Tomcat or Apache, and a database tier, which components would you place in public subnets and which in private subnets?
 
-#### Answer
+### Answer
 
 I would expose only the entry point that needs to receive traffic from the internet. I would not give the application or database servers public IP addresses unnecessarily.
 
@@ -426,9 +399,9 @@ For example, internet users connect to the ALB on HTTPS 443. The ALB forwards tr
 
 The exact placement of a separate web tier can vary by design, but the principle is to keep compute and data tiers private and expose only the controlled load-balancing entry point.
 
-### 12. The middleware tier is in a private subnet but needs regular internet access to download updates. How would you configure that access?
+# 12. The middleware tier is in a private subnet but needs regular internet access to download updates. How would you configure that access?
 
-#### Answer
+### Answer
 
 I would use a **public NAT Gateway** for outbound internet access.
 
@@ -444,9 +417,9 @@ The middleware server initiates the connection through the NAT Gateway. The inte
 
 For production systems, I would also consider private repositories, a proxy or controlled egress so that servers do not have unrestricted internet access.
 
-### 13. Would you change the Security Group for outbound access?
+# 13. Would you change the Security Group for outbound access?
 
-#### Answer
+### Answer
 
 Yes, I would review the outbound rules and apply the organisation's least-privilege policy.
 
@@ -456,9 +429,9 @@ I would also check the inbound rules. The middleware should accept application t
 
 Security Groups do not filter traffic by DNS name directly. For destination-based controls, I would use suitable CIDR ranges, managed prefix lists, a proxy or an egress firewall according to the network design.
 
-### 14. How is return traffic handled for that outbound connection?
+# 14. How is return traffic handled for that outbound connection?
 
-#### Answer
+### Answer
 
 Security Groups are **stateful**. When the middleware instance initiates an allowed outbound connection, the Security Group automatically allows the response traffic for that established connection. I do not need to add a separate inbound Security Group rule just for the return packets.
 
@@ -466,9 +439,9 @@ The NAT Gateway also maintains connection tracking and translates the private so
 
 I would still check the Network ACL because it is stateless. It must allow the outbound request and the inbound response on the required ephemeral destination ports.
 
-### 15. What role do Network ACLs play in this design?
+# 15. What role do Network ACLs play in this design?
 
-#### Answer
+### Answer
 
 A Network ACL is a subnet-level traffic filter. It controls inbound and outbound traffic using allow and deny rules.
 
@@ -476,20 +449,20 @@ The important difference is that a Network ACL is **stateless**. If I allow an o
 
 I would use the NACL as an additional subnet boundary control, while using Security Groups for more specific instance-level rules. I would avoid overly restrictive NACL rules that accidentally block return traffic.
 
-### 16. Can a NAT Gateway be placed in a private subnet?
+# 16. Can a NAT Gateway be placed in a private subnet?
 
-#### Answer
+### Answer
 
 There are two NAT Gateway connectivity types, so I would distinguish between them.
 
 * A **public NAT Gateway** is placed in a public subnet and uses an Elastic IP address to provide internet access to instances in private subnets. Its subnet route table must have a route to the Internet Gateway.
-* A **private NAT Gateway** can be created in a subnet for private connectivity between VPCs or between a VPC and an on-premises network through a Transit Gateway or Virtual Private Gateway. It is not used to provide direct internet access.
+* A **private NAT Gateway** can be placed in a private subnet for private connectivity between VPCs or between a VPC and an on-premises network through a Transit Gateway or Virtual Private Gateway. It does not provide direct internet access.
 
 So, for the usual requirement of allowing a private middleware server to download updates from the internet, I would use a public NAT Gateway in a public subnet.
 
-### 17. What is the basic difference between Security Groups, Network ACLs and route tables?
+# 17. What is the basic difference between Security Groups, Network ACLs and route tables?
 
-#### Answer
+### Answer
 
 | Component | Applied at | Stateful? | Main purpose |
 |---|---|---|---|
@@ -501,11 +474,10 @@ For example, a route table may send private-subnet internet-bound traffic to a N
 
 ---
 
-## 5. AWS High Availability / Load Balancing
 
-### 18. If you had to design a highly available AWS application, what mandatory checks would you include? Walk through the architecture and traffic flow.
+# 18. If you had to design a highly available AWS application, what mandatory checks would you include? Walk through the architecture and traffic flow.
 
-#### Answer
+### Answer
 
 I would design the application across at least two Availability Zones so that a failure in one zone does not take down the complete application.
 
@@ -549,9 +521,9 @@ For outbound updates, I would use NAT Gateways in the public subnets, ideally on
 
 I would also test an Availability Zone or instance failure instead of assuming the architecture is highly available just because it has multiple subnets.
 
-### 19. What types of load balancing have you studied? Have you heard of cross-zone load balancing, and how would you configure it?
+# 19. What types of load balancing have you studied? Have you heard of cross-zone load balancing, and how would you configure it?
 
-#### Answer
+### Answer
 
 In AWS, the main Elastic Load Balancing types are:
 
@@ -564,9 +536,9 @@ Cross-zone load balancing means a load balancer node in one Availability Zone ca
 
 For an ALB, cross-zone load balancing is enabled at the load-balancer level by default and cannot be disabled there, although a target group can override the setting. For an NLB, it is disabled by default at the load-balancer level and can be enabled through load-balancer attributes or configured at the target-group level.
 
-### 20. What is the purpose of cross-zone load balancing, and what problem does it solve when targets are unevenly distributed across Availability Zones?
+# 20. What is the purpose of cross-zone load balancing, and what problem does it solve when targets are unevenly distributed across Availability Zones?
 
-#### Answer
+### Answer
 
 Cross-zone load balancing helps distribute traffic across targets in all enabled Availability Zones instead of restricting each load balancer node to targets in its own zone.
 
@@ -576,15 +548,15 @@ For example, suppose:
 * AZ-B has 1 target.
 * AZ-C has 1 target.
 
-Without cross-zone balancing, a load balancer node in AZ-A sends traffic only to the 4 targets in AZ-A, while nodes in AZ-B and AZ-C have only one local target each. The workload per target can become uneven.
+If cross-zone balancing is disabled for the target group, a load balancer node in AZ-A sends traffic only to the 4 targets in AZ-A, while nodes in AZ-B and AZ-C have only one local target each. The workload per target can become uneven.
 
 With cross-zone balancing enabled, nodes can send traffic to all 6 healthy targets. This gives the load balancer more flexibility to distribute requests across the available capacity.
 
 It does not replace proper capacity planning. I would still maintain enough healthy targets in each Availability Zone so the application can tolerate a zone failure.
 
-### 21. Would cross-zone load balancing be needed if there were three targets in each of three Availability Zones? What target distribution would make it useful?
+# 21. Would cross-zone load balancing be needed if there were three targets in each of three Availability Zones? What target distribution would make it useful?
 
-#### Answer
+### Answer
 
 If there are three healthy targets in each of three Availability Zones, the distribution is already balanced: 3, 3 and 3. Cross-zone balancing provides less additional benefit for correcting an uneven target count in that situation.
 
@@ -592,39 +564,33 @@ It becomes more useful when the target count is uneven, for example 5 targets in
 
 For an ALB, cross-zone balancing is on at the load-balancer level by default. The target-group attribute can override that behaviour. For an NLB, it is off by default at the load-balancer level unless enabled.
 
-### 22. Where would you configure cross-zone load balancing?
+# 22. Where would you configure cross-zone load balancing?
 
-#### Answer
+### Answer
 
 It depends on the load balancer type.
 
-**For an ALB:** cross-zone balancing is enabled at the load-balancer level by default. I would check the target group's **Attributes** tab because the target-group setting can override the load-balancer setting.
-
-**For an NLB:** I can enable it under the load balancer's **Attributes** tab, or configure the target-group attribute. The target group can inherit the load-balancer setting or explicitly override it.
-
-Example AWS CLI commands:
+For an **Application Load Balancer**, cross-zone load balancing is enabled at the load-balancer level by default and cannot be disabled there. I would check the target group's **Attributes** tab because the target-group setting can override the default. If I need to explicitly enable it on a target group, I can use:
 
 ```bash
-# Enable cross-zone at the load-balancer level
-aws elbv2 modify-load-balancer-attributes \
-  --load-balancer-arn <load-balancer-arn> \
-  --attributes Key=load_balancing.cross_zone.enabled,Value=true
-
-# Configure cross-zone at the target-group level
 aws elbv2 modify-target-group-attributes \
   --target-group-arn <target-group-arn> \
   --attributes Key=load_balancing.cross_zone.enabled,Value=true
 ```
 
-I would verify the effective target-group behaviour after the change, rather than checking only the load-balancer-level setting.
+For a **Network Load Balancer**, I can configure cross-zone load balancing in the load balancer's **Attributes** tab, or override it at the target-group level. To enable it at the NLB level:
 
----
+```bash
+aws elbv2 modify-load-balancer-attributes \
+  --load-balancer-arn <load-balancer-arn> \
+  --attributes Key=load_balancing.cross_zone.enabled,Value=true
+```
 
-## 6. ALB Troubleshooting / Application Sessions
+I would then verify the effective target-group setting. For ALB, I would not try to change the load-balancer-level setting; I would use the target-group attribute when an override is required.
 
-### 23. How would you troubleshoot an unhealthy target behind an Application Load Balancer?
+# 23. How would you troubleshoot an unhealthy target behind an Application Load Balancer?
 
-#### Answer
+### Answer
 
 I would first identify why the ALB health check is failing, rather than immediately restarting the EC2 instance.
 
@@ -665,9 +631,9 @@ curl -v http://localhost:<port>/<health-path>
 
 Finally, I would fix the actual cause, confirm the target becomes healthy, and check application traffic and logs after recovery.
 
-### 24. Five EC2 instances sit behind an ALB. Some users intermittently cannot use one application feature while the rest of the application remains accessible. How would you investigate?
+# 24. Five EC2 instances sit behind an ALB. Some users intermittently cannot use one application feature while the rest of the application remains accessible. How would you investigate?
 
-#### Answer
+### Answer
 
 Since the rest of the application is working, I would first investigate the feature-specific request path and whether the issue is isolated to particular users or backend instances.
 
@@ -683,9 +649,9 @@ My approach would be:
 
 The aim is to correlate the user's failed request with the exact backend target and dependency, not to assume that the whole application or the ALB is down.
 
-### 25. Why would a general internet or connectivity problem be less likely if other application features continue to work?
+# 25. Why would a general internet or connectivity problem be less likely if other application features continue to work?
 
-#### Answer
+### Answer
 
 If the same user can load the application and use other features, the basic DNS resolution, internet path, TLS connection and at least part of the application path are working.
 
@@ -693,9 +659,9 @@ That makes a complete internet or connectivity outage less likely. I would focus
 
 However, I would not completely rule out networking. A feature may use a different API, port, downstream service or network path, so I would still verify that specific request path.
 
-### 26. What would you inspect when the issue affects only one feature and only some users?
+# 26. What would you inspect when the issue affects only one feature and only some users?
 
-#### Answer
+### Answer
 
 I would compare a successful request and a failed request from the same time period.
 
@@ -712,37 +678,35 @@ I would inspect:
 
 I would use the request ID to trace the call from the ALB through the application and to the downstream dependency.
 
-### 27. Assume you identify a faulty EC2 instance, deregister it, drain traffic, perform maintenance, register it again and confirm the target is healthy. The same users report the same issue again. What would you investigate next?
+# 27. Assume you identify a faulty EC2 instance, deregister it, drain traffic, perform maintenance, register it again and confirm the target is healthy. The same users report the same issue again. What would you investigate next?
 
-#### Answer
+### Answer
 
-At this point, I would not assume the EC2 instance was the root cause. I would investigate whether the same users are being routed back to the same target, and whether the issue is related to user session or application data.
+I would not assume that the EC2 instance was the only root cause just because the target is healthy. A load-balancer health check usually proves that a configured health endpoint is responding; it does not prove that every application feature works correctly.
 
-I would check:
+I would compare the same users’ successful and failed requests and check:
 
-1. Whether ALB stickiness is enabled and what cookie duration is configured.
-2. Whether affected users carry an existing load-balancer or application session cookie.
-3. The ALB access logs to confirm the target instance that handled their requests before and after maintenance.
-4. Whether the same user-specific session, cache entry, database record or feature flag is causing the failure.
-5. Whether the same application configuration or software defect exists on more than one instance.
+* Which target instance handled each request, using ALB access logs and request timestamps.
+* Whether the affected feature depends on local session data, cache, files or instance-specific configuration.
+* Whether sticky sessions are enabled and what cookie is being used.
+* Whether the issue follows the user session, the target instance, or a particular database record / downstream dependency.
+* Whether the feature-specific health check is too shallow and should validate a deeper dependency.
 
-I would correlate the user's request ID, cookie/session behaviour and target instance before changing more infrastructure.
+I would also test the feature against each target through an approved path and compare application logs, configuration and release versions. The next step is to prove whether this is target-specific, session-specific or application/data-related before changing infrastructure again.
 
-### 28. What might have changed for those users during the short period between the application working and the issue recurring?
+# 28. What might have changed for those users during the short period between the application working and the issue recurring?
 
-#### Answer
+### Answer
 
-One possibility is that the user's session or load-balancer stickiness changed during that period.
+One possibility is that the users were temporarily routed to another EC2 instance while the faulty target was deregistered, so the feature worked on that instance. When the original target was registered again, the routing or session state may have changed.
 
-For example, while the faulty target was deregistered, the ALB sent the user's request to another healthy instance and the feature started working. After the original target was registered again, the user's sticky-session cookie could cause later requests to be sent back to that target, or a new stickiness cookie could be issued.
+I would check the target IDs in the ALB access logs and inspect the user's load-balancer and application session cookies. The user may have re-authenticated, started a new session, had a cookie expire, or received a new stickiness mapping.
 
-I would confirm this using the ALB access logs, target instance IDs and browser/session behaviour. I would also check whether the user re-authenticated, the session expired, or the application loaded a new session or cache entry during that time.
+There is an important detail with ALB stickiness: if a request arrives while the previous target is deregistered or unhealthy, ALB selects a healthy target and updates the stickiness mapping. So I would not simply assume that the browser automatically returns to the old target. I would verify the actual request sequence, target IDs and cookie behaviour. If the issue follows the user even when the target changes, I would investigate application session data, permissions, cache or user-specific records.
 
-The important point is to prove the routing and session behaviour with logs, not to assume that stickiness is definitely the cause.
+# 29. What are sticky sessions?
 
-### 29. What are sticky sessions?
-
-#### Answer
+### Answer
 
 Sticky sessions, also called session affinity, allow a load balancer to send a user's requests to the same registered target for a configured period.
 
@@ -750,9 +714,9 @@ For an Application Load Balancer, cookie-based stickiness can be configured on t
 
 For example, if a user is initially routed to EC2 instance 2, subsequent requests from that user can continue to go to instance 2 while the stickiness remains valid and the target is available.
 
-### 30. What are the benefits and disadvantages of sticky sessions?
+# 30. What are the benefits and disadvantages of sticky sessions?
 
-#### Answer
+### Answer
 
 **Benefits:**
 
@@ -771,13 +735,12 @@ My preferred design is to keep the application stateless where possible and stor
 
 ---
 
-## 7. Terraform / Infrastructure as Code
 
-### 31. You have hands-on Terraform experience across more than ten environments. How is your implementation designed to support those environments?
+# 31. You have hands-on Terraform experience across more than ten environments. How is your implementation designed to support those environments?
 
-#### Answer
+### Answer
 
-I would avoid maintaining a completely separate copy of the same Terraform code for every environment. I use reusable modules for common infrastructure and keep environment-specific configuration separate.
+The key is to keep the Terraform code reusable and separate it from environment-specific values. I would not maintain a completely different copy of the same infrastructure code for every environment.
 
 A typical structure is:
 
@@ -796,29 +759,39 @@ terraform/
     └── prod/
 ```
 
-Each environment has its own root configuration, variable values and state location. The same module can be reused with different CIDR ranges, instance sizes, tags, account IDs and scaling values.
+The modules contain the reusable resource logic. Each environment has its own root configuration, variable values and isolated state. The same module can be called with different CIDR ranges, instance types, tags, account details and scaling values.
 
-For AWS, I would use a remote S3 backend with a separate state key for each environment, bucket versioning and state locking. I would use IAM roles or the CI/CD platform's federated identity rather than hard-coded access keys.
+For AWS, I would store state remotely in S3, use a separate state key for each environment, enable bucket versioning and S3 lock-file state locking with `use_lockfile = true`, and restrict access through IAM roles. A backend configuration would look like this:
 
-The pipeline would run `terraform fmt`, `terraform validate` and `terraform plan`. Production apply would require an authorised approval. I would pin provider and module versions, review plans before applying, and restrict production access.
+```hcl
+terraform {
+  backend "s3" {
+    bucket       = "<state-bucket>"
+    key          = "<environment>/<application>/terraform.tfstate"
+    region       = "<aws-region>"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+```
 
-For strict production or account separation, I prefer separate state and environment root configurations rather than relying only on a workspace name to separate everything.
+The pipeline should run `terraform fmt`, `terraform validate` and `terraform plan`. A production apply should follow the organisation's approval process. I would also pin provider and module versions and review every plan before applying it.
 
-### 32. What reusable Terraform modules do you have, and how do you handle environment separation?
+I would clearly explain which environments I personally supported and how the same module and state-separation pattern was reused, rather than overstating my ownership of the full estate.
 
-#### Answer
+# 32. What reusable Terraform modules do you have, and how do you handle environment separation?
 
-Reusable modules are independent building blocks that create a particular infrastructure component and expose inputs and outputs.
+### Answer
 
-Examples of modules I would commonly maintain are:
+The reusable modules I would structure around common AWS components are:
 
-* **VPC module:** VPC, public/private subnets, route tables and Internet/NAT Gateway associations.
-* **Security Group module:** reusable ingress and egress rules for application tiers.
-* **EC2 module:** instance configuration, AMI, instance type, IAM profile, volumes and tags.
+* **VPC module:** VPC, public and private subnets, route tables and gateway associations.
+* **Security Group module:** reusable inbound and outbound rules for the web, application and database tiers.
+* **EC2 module:** AMI, instance type, IAM instance profile, storage and tags.
 * **ALB module:** load balancer, listeners, target groups and health checks.
-* **S3 module:** bucket configuration, encryption, versioning and access controls.
+* **S3 module:** bucket creation, encryption, versioning and access controls.
 
-Environment-specific values are passed through variables or `.tfvars` files. I keep each environment's state separate, use separate AWS accounts or roles where required, and apply stricter approval and access controls to production.
+Environment-specific values are passed through variables or `.tfvars` files. I keep state isolated per environment, preferably with separate state keys and, where required, separate AWS accounts and IAM roles. Production access and applies have stricter approvals than lower environments.
 
 For example:
 
@@ -828,36 +801,33 @@ terraform workspace show
 terraform plan -var-file=prod.tfvars
 ```
 
-The exact backend configuration is selected for that environment. I also review the plan to make sure that a change intended for UAT is not pointing to production state or production resources.
+Before applying, I review the plan and confirm that the backend, AWS account and variable file all point to the intended environment. I would describe only the modules I have personally built or maintained as hands-on experience; the list above is the standard reusable design.
 
----
+# 33. Have you personally used scripting or Python? Give one or two examples. What was done manually before, what did you automate, and how much effort did it save?
 
-## 8. Python / Shell Scripting
+### Answer
 
-### 33. Have you personally used scripting or Python? Give one or two examples. What was done manually before, what did you automate, and how much effort did it save?
+Yes. I have used Bash and Python for Linux administration and repetitive operational tasks. The purpose is to reduce repeated manual checks and make the output consistent.
 
-#### Answer
+**Example 1: Linux server health checks using Bash**
 
-Yes. I use Linux shell commands regularly, and I use shell scripting for repetitive administration and validation tasks. I have also worked with Python for small automation and log-processing tasks.
-
-**Example 1: Linux server health checks using Shell**
-
-Earlier, an engineer might log in to each server and run the same checks for filesystem usage, memory, uptime and service status. A shell script can run those checks against a server list and create one consolidated report.
+Instead of logging in to each server and running the same commands manually, a script can read a server list and collect hostname, uptime, memory, filesystem and failed-service information:
 
 ```bash
 #!/bin/bash
 
 while read -r host; do
   echo "===== $host ====="
-  ssh "$host" 'hostname; uptime; free -h; df -h; systemctl --failed'
+  ssh -o ConnectTimeout=5 "$host" \
+    'hostname; uptime; free -h; df -h; systemctl --failed'
 done < servers.txt
 ```
 
-This reduces repetitive logins and makes it easier to identify which servers need attention. In production, I would add SSH timeout handling, error logging, controlled concurrency and secure key management.
+In a production version, I would add proper error handling, timeouts, secure key management, logging and controlled parallel execution.
 
-**Example 2: Log filtering using Python**
+**Example 2: Filtering application errors using Python**
 
-Instead of opening a large log file manually and searching line by line, a Python script can filter error messages and write them to a separate report.
+For a large log file, instead of opening it and searching manually, Python can read it line by line and write matching error entries to a separate report:
 
 ```python
 from pathlib import Path
@@ -867,25 +837,22 @@ output_file = Path("error_summary.log")
 
 try:
     with log_file.open("r", encoding="utf-8", errors="replace") as source:
-        errors = [line for line in source if "ERROR" in line.upper()]
-
-    output_file.write_text("".join(errors), encoding="utf-8")
-    print(f"Found {len(errors)} error lines. Report: {output_file}")
+        with output_file.open("w", encoding="utf-8") as output:
+            for line in source:
+                if "ERROR" in line.upper():
+                    output.write(line)
+    print(f"Error report created: {output_file}")
 except FileNotFoundError:
     print(f"Log file not found: {log_file}")
 except OSError as exc:
     print(f"File operation failed: {exc}")
 ```
 
-The benefit is that the same check can be repeated consistently and the output is easier to review. For effort saved, I would use an actual before-and-after measurement from the task rather than quote an invented percentage. For example, if a manual check takes 10 minutes on each of 20 servers, that is 200 minutes of repeated work; the script's runtime and review time can then be compared with that baseline.
+The benefit is that the same operation can be repeated consistently and the engineer gets one report instead of checking files manually. I would calculate the saving as **(manual time per server × number of servers) − (script runtime + output-review time)**. I would not quote an invented percentage or number of hours; I would give a measured result only if I had recorded the before-and-after timings.
 
----
+# 34. Jenkins reports a successful deployment, but the newly deployed Kubernetes Pods enter CrashLoopBackOff. What would you do?
 
-## 9. Kubernetes / Deployment Troubleshooting
-
-### 34. Jenkins reports a successful deployment, but the newly deployed Kubernetes Pods enter CrashLoopBackOff. What would you do?
-
-#### Answer
+### Answer
 
 A successful Jenkins deployment does not always mean the application is healthy. It may mean Kubernetes accepted the deployment manifest and updated the Deployment, but the container can still fail when it starts.
 
@@ -901,9 +868,9 @@ I would troubleshoot from the Pod level:
 
 I would confirm recovery by checking that the Pods remain Ready, restart counts stop increasing, the Service has healthy endpoints and the application smoke test succeeds.
 
-### 35. Which command would you use to identify the affected Pod?
+# 35. Which command would you use to identify the affected Pod?
 
-#### Answer
+### Answer
 
 I would list Pods in the application namespace and check their status, restart count and node:
 
@@ -919,9 +886,9 @@ kubectl get pods -n <namespace> | grep -E 'CrashLoopBackOff|Error|Pending'
 
 I would then note the exact Pod name and container name before checking logs and events.
 
-### 36. How would you inspect the current and previous container logs?
+# 36. How would you inspect the current and previous container logs?
 
-#### Answer
+### Answer
 
 For the current container logs:
 
@@ -937,9 +904,9 @@ kubectl logs <pod-name> -n <namespace> -c <container-name> --previous --tail=200
 
 If the Pod has multiple containers, I specify the container name using `-c`. I look for application startup errors, missing configuration, authentication failures, connection errors, port binding issues and stack traces.
 
-### 37. How would you inspect Pod events and describe output, and what complete command sequence would you run?
+# 37. How would you inspect Pod events and describe output, and what complete command sequence would you run?
 
-#### Answer
+### Answer
 
 I would run the commands in this order. I would replace the namespace, Deployment and Pod placeholders with the actual values.
 
@@ -968,7 +935,7 @@ kubectl get events -n <namespace> \
 
 # 7. Check ReplicaSets and Service endpoints
 kubectl get rs -n <namespace>
-kubectl get svc,endpoints -n <namespace>
+kubectl get svc,endpoints,endpointslices -n <namespace>
 ```
 
 In the `describe` output and events, I would look for `OOMKilled`, `BackOff`, failed liveness or readiness probes, image pull errors, missing Secrets or ConfigMaps, volume mount problems and scheduling failures.
@@ -984,18 +951,10 @@ kubectl rollout status deployment/<deployment-name> -n <namespace>
 
 ---
 
-# Summary Insight
-
-* **Linux operations and security patching:** explain change control, risk assessment, phased rollout, validation and rollback.
-* **Kernel troubleshooting:** know how to boot the previous kernel, inspect logs, verify `/boot`, and rebuild initramfs when required.
-* **AWS networking:** be clear about public/private subnet placement, NAT Gateway, stateful Security Groups, stateless NACLs and route tables.
-* **High availability and ALB:** explain multi-AZ traffic flow, target health, cross-zone balancing, access logs and sticky sessions.
-* **Terraform:** focus on reusable modules, environment-specific configuration, isolated remote state and controlled production applies.
-* **Scripting:** use real examples and measured savings. Do not claim production automation or numerical savings that you cannot explain.
-* **Kubernetes:** distinguish a successful manifest deployment from a healthy application, and know the complete `kubectl` troubleshooting sequence.
-
-## Reference Links
+# Reference Links
 
 * [AWS NAT Gateways](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html)
-* [AWS Application Load Balancer target group attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html)* [AWS Network Load Balancer cross-zone settings](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html)
+* [AWS Application Load Balancer target group attributes and cross-zone settings](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html)
+* [AWS Application Load Balancer sticky sessions](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#sticky-sessions)
+* [AWS Network Load Balancer cross-zone settings](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html)
 * [Terraform S3 backend and state locking](https://developer.hashicorp.com/terraform/language/backend/s3)
