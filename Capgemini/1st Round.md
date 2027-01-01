@@ -1181,13 +1181,9 @@ The `except` block catches and handles an exception raised inside the correspond
 For example:
 
 ```python
-try:  # Start a block that may report an error.
-    with open("data.txt", "r") as file:  # Open the file or resource safely.
-        content = file.read()  # Set or process this value.
-except FileNotFoundError:  # Handle the error safely.
-    print("The file does not exist")  # Display the result.
-except PermissionError:  # Handle the error safely.
-    print("The script does not have permission to read the file")  # Display the result.
+with open("data.txt", "r") as file:  # Open the text file.
+    content = file.read()  # Read the file content.
+    print(content)  # Display the content.
 ```
 
 Here, the script handles two expected errors separately instead of terminating with an unhandled exception.
