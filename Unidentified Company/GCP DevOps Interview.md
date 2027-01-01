@@ -75,9 +75,9 @@ It gives application teams a standard way to create and operate projects without
 
 **Suggested answer:**
 
-"Google Cloud has a hierarchy of Organization, Folders and Projects. The Organization is the top-level root for the company. Folders group projects by business unit, team or environment. Projects contain actual cloud resources such as Compute Engine VMs, GKE clusters and Cloud Storage buckets.
+"Google Cloud has a hierarchy of Organization, Folders and Projects. The Organization is the top-level root for the company. Folders group projects by business unit, team or environment. Projects contain cloud resources such as Compute Engine VMs, GKE clusters and Cloud Storage buckets.
 
-I use the hierarchy to manage access and policies centrally. For example, security rules can be applied at the organization or folder level and inherited by child resources. Project-level roles can then give an application team access only to the project they manage."
+I understand how this hierarchy can be used to manage access and policies centrally. For example, security rules can be applied at the organization or folder level and inherited by child resources. Project-level roles can then give an application team access only to the project they manage."
 
 **Hierarchy:**
 
@@ -118,9 +118,9 @@ The exact structure depends on the organization's trust boundaries, regulatory n
 
 **Suggested answer:**
 
-"I grant access through IAM by assigning the required role to a user or, preferably, a Google Group at the project level. I follow least privilege and use predefined roles where possible instead of basic Owner or Editor roles.
+"I would grant access through IAM by assigning the required role to a user or, preferably, a Google Group at the project level. I would follow least privilege and use predefined roles where possible instead of basic Owner or Editor roles.
 
-For example, developers who only need to deploy application resources should receive the specific deployment permissions required, not project-wide Owner access. I also review inherited permissions from folders and the organization because a project policy may not show the full effective access by itself."
+For example, developers who only need to deploy application resources should receive the specific deployment permissions required, not project-wide Owner access. I would also review inherited permissions from folders and the organization because a project policy may not show the full effective access by itself."
 
 **Typical process:**
 1. Identify the person or group and the task they need to perform.
@@ -171,9 +171,9 @@ This allows the networking team to maintain central control while application te
 
 **Suggested answer:**
 
-"Yes. A Google Cloud VPC network is a global resource, and its subnets are regional resources. I can create one VPC network and add subnets in different regions, such as one subnet in asia-south1 and another in europe-west1.
+"Yes. A Google Cloud VPC network is a global resource, and its subnets are regional resources. The design can use one VPC network with subnets in different regions, such as one subnet in asia-south1 and another in europe-west1.
 
-Resources in the connected regions can use the same VPC network, subject to routing, firewall rules and IP planning. This is different from AWS, where a VPC is regional."
+Resources in those regions can use the same VPC network, subject to routing, firewall rules and IP planning. This is different from AWS, where a VPC is regional."
 
 **Important distinction:**
 - GCP VPC network: global.
