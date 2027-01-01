@@ -563,21 +563,15 @@ It depends on the load balancer type.
 For an **Application Load Balancer**, cross-zone load balancing is enabled at the load-balancer level by default and cannot be disabled there. I would check the target group's **Attributes** tab because the target-group setting can override the default. If I need to explicitly enable it on a target group, I can use:
 
 ```bash
-aws elbv2 modify-target-group-attributes \
-# Continue this command on the next line.
-  --target-group-arn <target-group-arn> \
-  # Continue this command on the next line.
-  --attributes Key=load_balancing.cross_zone.enabled,Value=true  # Set a value used by the script.
+# Turn on cross-zone load balancing for the target group.
+aws elbv2 modify-target-group-attributes --target-group-arn <target-group-arn> --attributes Key=load_balancing.cross_zone.enabled,Value=true
 ```
 
 For a **Network Load Balancer**, I can configure cross-zone load balancing in the load balancer's **Attributes** tab, or override it at the target-group level. To enable it at the NLB level:
 
 ```bash
-aws elbv2 modify-load-balancer-attributes \
-# Continue this command on the next line.
-  --load-balancer-arn <load-balancer-arn> \
-  # Continue this command on the next line.
-  --attributes Key=load_balancing.cross_zone.enabled,Value=true  # Set a value used by the script.
+# Turn on cross-zone load balancing for the load balancer.
+aws elbv2 modify-load-balancer-attributes --load-balancer-arn <load-balancer-arn> --attributes Key=load_balancing.cross_zone.enabled,Value=true
 ```
 
 I would then verify the effective target-group setting. For ALB, I would not try to change the load-balancer-level setting; I would use the target-group attribute when an override is required.
@@ -593,9 +587,8 @@ I would first identify why the ALB health check is failing, rather than immediat
 In the EC2 console, I would open **Target Groups → Targets** and check the target's health status and reason code. I can also use:
 
 ```bash
-aws elbv2 describe-target-health \
-# Continue this command on the next line.
-  --target-group-arn <target-group-arn>  # Run this step.
+# Check the health of targets in the target group.
+aws elbv2 describe-target-health --target-group-arn <target-group-arn>
 ```
 
 ### Step 2: Verify the health-check configuration
@@ -824,22 +817,10 @@ done < servers.txt  # Run this step.
 For a large log file, Python can read it line by line and write matching error entries to a separate report:
 
 ```python
-from pathlib import Path  # Import the item needed below.
-
-log_file = Path("application.log")  # Set or process this value.
-output_file = Path("error_summary.log")  # Set or process this value.
-
-try:  # Start a block that may report an error.
-    with log_file.open("r", encoding="utf-8", errors="replace") as source:  # Open the file or resource safely.
-        with output_file.open("w", encoding="utf-8") as output:  # Open the file or resource safely.
-            for line in source:  # Repeat this step for each item.
-                if "ERROR" in line.upper():  # Check this condition.
-                    output.write(line)  # Set or process this value.
-    print(f"Error report created: {output_file}")  # Display the result.
-except FileNotFoundError:  # Handle the error safely.
-    print(f"Log file not found: {log_file}")  # Display the result.
-except OSError as exc:  # Handle the error safely.
-    print(f"File operation failed: {exc}")  # Display the result.
+with open("application.log", "r") as log_file:  # Open the application log.
+    for line in log_file:  # Read one line at a time.
+        if "ERROR" in line:  # Check whether this line has an error.
+            print(line.strip())  # Print the error line.
 ```
 
 These examples show the type of repeatable task that can be automated. I would explain the actual manual process, the checks, output and validation from a script I really wrote. I would calculate the effort saved using measured before-and-after timings and would not invent a percentage or number of hours.
@@ -905,34 +886,24 @@ If the Pod has multiple containers, I specify the container name using `-c`. I l
 I would run the commands in this order. I would replace the namespace, Deployment and Pod placeholders with the actual values.
 
 ```bash
-# 1. Check the Deployment and rollout
-kubectl get deployment -n <namespace>  # Run a Kubernetes command.
-kubectl rollout status deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
+# Check the Deployment and rollout.
+kubectl get deployment -n <namespace>
+kubectl rollout status deployment/<deployment-name> -n <namespace>
 
-# 2. Identify Pods and restart counts
-kubectl get pods -n <namespace> -o wide  # Run a Kubernetes command.
+# Find Pods and restart counts.
+kubectl get pods -n <namespace>
 
-# 3. Inspect the affected Pod in detail
-kubectl describe pod <pod-name> -n <namespace>  # Run a Kubernetes command.
+# Inspect one Pod and its events.
+kubectl describe pod <pod-name> -n <namespace>
 
-# 4. Check the current container logs
-kubectl logs <pod-name> -n <namespace> \
-# Continue this command on the next line.
-  -c <container-name> --tail=200  # Set a value used by the script.
+# Read the current container logs.
+kubectl logs <pod-name> -n <namespace> --tail=100
 
-# 5. Check logs from the previous crashed container
-kubectl logs <pod-name> -n <namespace> \
-# Continue this command on the next line.
-  -c <container-name> --previous --tail=200  # Set a value used by the script.
+# Read the previous crashed container logs.
+kubectl logs <pod-name> -n <namespace> --previous
 
-# 6. Review namespace events in time order
-kubectl get events -n <namespace> \
-# Continue this command on the next line.
-  --sort-by='.metadata.creationTimestamp'  # Set a value used by the script.
-
-# 7. Check ReplicaSets and Service endpoints
-kubectl get rs -n <namespace>  # Run a Kubernetes command.
-kubectl get svc,endpoints,endpointslices -n <namespace>  # Run a Kubernetes command.
+# Check recent namespace events.
+kubectl get events -n <namespace>
 ```
 
 In the `describe` output and events, I would look for `OOMKilled`, `BackOff`, failed liveness or readiness probes, image pull errors, missing Secrets or ConfigMaps, volume mount problems and scheduling failures.
