@@ -106,7 +106,7 @@ My approach is:
 3. **Investigate:** Check recent deployments or changes, application logs, metrics, Kubernetes events, infrastructure health and dependent services.
 4. **Coordinate:** In a major incident, involve the incident lead and the relevant application, database, network or security teams. Keep updates clear and regular.
 5. **Restore safely:** Apply the approved mitigation, such as rollback, scaling or traffic redirection, depending on the confirmed cause.
-6. **Validate:** Confirm that the application is healthy and that the actual business flow is working. For banking transactions, I would also verify pending or uncertain transaction states rather than assuming that an HTTP error means the transaction failed.
+6. **Validate:** Confirm that the application is healthy and that the actual business flow is working. For business-critical transactions, I would also verify pending or uncertain transaction states rather than assuming that an HTTP error means the transaction failed.
 7. **Close the loop:** Record the timeline, root cause, resolution and preventive actions in the incident record or post-incident review.
 
 The priority during a major incident is to reduce customer impact and restore service safely. Root-cause analysis and permanent corrective actions follow once the service is stable.
