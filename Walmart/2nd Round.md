@@ -54,7 +54,7 @@
 4. You are currently in your notice period. What is the reason?
 5. How many days have you completed in your notice period?
 
-### 2. TCS / SAP Day-to-Day Work / Automation
+### 2. TCS Day-to-Day Work / Automation
 6. Briefly describe your day-to-day tasks at TCS/SAP. What types of tickets do you receive, and what does your work look like?
 7. Describe a recent automation you completed. What steps did you take, and what was the outcome?
 8. What exactly did you create in that automation?
@@ -115,15 +115,15 @@ Yes, this is my second round. Ram conducted my first round.
 
 ### Answer
 
-Yes, that's correct. I am working with Tata Consultancy Services, and I support the SAP client environment.
+My current employer is Tata Consultancy Services, and my role is AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume I am using does not name the client, so I would confirm that client detail separately rather than add an unverified detail to my profile.
+
+*The question is preserved as asked; do not confirm the SAP client based on this resume alone.*
 
 # 3. Is TCS your first company?
 
 ### Answer
 
-Yes, TCS is the first company in my professional experience. I joined TCS in April 2021.
-
-*Confirm this answer before using it. The resume shows TCS from April 2021, but does not independently list earlier employment.*
+My current resume lists Tata Consultancy Services from April 2021 to the present. It does not provide a complete earlier-employment history, so I would confirm my full work history before giving a yes-or-no answer about whether TCS was my first company.
 
 # 4. You are currently in your notice period. What is the reason?
 
@@ -135,85 +135,47 @@ I decided to resign because I want to move towards a role with a stronger focus 
 
 ### Answer
 
-My official notice period is 90 days. I have completed approximately two months, and around one month is remaining.
-
-*Give the exact number of days only after checking your resignation date and HR status.*
+I am currently serving my notice period, and my latest resume states that approximately one month remains. I can confirm the exact number of completed days and my final working date from the formal HR record.
 
 # 6. Briefly describe your day-to-day tasks at TCS/SAP. What types of tickets do you receive, and what does your work look like?
 
 ### Answer
 
-My day-to-day work mainly involves infrastructure and production operations. We receive three common types of tickets:
+My day-to-day work is focused on AWS DevOps and cloud infrastructure operations. I support AWS infrastructure provisioning and operations, including compute, networking, identity and storage services. I work with Terraform and CloudFormation for infrastructure changes, and support application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD. I also support Docker and Kubernetes deployments with Helm, monitor infrastructure and applications with CloudWatch, Prometheus, Grafana and Nagios, and use Bash, Python and cron for system-administration automation.
 
-1. **Incident tickets:** Something is not working, such as a server issue, application connectivity problem, high disk usage or service outage.
-2. **Service requests:** User access, new user or group creation, permission changes, filesystem requests or other standard operational requests.
-3. **Change requests:** Planned activities such as patching, server changes, configuration updates, storage expansion or deployments.
+From an operations perspective, I handle infrastructure incidents, service requests and change tickets through ServiceNow and JIRA. I review the impact and priority, check system and application health, investigate logs and monitoring data, carry out approved actions, coordinate with Development and QA when needed, and record the validation result before closing the ticket.
 
-I first check the ticket priority and impact. Then I validate the issue, check server or application health, review logs and monitoring, and perform the approved action. If another team owns the issue, I share the findings and coordinate with them.
-
-My regular work also includes Linux administration, filesystem and LVM checks, user and permission management, package and patch support, AWS infrastructure operations, monitoring and deployment support. I update the ticket with the action taken and validation result before closure.
+*This answer describes the responsibilities listed in the current resume; it does not assume a named client or project.*
 
 # 7. Describe a recent automation you completed. What steps did you take, and what was the outcome?
 
 ### Answer
 
-I have worked with Bash and Python for system administration automation. One simple example you can use **only if it matches work you actually completed** is a disk-usage report for application log folders.
-
-My steps would be:
-
-1. Identify the log folders that need monitoring.
-2. Check which files are consuming more space.
-3. Read the file size and last-modified time.
-4. Generate a small report for review.
-5. Test the script with sample files before using it on a server.
-
-The purpose is to identify files consuming unexpected space and give the support team visibility before a filesystem becomes full.
-
-**Important:** Your supplied resume confirms Bash/Python automation generally, but it does not identify this exact automation project. Do not present this sample as your personal work unless it is accurate. Replace it with the automation you really completed.
+My resume confirms that I have used Bash and Python to automate system-administration tasks, but it does not name one specific automation project or a measured outcome. In an interview, I would choose a genuine script I personally worked on and explain what was done manually, what I automated, the checks and output, how I tested it, and the actual result. A filesystem-usage report or service-health check can be discussed as an example only if it is something I really built; I would not present an illustrative example as completed work.
 
 # 8. What exactly did you create in that automation?
 
 ### Answer
 
-*Use this only if the disk-usage report example in Question 7 matches your actual work.*
-
-I created a small Python script. It checks the configured log folder, reads the size of each file and prints a list of files that need attention. The output helps us identify which files are using more disk space.
-
-It does not replace the existing log rotation process. It is only an additional check and report.
+I would describe the exact script I personally created, including its input, the checks it performs, the output it produces and how I validated it. The current resume confirms Bash and Python automation generally, but it does not identify a specific script. The disk-usage report mentioned as an example in preparation material is not a confirmed personal project unless I verify that it is accurate.
 
 # 9. Log rotation already runs through cron on servers. What was your actual task in the automation, and what did you create beyond that existing process?
 
 ### Answer
 
-That's correct. The normal log rotation was already configured through the existing server process. I would not claim that I created that existing cron job.
-
-The separate task in this example is checking log-folder disk usage and identifying files that are consuming unexpected space. The purpose is to give the support team visibility, not to replace logrotate.
-
-*Use this answer only if it describes the automation you really worked on. If your actual task was different, explain that task instead.*
+I would separate the existing server process from the part I personally worked on. The resume confirms that I have used cron/crontab and Bash/Python automation, but it does not say that I created or changed the existing log-rotation job. I would explain the additional script or check I actually implemented, and I would not claim ownership of the existing logrotate or cron configuration unless I had done that work.
 
 # 10. Can you give more clarity on exactly what the automation task was?
 
 ### Answer
 
-The task in this example was a simple file check. The script reads the files in a selected folder, checks their sizes and displays the files that need attention. I tested it with a test folder first and checked whether the output was correct.
-
-The existing log rotation continued to run separately. My script was only for additional visibility.
-
-*Again, this is an example, not a verified description of your actual automation.*
+I would give the actual task from my work and explain its purpose, inputs, processing steps, output and validation. The resume confirms system-administration automation using Bash and Python, but it does not specify a particular file-reporting task. I would not describe the illustrative disk-usage example as a completed project unless I can confirm that I personally built it.
 
 # 11. Which Python function did you use for that project?
 
 ### Answer
 
-For the simple folder-check example, I would use functions from Python's `os` module:
-
-- `os.listdir()` — gets the list of files in a folder.
-- `os.path.join()` — creates the full file path.
-- `os.path.isfile()` — checks whether the path is a file.
-- `os.path.getsize()` — gets the file size.
-- `os.path.getmtime()` — gets the last-modified time.
-
-I would name only the functions that were actually present in my script.
+The exact functions depend on the script I actually wrote. For a simple file or folder-check example, Python functions such as `os.listdir()`, `os.path.join()`, `os.path.isfile()`, `os.path.getsize()` and `os.path.getmtime()` can be used. These are technical examples, not a claim that every one of them appeared in my own script. I would name only the functions I genuinely used.
 
 # 12. Do you have experience with Kubernetes? Is that hands-on or theoretical experience?
 
@@ -745,9 +707,9 @@ In troubleshooting, I first identify which component generated the response: the
 
 ## Accuracy Notes
 
-- The latest resume supports 5+ years of experience at TCS, AWS infrastructure operations, Linux administration, Bash/Python automation, Kubernetes workload and deployment support, monitoring and the AWS Solutions Architect – Associate exam cleared on 21 November 2026.
+- The latest resume supports a DevOps and Cloud Infrastructure Engineer profile with 5+ years of experience; TCS since April 2021; AWS Dev Operations Engineer in Cloud Infrastructure Operations; AWS, Terraform, CloudFormation, CI/CD, Docker, Kubernetes/Helm, monitoring, Linux operations and Bash/Python automation; and AWS Solutions Architect – Associate exam cleared on 21 November 2026.
 - The latest resume states approximately one month remaining in the notice period. Use the exact completed notice days confirmed by HR.
-- The TCS/SAP client context is reflected in the interview question and prior preparation context. Confirm that it remains the correct client description.
+- The interviewer question mentions SAP, but the current resume does not name a client. Do not confirm a client identity from this resume alone; verify it separately before using a direct confirmation.
 - The source material does not independently confirm whether TCS was the candidate's first employer. Confirm before using the direct “yes” answer.
 - The source material confirms general Bash/Python automation, but does not identify the exact automation project or Python functions used in that project. Questions 7–11 include a clearly labelled disk-usage report example only. Do not claim it as personal work unless it is accurate.
 - The resume supports Kubernetes workload and deployment support. Do not overstate this as independent ownership of the full Kubernetes platform.
@@ -762,3 +724,7 @@ In troubleshooting, I first identify which component generated the response: the
 - Kubernetes probes: https://kubernetes.io/docs/concepts/workloads/pods/probes/
 - AWS Security Groups and Network ACLs: https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html
 - AWS Reachability Analyzer: https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
