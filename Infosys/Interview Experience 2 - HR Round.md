@@ -23,13 +23,7 @@ This HR round checked the candidate's core skill set and current job-search stat
 
 ### Answer
 
-My main skills are AWS cloud infrastructure, Linux administration and DevOps operations.
-
-On AWS, I have worked with services such as EC2, VPC, IAM, S3, EBS, load balancers, Auto Scaling, EKS and CloudWatch. I also have experience with Terraform, CloudFormation and Ansible for infrastructure provisioning and configuration management.
-
-For application delivery, I have worked with Git, Maven, Jenkins, GitLab CI/CD, Docker, Kubernetes and Helm. For monitoring and troubleshooting, I have used CloudWatch, Prometheus, Grafana and Nagios.
-
-I also have working knowledge of Bash and Python scripting, Linux server administration, incident management, change management and production support.
+My core profile is DevOps and AWS cloud infrastructure, supported by enterprise Linux operations and production application delivery. I work with AWS services such as EC2, VPC, IAM, S3, EBS, ELB/ALB, Auto Scaling, EKS, ECS, Lambda, Route 53 and CloudWatch. For infrastructure as code and configuration management, my skills include Terraform, CloudFormation and Ansible. For application delivery, I work with Git, GitHub, GitHub Actions, Jenkins, GitLab CI/CD, AWS CodePipeline, Maven, Docker, Kubernetes and Helm. My monitoring and logging skills include CloudWatch, Prometheus, Grafana, Nagios, Splunk, Kibana and DLM Dashboard. I also have Bash and Python scripting, cron/crontab, Linux administration, incident/change management, ServiceNow and JIRA experience.
 
 # 2. Do you have an offer from any other company?
 
@@ -57,3 +51,7 @@ Choose only the statement that is factually correct. Do not share another compan
 
 - The skills answer is based on the latest supplied resume: AWS, Linux, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Docker, Kubernetes, Helm, CloudWatch, Prometheus, Grafana, Nagios, Bash and Python.
 - The source material does not establish whether the candidate currently has another offer. The answer therefore provides three truthful alternatives. Use only the one that reflects the current status.
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
