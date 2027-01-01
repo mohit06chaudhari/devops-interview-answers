@@ -274,35 +274,35 @@ For example, I can route /api to the API Service and /web to the frontend Servic
 **Example Ingress:**
 
 ~~~yaml
-# Create an Ingress for public HTTP routing.
+# ALB Ingress with path-based routing.
 apiVersion: networking.k8s.io/v1 # Use the Ingress API.
 kind: Ingress # Create an Ingress.
-metadata: # Set Ingress details.
+metadata:
   name: app-ingress # Name the Ingress.
-  namespace: app # Use the app namespace.
-  annotations: # Set AWS Load Balancer Controller options.
-    alb.ingress.kubernetes.io/scheme: internet-facing # Create a public ALB.
-    alb.ingress.kubernetes.io/target-type: ip # Route directly to Pod IPs.
-spec: # Set routing rules.
-  ingressClassName: alb # Use the ALB controller.
-  rules: # Start host rules.
-    - host: example.com # Match this hostname.
-      http: # Use HTTP routing.
-        paths: # Start path rules.
-          - path: /api # Match the /api path.
-            pathType: Prefix # Match this path and children.
-            backend: # Choose the backend Service.
-              service: # Point to a Kubernetes Service.
-                name: api-service # Use the API Service.
-                port: # Set Service port.
-                  number: 80 # Use Service port 80.
-          - path: /web # Match the /web path.
-            pathType: Prefix # Match this path and children.
-            backend: # Choose the backend Service.
-              service: # Point to a Kubernetes Service.
-                name: web-service # Use the web Service.
-                port: # Set Service port.
-                  number: 80 # Use Service port 80.
+  namespace: app # Use this namespace.
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing # Public ALB.
+    alb.ingress.kubernetes.io/target-type: ip # Route to Pod IPs.
+spec:
+  ingressClassName: alb # Use AWS Load Balancer Controller.
+  rules:
+    - host: example.com # Match this domain.
+      http:
+        paths:
+          - path: /api # Route API path.
+            pathType: Prefix
+            backend:
+              service:
+                name: api-service # Send to API Service.
+                port:
+                  number: 80
+          - path: /web # Route web path.
+            pathType: Prefix
+            backend:
+              service:
+                name: web-service # Send to web Service.
+                port:
+                  number: 80
 ~~~
 
 In a current cluster, I would follow the installed controller's recommended IngressClass configuration and annotation format, and add TLS and health-check settings required by the application.
