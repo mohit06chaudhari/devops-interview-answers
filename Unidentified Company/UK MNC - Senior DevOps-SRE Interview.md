@@ -396,44 +396,26 @@ Yes. In a Jenkins Declarative Pipeline, I can define a Groovy function outside t
 For example:
 
 ~~~groovy
-// Define a reusable function outside the pipeline.
-def showMessage(String stageName) {  // Configure this pipeline step.
-    // Print the stage name to the Jenkins console.
-    echo "Running stage: " + stageName  // Print a message.
-}  // End this Jenkins block.
+// Create a small function that can be reused in stages.
+def showMessage(String stageName) { // Define the function.
+    echo "Running stage: " + stageName // Print the stage name.
+}
 
-// Start the Declarative Pipeline.
-pipeline {  // Start the Jenkins pipeline.
-    // Run the pipeline on an available Jenkins agent.
-    agent any  // Choose where the pipeline runs.
-
-    // Define the pipeline stages.
-    stages {  // Start the pipeline stages.
-        // First stage of the pipeline.
-        stage('Build') {  // Name this stage.
-            // Run the stage steps.
-            steps {  // Start the stage steps.
-                // Call the reusable function.
-                script {  // Configure this pipeline step.
-                    // Pass the Build stage name to the function.
-                    showMessage('Build')  // Configure this pipeline step.
-                }  // End this Jenkins block.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        // Second stage of the pipeline.
-        stage('Test') {  // Name this stage.
-            // Run the stage steps.
-            steps {  // Start the stage steps.
-                // Call the same function again.
-                script {  // Configure this pipeline step.
-                    // Pass the Test stage name to the function.
-                    showMessage('Test')  // Configure this pipeline step.
-                }  // End this Jenkins block.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-    }  // End this Jenkins block.
-}  // End this Jenkins block.
+pipeline { // Start the Jenkins pipeline.
+    agent any // Use an available agent.
+    stages { // Start the stages.
+        stage('Build') { // Build stage.
+            steps { // Start the steps.
+                script { showMessage('Build') } // Call the function.
+            } // End steps.
+        } // End Build stage.
+        stage('Test') { // Test stage.
+            steps { // Start the steps.
+                script { showMessage('Test') } // Call the same function.
+            } // End steps.
+        } // End Test stage.
+    } // End stages.
+} // End pipeline.
 ~~~
 
 For a larger team or multiple Jenkinsfiles, I would normally move common functions into a **Jenkins Shared Library**. That makes the code reusable across multiple pipelines and easier to maintain.
