@@ -14,6 +14,8 @@ Company-wise interview preparation notes based on questions shared from actual i
 - [Infosys – Interview Experience 2 (HR Round)](Infosys/Interview%20Experience%202%20-%20HR%20Round.md) — HR questions and concise interview answers.
 - [Infosys – Interview Experience 1 (Manager / Alignment and HR Follow-up)](Infosys/Interview%20Experience%201%20-%20Manager%20Alignment%20and%20HR%20Follow-up.md) — Manager alignment and HR follow-up questions with answers.
 
+- [NTT DATA – Linux Interview Questions](NTT%20DATA/Interview%20Questions.md) — Linux administration, troubleshooting and high-availability interview questions with structured answers.
+
 ## Format
 
 Each company folder contains round-wise Markdown files. Original interviewer questions are preserved, followed by practical first-person answers, examples, commands, and configuration snippets where relevant.
