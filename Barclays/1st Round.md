@@ -799,9 +799,9 @@ Before applying, I review the plan and confirm that the backend, AWS account and
 
 ### Answer
 
-Yes. I have used Bash and Python for Linux administration and repetitive operational tasks. The purpose is to reduce repeated manual checks and make the output consistent.
+Yes. My resume confirms that I have used Bash and Python for system-administration automation. It does not list the exact scripts or the time saved, so I would only describe examples that I personally completed. Two possible examples of the type of automation are shown below; treat them as technical illustrations unless they match my actual work.
 
-**Example 1: Linux server health checks using Bash**
+**Illustrative example 1: Linux server health checks using Bash**
 
 Instead of logging in to each server and running the same commands manually, a script can read a server list and collect hostname, uptime, memory, filesystem and failed-service information:
 
@@ -815,11 +815,9 @@ while read -r host; do
 done < servers.txt
 ```
 
-In a production version, I would add proper error handling, timeouts, secure key management, logging and controlled parallel execution.
+**Illustrative example 2: Filtering application errors using Python**
 
-**Example 2: Filtering application errors using Python**
-
-For a large log file, instead of opening it and searching manually, Python can read it line by line and write matching error entries to a separate report:
+For a large log file, Python can read it line by line and write matching error entries to a separate report:
 
 ```python
 from pathlib import Path
@@ -840,7 +838,7 @@ except OSError as exc:
     print(f"File operation failed: {exc}")
 ```
 
-The benefit is that the same operation can be repeated consistently and the engineer gets one report instead of checking files manually. I would calculate the saving as **(manual time per server × number of servers) − (script runtime + output-review time)**. I would not quote an invented percentage or number of hours; I would give a measured result only if I had recorded the before-and-after timings.
+These examples show the type of repeatable task that can be automated. I would explain the actual manual process, the checks, output and validation from a script I really wrote. I would calculate the effort saved using measured before-and-after timings and would not invent a percentage or number of hours.
 
 # 34. Jenkins reports a successful deployment, but the newly deployed Kubernetes Pods enter CrashLoopBackOff. What would you do?
 
