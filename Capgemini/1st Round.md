@@ -167,23 +167,13 @@
 
 ### Answer
 
-Sure. I’m a Cloud and Infrastructure Engineer with over five years of experience in IT infrastructure, Linux administration and cloud operations. I started with infrastructure and Linux operations, and gradually expanded my work towards AWS DevOps and Site Reliability Engineering, with a focus on automation, application deployments, production support and infrastructure reliability.
-
-Currently, I’m working with Tata Consultancy Services as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My current project is in the banking domain and follows a cloud-native microservices architecture. It supports banking capabilities such as customer authentication, account management, payment processing, card transactions, loans, statements and fraud detection.
-
-From the DevOps and infrastructure side, I support AWS infrastructure, Kubernetes workloads, application deployments, CI/CD workflows and infrastructure changes through Terraform and CloudFormation. I also work with Docker and Helm for application packaging and Kubernetes deployment support. For monitoring and troubleshooting, I use CloudWatch, Prometheus and Grafana, and I work with log-search tools such as Splunk and Kibana where required.
-
-My day-to-day work includes reviewing application and infrastructure health, investigating deployment or pod issues, supporting approved infrastructure changes, working on incidents and coordinating with Development and QA teams. In a banking environment, I pay particular attention to service availability and transaction-related behaviour, not just whether the infrastructure is running.
-
-I hold RHCSA, Azure Fundamentals and AWS Solutions Architect – Associate certifications. I’m now looking to continue growing in cloud DevOps and SRE, especially around automation, platform reliability and production operations.
-
+Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
 
 # 2. How many years of experience do you have?
 
 ### Answer
 
-I have over five years of IT experience, primarily across Linux administration, cloud infrastructure operations and DevOps activities. I joined Tata Consultancy Services in April 2021, and my experience has gradually expanded from Linux and infrastructure operations into AWS, infrastructure as code, CI/CD, Docker, Kubernetes and production support.
-
+I have over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I joined Tata Consultancy Services in April 2021 and currently work as an AWS Dev Operations Engineer in Cloud Infrastructure Operations.
 
 # 3. Which organization are you currently working in?
 
@@ -1542,3 +1532,7 @@ This was a question I asked the interviewer, rather than a question asked to me.
 * The banking project context follows the supplied project coaching material. Confirm that it accurately describes the project you personally support before using it as a factual employment statement.
 * The exact CI/CD platform used in the banking project is not confirmed consistently across the supplied sources. These Jenkins answers address the interview questions and your resume-supported Jenkins work; do not state that Jenkins is the current banking project's only CI platform unless that is confirmed.
 * Do not add unverified team sizes, service counts, server counts, incident stories or numerical automation savings. For scripting questions, use an example that reflects a script you have actually written and quantify time saved only when you have measured it.
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
