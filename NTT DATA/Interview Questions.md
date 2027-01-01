@@ -85,15 +85,15 @@ For example, if **/var** is full because an application log has grown continuous
 ### Useful commands
 
 ~~~bash
-df -hT                         # Check filesystem space and type  # Check disk space.
-df -i                           # Check inode usage  # Check disk space.
-lsblk -f                        # View disks, partitions and filesystem types  # List disks and partitions.
-du -xhd1 /var                   # Find large directories under /var  # Check directory size.
-find /var -xdev -type f -size +500M -ls  # List large files on that filesystem  # Find matching files.
-lsof +L1                        # Find deleted files still held open  # Explain this line in the example.
-pvs                             # Check LVM physical volumes  # Explain this line in the example.
-vgs                             # Check volume-group free space  # Explain this line in the example.
-lvs                             # Check logical volumes  # Explain this line in the example.
+df -hT # Check filesystem usage and type.
+df -i # Check inode usage.
+lsblk -f # List disks and filesystems.
+du -sh /var/* 2>/dev/null # Find large folders under /var.
+find /var -xdev -type f -size +500M -ls # List files larger than 500 MB.
+lsof +L1 # Find deleted files still held open.
+pvs # List LVM physical volumes.
+vgs # Show volume groups.
+lvs # Show logical volumes.
 ~~~
 
 **Interview point:** Do not say that you will immediately delete files or reboot the server. First identify the full mount point, the actual consumer and the business impact.
@@ -121,14 +121,14 @@ Finally, I validate memory, swap and filesystem usage again, check application h
 ### Useful commands
 
 ~~~bash
-df -hT                         # Check filesystem usage  # Check disk space.
-df -i                           # Check inode usage  # Check disk space.
-free -h                         # Check RAM and swap summary  # Check memory usage.
-top                             # Identify high CPU and memory processes  # View processes and resource usage.
-ps aux --sort=-%mem | head      # Show processes using the most memory  # List running processes.
-vmstat 1                        # Observe memory, swap and CPU activity  # Check system activity.
-swapon --show                   # Check active swap devices  # Explain this line in the example.
-journalctl -k                   # Review kernel messages, including OOM events  # Read system or service logs.
+df -hT # Check filesystem usage.
+df -i # Check inode usage.
+free -h # Check RAM and swap.
+top # View CPU and memory usage.
+ps aux --sort=-%mem | head # Show the biggest memory users.
+vmstat 1 # Watch memory and CPU activity.
+swapon --show # Check active swap.
+journalctl -k # Check kernel messages.
 ~~~
 
 **Interview point:** Linux may use otherwise-idle RAM for cache. Do not assume that 100% memory shown as used automatically means the server is out of usable memory. Check the available memory and swap activity.
@@ -152,14 +152,14 @@ I do not immediately kill the process or clear Linux caches. If a process must b
 ### Useful commands
 
 ~~~bash
-free -h                         # Check available RAM and swap  # Check memory usage.
-top                             # Identify memory-heavy processes  # View processes and resource usage.
-ps aux --sort=-%mem | head      # List processes by memory usage  # List running processes.
-vmstat 1                        # Check swap-in and swap-out activity  # Check system activity.
-swapon --show                   # Show active swap  # Explain this line in the example.
-cat /proc/meminfo               # Inspect detailed memory information  # Explain this line in the example.
-slabtop                         # Inspect kernel slab memory usage  # Explain this line in the example.
-journalctl -k                   # Look for OOM-killer messages  # Read system or service logs.
+free -h # Check available RAM and swap.
+top # Find processes using memory.
+ps aux --sort=-%mem | head # Show the biggest memory users.
+vmstat 1 # Check swap and system activity.
+swapon --show # Show active swap devices.
+cat /proc/meminfo # View detailed memory information.
+slabtop # View kernel slab memory.
+journalctl -k # Check for OOM-killer messages.
 ~~~
 
 **Interview point:** Linux uses free RAM for filesystem cache to improve performance. That cache can be reclaimed when applications need memory. High used memory alone is not enough to conclude that there is a memory leak; check **MemAvailable** and swap activity.
@@ -187,14 +187,14 @@ For example, if a clustered service is stopped after a node failure, I would fir
 ### Useful commands
 
 ~~~bash
-pcs status --full               # View detailed Pacemaker cluster status  # Explain this line in the example.
-pcs node status                 # Check cluster node status  # Explain this line in the example.
-pcs resource status             # Check managed resource status  # Explain this line in the example.
-pcs resource config             # Review resource configuration  # Explain this line in the example.
-corosync-quorumtool -s          # Check cluster quorum  # Explain this line in the example.
-corosync-cfgtool -s             # Check Corosync communication links  # Explain this line in the example.
-pcs stonith status              # Check fencing resources  # Explain this line in the example.
-journalctl -u pacemaker -u corosync  # Review cluster service logs  # Read system or service logs.
+pcs status --full # Check overall Pacemaker status.
+pcs node status # Check cluster nodes.
+pcs resource status # Check managed resources.
+pcs resource config # Review resource settings.
+corosync-quorumtool -s # Check cluster quorum.
+corosync-cfgtool -s # Check Corosync links.
+pcs stonith status # Check fencing resources.
+journalctl -u pacemaker -u corosync # Read cluster service logs.
 ~~~
 
 After the root cause is corrected, a resource failure can be cleared using the appropriate **pcs resource cleanup** command for that resource. I would confirm the correct syntax and follow the cluster runbook for the installed Pacemaker/pcs version before doing so.
@@ -244,16 +244,16 @@ After making the change, I verify the service status, listening port and applica
 ### Useful commands
 
 ~~~bash
-systemctl status sshd            # Check the service status  # Check or manage a Linux service.
-systemctl start sshd              # Start the service  # Check or manage a Linux service.
-systemctl stop sshd               # Stop the service  # Check or manage a Linux service.
-systemctl restart sshd            # Restart the service  # Check or manage a Linux service.
-systemctl reload sshd             # Reload configuration if supported  # Check or manage a Linux service.
-systemctl enable sshd             # Enable automatic startup at boot  # Check or manage a Linux service.
-systemctl disable sshd            # Disable automatic startup at boot  # Check or manage a Linux service.
-systemctl list-units --type=service  # List loaded service units  # Check or manage a Linux service.
-journalctl -u sshd                # Review service logs  # Read system or service logs.
-systemctl daemon-reload            # Reload systemd unit definitions  # Check or manage a Linux service.
+systemctl status sshd # Check the SSH service.
+systemctl start sshd # Start the SSH service if required.
+systemctl stop sshd # Stop the service if approved.
+systemctl restart sshd # Restart the service if approved.
+systemctl reload sshd # Reload its configuration if supported.
+systemctl enable sshd # Enable SSH at boot.
+systemctl disable sshd # Disable automatic startup if required.
+systemctl list-units --type=service # List loaded services.
+journalctl -u sshd # Read SSH service logs.
+systemctl daemon-reload # Reload systemd unit files.
 ~~~
 
 The service name varies by distribution and package. For example, the SSH service is commonly **sshd** on RHEL-family systems and may be **ssh** on Ubuntu.
@@ -273,7 +273,7 @@ A cron schedule has five time fields: minute, hour, day of the month, month and 
 For example:
 
 ~~~cron
-# 0 2 * * * /opt/scripts/backup.sh
+# Run the backup script every day at 2 AM.
 0 2 * * * /opt/scripts/backup.sh
 ~~~
 
@@ -295,14 +295,14 @@ After fixing the cause, I test the command safely and confirm the next scheduled
 ### Useful commands
 
 ~~~bash
-crontab -l                       # List the current user's cron jobs  # Explain this line in the example.
-crontab -l -u appuser            # List another user's crontab, with permission  # Explain this line in the example.
-systemctl status crond           # Check cron service on RHEL-family systems  # Check or manage a Linux service.
-systemctl status cron            # Check cron service on Ubuntu systems  # Check or manage a Linux service.
-journalctl -u crond              # Review cron service logs where available  # Read system or service logs.
-grep CRON /var/log/cron          # Check cron logs on systems using this file  # Search for matching text.
-grep CRON /var/log/syslog        # Check cron messages on many Ubuntu systems  # Search for matching text.
-ls -l /opt/scripts/backup.sh     # Check script ownership and permissions  # Explain this line in the example.
+crontab -l # List the current user's cron jobs.
+crontab -l -u appuser # List another user's jobs if permitted.
+systemctl status crond # Check cron on RHEL-family systems.
+systemctl status cron # Check cron on Ubuntu systems.
+journalctl -u crond # Read cron service logs where available.
+grep CRON /var/log/cron # Check cron logs on RHEL-family systems.
+grep CRON /var/log/syslog # Check cron messages on Ubuntu systems.
+ls -l /opt/scripts/backup.sh # Check script permissions.
 ~~~
 
 **Interview point:** The common causes are an incorrect schedule, cron service stopped, wrong user, missing execute permission, relative paths, a different PATH, environment variables, permissions or script errors.
@@ -328,15 +328,15 @@ After identifying the root cause, I apply the approved correction, reload or res
 ### Useful commands
 
 ~~~bash
-systemctl status httpd             # Check Apache on RHEL-family systems  # Check or manage a Linux service.
-systemctl status apache2           # Check Apache on Ubuntu systems  # Check or manage a Linux service.
-apachectl configtest               # Validate Apache configuration  # Explain this line in the example.
-apachectl -S                       # Review virtual-host configuration  # Explain this line in the example.
-ss -lntp                           # Check listening ports and processes  # Explain this line in the example.
-curl -I http://localhost           # Test the local HTTP response  # Test the HTTP endpoint.
-journalctl -u httpd                 # Review Apache service logs on RHEL  # Read system or service logs.
-tail -f /var/log/httpd/error_log   # Follow the Apache error log on RHEL  # Explain this line in the example.
-tail -f /var/log/apache2/error.log # Follow the Apache error log on Ubuntu  # Explain this line in the example.
+systemctl status httpd # Check Apache on RHEL-family systems.
+systemctl status apache2 # Check Apache on Ubuntu systems.
+apachectl configtest # Validate Apache configuration.
+apachectl -S # Check virtual-host configuration.
+ss -lntp # Check listening ports.
+curl -I http://localhost # Test the local HTTP response.
+journalctl -u httpd # Read Apache logs on RHEL.
+tail -f /var/log/httpd/error_log # Follow the RHEL Apache error log.
+tail -f /var/log/apache2/error.log # Follow the Ubuntu Apache error log.
 ~~~
 
 Log locations and service names vary by distribution and configuration. I would confirm the configured paths before assuming the default location.
@@ -362,15 +362,15 @@ Finally, I correlate the server-level results with monitoring dashboards and app
 ### Useful commands
 
 ~~~bash
-uptime                           # Check 1, 5 and 15 minute load averages  # Check system uptime and load.
-top                              # Check CPU, memory and process activity  # View processes and resource usage.
-w                                # View logged-in users and system load  # Explain this line in the example.
-nproc                            # Check the number of available CPU cores  # Explain this line in the example.
-vmstat 1                         # Observe CPU, memory and blocked processes  # Check system activity.
-mpstat -P ALL 1                  # Check utilisation for each CPU  # Explain this line in the example.
-iostat -xz 1                     # Check disk I/O performance  # Check disk input and output.
-free -h                          # Check memory and swap  # Check memory usage.
-sar -q 1 5                       # Collect load and run-queue statistics  # Explain this line in the example.
+uptime # Check system load averages.
+top # View CPU and process activity.
+w # Check logged-in users and load.
+nproc # Count available CPU cores.
+vmstat 1 # Watch CPU and memory activity.
+mpstat -P ALL 1 # Check each CPU.
+iostat -xz 1 # Check disk I/O.
+free -h # Check RAM and swap.
+sar -q 1 5 # Check load and run queue.
 ~~~
 
 **Interview point:** Always compare load average with the number of CPU cores and inspect whether processes are waiting for CPU or I/O. Load average alone does not identify the root cause.
