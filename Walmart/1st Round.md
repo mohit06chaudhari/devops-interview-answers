@@ -127,15 +127,10 @@ I would use the Linux `find` command. First, I would display the files to make s
 
 ```bash
 #!/bin/bash
-# Run this script using Bash
-
-DIR="/tmp/test"  # Folder where I want to find old files  # Set a value used below.
-
-# Show files that are older than 7 days
-find "$DIR" -type f -mtime +7 -print  # Find matching files.
-
-# Delete the same files after checking the list
-find "$DIR" -type f -mtime +7 -delete  # Find matching files.
+DIR="/tmp/test"  # Folder where I will look for old files.
+find "$DIR" -type f -mtime +7 -print  # First list files older than seven days.
+# Review the list before deleting anything.
+find "$DIR" -type f -mtime +7 -delete  # Delete only after the list is confirmed.
 ```
 
 In this script:
