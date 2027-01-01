@@ -263,28 +263,28 @@ For example, if the frontend in one namespace should talk only to the backend in
 Example policy to restrict ingress to backend Pods so only frontend Pods from a labelled namespace can connect on TCP port 8080:
 
 ~~~yaml
-apiVersion: networking.k8s.io/v1  # Choose the Kubernetes API version.
-kind: NetworkPolicy  # Choose the Kubernetes resource type.
-metadata:  # Start the resource details.
-  name: allow-frontend-only  # Set the resource name.
-  namespace: backend  # Choose the namespace.
-spec:  # Start the desired configuration.
-  podSelector:  # Explain this line in the example.
-    matchLabels:  # Explain this line in the example.
-      app: backend  # Explain this line in the example.
-  policyTypes:  # Explain this line in the example.
-    - Ingress  # Add an item to the list.
-  ingress:  # Explain this line in the example.
-    - from:  # Add an item to the list.
-        - namespaceSelector:  # Add an item to the list.
-            matchLabels:  # Explain this line in the example.
-              name: frontend  # Set the resource name.
-          podSelector:  # Explain this line in the example.
-            matchLabels:  # Explain this line in the example.
-              app: frontend  # Explain this line in the example.
-      ports:  # List the ports.
-        - protocol: TCP  # Add an item to the list.
-          port: 8080  # Explain this line in the example.
+apiVersion: networking.k8s.io/v1 # Use the NetworkPolicy API.
+kind: NetworkPolicy # Create a network policy.
+metadata: # Set policy details.
+  name: allow-frontend-only # Name the policy.
+  namespace: backend # Apply it in the backend namespace.
+spec: # Set policy rules.
+  podSelector: # Select the Pods to protect.
+    matchLabels: # Match by label.
+      app: backend # Protect backend Pods.
+  policyTypes: # Define which traffic direction is controlled.
+    - Ingress # Control incoming traffic.
+  ingress: # List allowed incoming traffic.
+    - from: # Define allowed sources.
+        - namespaceSelector: # Select the source namespace.
+            matchLabels: # Match namespace labels.
+              name: frontend # Allow the frontend namespace.
+          podSelector: # Select source Pods in that namespace.
+            matchLabels: # Match Pod labels.
+              app: frontend # Allow frontend Pods only.
+      ports: # Define the allowed port.
+        - protocol: TCP # Use TCP.
+          port: 8080 # Allow backend port 8080.
 ~~~
 
 The namespace must carry the label name: frontend, and the frontend Pods must carry app: frontend. A separate default-deny policy may be required depending on the full policy design.
@@ -461,10 +461,17 @@ My responsibilities have included Kubernetes application deployment and runtime 
 For example, with EKS:
 
 ~~~bash
-aws eks update-kubeconfig --region <region> --name <cluster-name>  # Run the AWS CLI command.
-kubectl config get-contexts  # Explain this line in the example.
-kubectl config use-context <context-name>  # Explain this line in the example.
-kubectl get nodes  # List the Kubernetes resource.
+# Connect kubectl to the EKS cluster.
+aws eks update-kubeconfig --region <region> --name <cluster-name> # Load cluster credentials.
+
+# List available contexts.
+kubectl config get-contexts # Show configured clusters.
+
+# Select the required context.
+kubectl config use-context <context-name> # Switch to that cluster.
+
+# Check cluster nodes.
+kubectl get nodes # List worker nodes.
 ~~~
 
 For monitoring, I have worked with CloudWatch, Prometheus and Grafana dashboards. A management dashboard and an observability dashboard serve different purposes: a cluster-management tool controls access and cluster operations, while Grafana visualizes metrics and alerts."
