@@ -333,7 +333,7 @@ If the defect is clearly related to the new release and rollback is safe, I coor
 
 ### Step 4: Validate
 
-I check deployment status, application health, logs and the affected user journey. For a banking workflow, transaction status must also be checked through the appropriate application process; a healthy pod alone does not prove a transaction succeeded.
+I check deployment status, application health, logs and the affected user journey. For a business-critical transaction workflow, transaction status must also be checked through the appropriate application process; a healthy Pod alone does not prove that the transaction succeeded.
 
 ### Step 5: Prevent recurrence
 
@@ -436,7 +436,7 @@ pipeline {
     }
 
     environment {
-        APP_NAME = 'banking-service'
+        APP_NAME = 'sample-service'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
@@ -1529,8 +1529,8 @@ This was a question I asked the interviewer, rather than a question asked to me.
 ## Accuracy Notes
 
 * The profile details and certifications in these answers are aligned with the supplied resume and interview-coaching documents.
-* The banking project context follows the supplied project coaching material. Confirm that it accurately describes the project you personally support before using it as a factual employment statement.
-* The exact CI/CD platform used in the banking project is not confirmed consistently across the supplied sources. These Jenkins answers address the interview questions and your resume-supported Jenkins work; do not state that Jenkins is the current banking project's only CI platform unless that is confirmed.
+* The latest resume does not identify a specific project domain or customer. Any banking-related examples in this guide are illustrative interview scenarios, not a description of the candidate’s current project.
+* The resume lists Git, Maven, Jenkins and GitLab CI/CD for application build and deployment workflows. It does not identify which tool is used in a particular project or pipeline. Name only the platform that was actually used for the example being discussed.
 * Do not add unverified team sizes, service counts, server counts, incident stories or numerical automation savings. For scripting questions, use an example that reflects a script you have actually written and quantify time saved only when you have measured it.
 
 ## Resume Alignment
