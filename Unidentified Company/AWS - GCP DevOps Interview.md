@@ -45,9 +45,9 @@ Systems Manager Session Manager. How would you retrieve access to the instance?
 
 **Suggested answer:**
 
-"I have over five years of overall cloud and DevOps operations experience. AWS is my primary cloud operations platform. GCP is also listed in my technical skills, but the resume does not state a separate GCP-only duration. My resume lists AWS services such as EC2, VPC, IAM, S3, EBS, EKS, ECS, Auto Scaling, load balancing, Route 53 and CloudWatch. GCP is also listed in my V7 technical skills, but the resume does not describe specific GCP project responsibilities or a GCP-only duration.
+"I have 5+ years of overall DevOps and cloud infrastructure experience, mainly in AWS. My AWS work includes EC2, VPC, IAM, S3, EBS, EKS, ECS, Auto Scaling, load balancing, Route 53 and CloudWatch. GCP is also listed in my V7 technical skills, but the resume does not give a separate GCP-only duration or describe specific GCP project responsibilities.
 
-I would distinguish the total five-plus years in cloud and DevOps from the exact number of years spent on each cloud. My resume does not break out separate AWS-only and GCP-only durations, so I would confirm those dates from project records before giving a precise split."
+I would confirm the exact time spent on each cloud from my project records rather than count all my DevOps experience as AWS or GCP experience."
 
 ## 2. What have you worked on in GCP?
 
