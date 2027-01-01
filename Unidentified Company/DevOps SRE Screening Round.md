@@ -103,22 +103,22 @@ For example, a script could check whether a list of EC2 instances is running and
 **Simple example – read and report instance IDs with Boto3:**
 
 ~~~python
-import boto3
+import boto3  # Import the required library.
 
 # Create an EC2 client using the configured AWS identity and region.
-ec2 = boto3.client("ec2", region_name="ap-south-1")
+ec2 = boto3.client("ec2", region_name="ap-south-1")  # Set or process this value.
 
 # Request information about instances that are currently running.
-response = ec2.describe_instances(
-    Filters=[{"Name": "instance-state-name", "Values": ["running"]}]
-)
+response = ec2.describe_instances(  # Set or process this value.
+    Filters=[{"Name": "instance-state-name", "Values": ["running"]}]  # Set or process this value.
+)  # Set or process this value.
 
 # Walk through every reservation returned by AWS.
-for reservation in response["Reservations"]:
+for reservation in response["Reservations"]:  # Repeat this step for each item.
     # Walk through the instances in this reservation.
-    for instance in reservation["Instances"]:
+    for instance in reservation["Instances"]:  # Repeat this step for each item.
         # Print the instance ID and current state for the audit output.
-        print(instance["InstanceId"], instance["State"]["Name"])
+        print(instance["InstanceId"], instance["State"]["Name"])  # Display the result.
 ~~~
 
 For production use, I would add pagination, error handling, structured logs, account/region validation and least-privilege IAM permissions. This is an example design, not a claim that this exact script is in the resume.
@@ -152,10 +152,10 @@ This is how repeated runs can be idempotent, assuming stable configuration, corr
 **Commands:**
 
 ~~~bash
-terraform init
-terraform plan
-terraform apply
-terraform plan
+terraform init  # Run the Terraform command.
+terraform plan  # Run the Terraform command.
+terraform apply  # Run the Terraform command.
+terraform plan  # Run the Terraform command.
 ~~~
 
 After a successful apply, the second plan should ideally show no changes if nothing has changed externally.
@@ -237,9 +237,9 @@ If the deployment fails, the pipeline can stop promotion and roll back to the pr
 Useful Kubernetes commands:
 
 ~~~bash
-kubectl rollout status deployment/my-app -n production
-kubectl rollout history deployment/my-app -n production
-kubectl rollout undo deployment/my-app -n production
+kubectl rollout status deployment/my-app -n production  # Check the rollout.
+kubectl rollout history deployment/my-app -n production  # Check the rollout.
+kubectl rollout undo deployment/my-app -n production  # Check the rollout.
 ~~~
 
 A mature rollback design also covers configuration compatibility, database migrations, feature flags, artifact retention and post-rollback validation.
@@ -288,14 +288,14 @@ I check whether the process is expected, whether there was a recent deployment o
 **Commands:**
 
 ~~~bash
-uptime
-top
-ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head
-vmstat 1 5
-mpstat -P ALL 1 5
-iostat -xz 1 5
-free -h
-journalctl -p warning --since "30 minutes ago"
+uptime  # Check system uptime and load.
+top  # View process activity.
+ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head  # List processes.
+vmstat 1 5  # Set or check this value.
+mpstat -P ALL 1 5  # Set or check this value.
+iostat -xz 1 5  # Set or check this value.
+free -h  # Check memory.
+journalctl -p warning --since "30 minutes ago"  # Read service or system logs.
 ~~~
 
 High load with low CPU can indicate blocked tasks or I/O wait. On virtual machines, high steal time can indicate host CPU contention.
@@ -333,22 +333,7 @@ I keep evidence of policy results, exceptions and approvals so compliance is aud
 
 # Resume Alignment and Accuracy Notes
 
-The answers use the available cloud-support resume **Mohit_Chaudhari_Persistent_GCP_DevOps_Support_Engineer_189184_Updated.pdf**.
-
-The resume supports:
-- 5+ years of cloud and DevOps support experience at TCS from April 2021.
-- Python and Bash automation, cron/crontab scheduling and operational task automation.
-- Jenkins and GitLab CI/CD workflows using Git and Maven.
-- Terraform, CloudFormation and Ansible.
-- AWS ECS, EKS, EC2, VPC, IAM, S3, EBS, Auto Scaling, load balancing and CloudWatch.
-- Monitoring with CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana.
-- AWS security toolkit including Secrets Manager, KMS, GuardDuty, WAF and Security Hub.
-- The resume's quantified improvement is a 40% reduction in MTTR through monitoring and observability improvements.
-
-The resume does not support a claim that deployment time itself was reduced by 40%. Do not confuse MTTR reduction with deployment-duration reduction.
-
----
-
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. Google SRE book – Error budgets: https://sre.google/workbook/error-budget-policy/
