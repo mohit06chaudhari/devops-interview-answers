@@ -87,7 +87,7 @@ This technical round covered AWS load balancing and storage, Kubernetes architec
 
 ### Answer
 
-Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
+I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026.
 
 # 2. What is load balancing, and what are the different types of load balancers in AWS?
 
@@ -288,13 +288,13 @@ Simple commands:
 
 ~~~bash
 # Import an existing EC2 instance into Terraform state
-terraform import aws_instance.web i-1234567890abcdef0
+terraform import aws_instance.web i-1234567890abcdef0  # Run a Terraform command.
 
 # Review differences between AWS and Terraform state
-terraform plan -refresh-only
+terraform plan -refresh-only  # Run a Terraform command.
 
 # Update Terraform state after reviewing the changes
-terraform apply -refresh-only
+terraform apply -refresh-only  # Run a Terraform command.
 ~~~
 
 So, import is for bringing an existing resource into Terraform state. Refresh-only is for reconciling the state of resources Terraform already manages.
@@ -373,10 +373,10 @@ For example:
 
 ~~~bash
 # Run the playbook using the inventory file
-ansible-playbook -i inventory.ini install-nginx.yml
+ansible-playbook -i inventory.ini install-nginx.yml  # Run an Ansible playbook.
 
 # Check what changes would happen without applying them
-ansible-playbook -i inventory.ini install-nginx.yml --check
+ansible-playbook -i inventory.ini install-nginx.yml --check  # Run an Ansible playbook.
 ~~~
 
 The first command executes the playbook. The second command runs it in check mode to show the changes it would make, where the tasks support check mode.
@@ -520,16 +520,16 @@ I use a few simple Linux commands:
 
 ~~~bash
 # Show CPU and process usage in real time
-top
+top  # View running processes and resource usage.
 
 # Show CPU usage for each processor
-mpstat -P ALL 1
+mpstat -P ALL 1  # Check CPU usage.
 
 # Show CPU, memory and process information every second
-vmstat 1
+vmstat 1  # Check CPU and memory activity.
 
 # Show the processes using the most CPU
-ps -eo pid,comm,%cpu --sort=-%cpu
+ps -eo pid,comm,%cpu --sort=-%cpu  # Set a value used by the script.
 ~~~
 
 I generally start with top to check overall CPU usage and identify which processes are consuming the most CPU.
@@ -716,4 +716,4 @@ I would explain the services relevant to the role rather than listing every AWS 
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
