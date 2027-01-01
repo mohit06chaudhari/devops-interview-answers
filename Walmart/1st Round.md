@@ -69,19 +69,13 @@ This round covered both HR screening and practical operations. The interviewer c
 
 ### Answer
 
-Sure. I’m a Cloud and Infrastructure Engineer with over five years of experience in IT infrastructure, Linux administration and cloud operations. Over time, my work has expanded towards AWS DevOps and production application delivery, with a focus on automation, deployments, infrastructure support and service reliability.
-
-Currently, I’m working as an AWS Dev Operations Engineer at TCS. My work includes AWS infrastructure operations, Linux administration, supporting CI/CD and application deployments, and troubleshooting production issues. I have worked with services such as EC2, VPC, IAM, S3, EKS, load balancing and CloudWatch. On the DevOps side, I work with Terraform, Docker, Kubernetes, Helm, Git and CI/CD tools. I also use monitoring tools such as Prometheus, Grafana, CloudWatch and Nagios, depending on the system being monitored.
-
-I work with development and QA teams during builds, releases and production troubleshooting. I hold RHCSA and Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate exam in November 2026. I’m now looking to grow further in cloud operations, DevOps and reliability engineering in a large-scale environment.
-
+Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
 
 # 2. What is your notice period?
 
 ### Answer
 
-My official notice period is 90 days. I have already submitted my resignation and I’m currently serving the notice period. As per my latest status, approximately one month is remaining.
-
+I am currently serving my notice period. My latest resume states that approximately one month remains. I can confirm the exact last working day from the formal HR communication.
 
 # 3. What is your last working day?
 
@@ -175,8 +169,7 @@ I’m currently based in Pune. I’m comfortable relocating to Bengaluru and wor
 
 ### Answer
 
-My current work arrangement is shift-based. I attend the office for the day and evening shifts, while work from home is permitted for the night shift under the current team arrangement.
-
+The resume does not state my current office or work-from-home arrangement, so I would confirm the current arrangement accurately rather than assume. I am happy to discuss the work model and office requirements for this role.
 
 # 11. Do you have the AWS Certified Solutions Architect certification?
 
@@ -250,7 +243,7 @@ A Pod can contain one container or multiple containers, but in many applications
 
 A Readiness Probe checks whether an application inside a Pod is ready to receive traffic. Kubernetes keeps checking it during the Pod's lifecycle.
 
-For example, a Spring Boot application may take time to start and connect to its required dependencies. Until its readiness check succeeds, Kubernetes does not send normal Service traffic to that Pod. If the check later fails, the Pod is removed from the matching Service endpoints until it becomes ready again.
+For example, a Java application may take time to start and connect to its required dependencies. Until its readiness check succeeds, Kubernetes does not send normal Service traffic to that Pod. If the check later fails, the Pod is removed from the matching Service endpoints until it becomes ready again.
 
 The important difference is that a failed readiness probe does not restart the container. A liveness probe is used to decide when a container should be restarted.
 
@@ -340,3 +333,7 @@ The exact number of dashboards depends on the application and environment, so I 
 - The resume lists Pune as the current location. Update the location answer if that has changed before the interview.
 - Kubernetes, monitoring, Linux scripting and AWS operations answers are based on the supplied resume and interview-coaching material. The active-active data-centre scenario is a technical interview response, not a claim that the candidate personally executed a real data-centre failover.
 - Do not claim a specific production failover, RTO, RPO, peak traffic figure, dashboard count or incident outcome unless it is confirmed from your actual environment.
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
