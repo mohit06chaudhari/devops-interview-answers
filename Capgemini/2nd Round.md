@@ -838,6 +838,12 @@ I would also make sure the pipeline uses an AWS IAM role or OIDC-based authentic
 
 ---
 
+## Accuracy Notes
+
+- The resume lists container image registry workflows but does not explicitly name Amazon ECR. ECR is used in this round because the interviewer question names it; the answer explains the technical workflow and should not be presented as a confirmed project implementation unless accurate.
+- Argo CD is not listed in the resume. Its use in the deployment answer is conditional on a project actually using GitOps with Argo CD; do not claim hands-on Argo CD experience from this resume.
+- The resume lists support for rolling, blue-green and canary deployment approaches. Describe only the release activities and level of ownership personally performed.
+
 # References
 
 * [Terraform provisioners](https://developer.hashicorp.com/terraform/language/provisioners)
