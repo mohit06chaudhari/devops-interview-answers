@@ -13,3 +13,5 @@ Company-wise interview preparation notes based on questions shared from actual i
 ## Format
 
 Each company folder contains round-wise Markdown files. Original interviewer questions are preserved, followed by practical first-person answers, examples, commands, and configuration snippets where relevant.
+
+- [Infosys – Interview Experience 1 (Technical Round)](Infosys/Interview%20Experience%201%20-%20Technical%20Round.md) — Technical interview questions and structured answers.
