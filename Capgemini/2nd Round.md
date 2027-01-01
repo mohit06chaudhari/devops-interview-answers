@@ -602,72 +602,72 @@ The frontend can use the backend Service DNS name. If the requirement is to dela
 ### Backend Deployment and Service
 
 ```yaml
-# Create the backend Deployment.
+# Backend Deployment.
 apiVersion: apps/v1 # Use the Deployment API.
 kind: Deployment # Create a Deployment.
 metadata: # Set Deployment details.
   name: backend # Name the Deployment.
   namespace: backend # Use the backend namespace.
-spec: # Set the desired state.
-  replicas: 2 # Run two backend Pods.
+spec: # Set desired state.
+  replicas: 2 # Run two Pods.
   selector: # Select backend Pods.
-    matchLabels: # Match by label.
-      app: backend # Use app=backend.
-  template: # Define each Pod.
-    metadata: # Set Pod labels.
-      labels: # Add labels to the Pod.
-        app: backend # Match the selector.
-    spec: # Set container details.
-      containers: # List containers.
+    matchLabels:
+      app: backend # Match app=backend.
+  template: # Define the Pod.
+    metadata:
+      labels:
+        app: backend # Add the matching label.
+    spec:
+      containers:
         - name: backend # Name the container.
-          image: <backend-image> # Use your backend image.
-          ports: # List ports.
-            - containerPort: 8080 # The app listens on 8080.
+          image: <backend-image> # Use the backend image.
+          ports:
+            - containerPort: 8080 # App listens on 8080.
           readinessProbe: # Check when the Pod is ready.
-            httpGet: # Send an HTTP request.
-              path: /health # Use the health endpoint.
+            httpGet:
+              path: /health # Use the health URL.
               port: 8080 # Check port 8080.
 ---
-# Create an internal Service for backend Pods.
+# Backend Service.
 apiVersion: v1 # Use the core API.
 kind: Service # Create a Service.
-metadata: # Set Service details.
+metadata:
   name: backend-service # Name the Service.
-  namespace: backend # Keep it in the backend namespace.
-spec: # Set Service settings.
-  selector: # Select backend Pods.
-    app: backend # Match app=backend.
-  ports: # Set Service port.
-    - port: 80 # Other Pods connect to port 80.
-      targetPort: 8080 # Forward to the app port.
+  namespace: backend # Use the backend namespace.
+spec:
+  selector:
+    app: backend # Send traffic to backend Pods.
+  ports:
+    - port: 80 # Service port.
+      targetPort: 8080 # Container port.
 ```
 
 ### Frontend Deployment and Service
 
 ```yaml
-# Create the frontend Deployment.
+# Frontend waits for backend health before starting.
 apiVersion: apps/v1 # Use the Deployment API.
 kind: Deployment # Create a Deployment.
-metadata: # Set Deployment details.
+metadata:
   name: frontend # Name the Deployment.
   namespace: frontend # Use the frontend namespace.
-spec: # Set the desired state.
+spec:
   replicas: 2 # Run two frontend Pods.
-  selector: # Select frontend Pods.
-    matchLabels: # Match by label.
-      app: frontend # Use app=frontend.
-  template: # Define each Pod.
-    metadata: # Set Pod labels.
-      labels: # Add labels.
-        app: frontend # Match the selector.
-    spec: # Set container details.
-      initContainers: # Wait for the backend before starting.
-        - name: wait-backend # Name the init container.
-          image: busybox:1.36 # Use a small utility image.
-          command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Check the backend health URL.
-      containers: # Start the frontend container.
-        - name: frontend # Name the container.
-          image: <frontend-image> # Use your frontend image.
+  selector:
+    matchLabels:
+      app: frontend # Select frontend Pods.
+  template:
+    metadata:
+      labels:
+        app: frontend # Add the matching label.
+    spec:
+      initContainers: # Run this check first.
+        - name: wait-backend
+          image: busybox:1.36 # Small utility image.
+          command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Wait for backend health.
+      containers:
+        - name: frontend
+          image: <frontend-image> # Use the frontend image.
 ```
 
 ### Explanation
