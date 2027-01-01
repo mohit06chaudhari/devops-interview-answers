@@ -296,25 +296,25 @@ Yes. I can write a basic Deployment YAML with the image name, replica count, lab
 I would write a simple YAML like this:
 
 ```yaml
-apiVersion: apps/v1              # Use the apps API  # Choose the Kubernetes API version.
-kind: Deployment                 # Create a Deployment  # Choose the resource type.
-metadata:                        # Start Deployment details  # Start the resource details.
-  name: nginx-deployment         # Give the Deployment a name  # Set the resource name.
-spec:                            # Start the desired configuration  # Start the desired configuration.
-  replicas: 3                    # Run three Pods  # Set the number of Pods.
-  selector:                      # Tell Deployment which Pods it manages  # Set or check this value.
-    matchLabels:                 # Match Pods using this label  # Set or check this value.
-      app: nginx                 # Select Pods with app=nginx  # Set or check this value.
-  template:                      # Define the Pod template  # Set or check this value.
-    metadata:                    # Start Pod details  # Start the resource details.
-      labels:                    # Add a label to the Pod  # Set or check this value.
-        app: nginx               # This label matches the selector  # Set or check this value.
-    spec:                        # Start container configuration  # Start the desired configuration.
-      containers:                # List containers in the Pod  # Set or check this value.
-        - name: nginx             # Name the container  # Add an item to the list.
-          image: nginx            # Use the Nginx image  # Choose the container image.
-          ports:                  # Declare the container port  # Set or check this value.
-            - containerPort: 80    # Nginx listens on port 80  # Add an item to the list.
+apiVersion: apps/v1  # Use the apps API.
+kind: Deployment  # Create a Deployment.
+metadata:  # Set the Deployment details.
+  name: nginx-deployment  # Name this Deployment.
+spec:  # Set the desired state.
+  replicas: 3  # Run three Pods.
+  selector:  # Select the Pods managed by this Deployment.
+    matchLabels:  # Match the label below.
+      app: nginx  # Use app=nginx.
+  template:  # Define each Pod.
+    metadata:  # Set Pod details.
+      labels:  # Add a Pod label.
+        app: nginx  # Match the selector above.
+    spec:  # Set container details.
+      containers:  # List the containers.
+        - name: nginx  # Name the container.
+          image: nginx  # Use the Nginx image.
+          ports:  # List container ports.
+            - containerPort: 80  # Nginx listens on port 80.
 ```
 
 The important point is that `matchLabels` and the Pod template label must match.
