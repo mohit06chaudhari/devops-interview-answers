@@ -118,15 +118,7 @@
 
 ### Answer
 
-Sure. I’m a Cloud and Infrastructure Engineer with over five years of experience in IT infrastructure, Linux administration and cloud operations. I started with Linux and infrastructure operations, and gradually expanded my work towards AWS DevOps and Site Reliability Engineering, mainly around automation, application deployments, production support and infrastructure reliability.
-
-Currently, I’m working with Tata Consultancy Services as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My current project context is a cloud-native banking application built around Java Spring Boot microservices and deployed on AWS EKS.
-
-My responsibilities cover AWS infrastructure operations, Linux administration, Kubernetes workload support, CI/CD and deployment troubleshooting, and infrastructure changes through Terraform and CloudFormation. I also support Docker-based application packaging and Kubernetes deployments using Helm.
-
-For monitoring and troubleshooting, I work with CloudWatch, Prometheus and Grafana, along with log-search tools such as Splunk and Kibana. My day-to-day activities include checking service and infrastructure health, investigating deployment or Pod issues, supporting approved changes, handling incidents and coordinating with Development and QA teams.
-
-I hold RHCSA, Azure Fundamentals and AWS Solutions Architect – Associate certifications. Going forward, I want to continue growing in AWS DevOps and SRE, with more focus on automation, platform reliability and production operations.
+Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
 
 # 2. What is a provisioner in Terraform?
 
@@ -418,7 +410,7 @@ One distinction: `ImagePullBackOff` is a different problem. It means Kubernetes 
 
 ### Answer
 
-I have worked with rolling, blue-green and canary deployment approaches.
+My resume describes supporting rolling, blue-green and canary deployment approaches. I would explain the specific release activities I personally handled and avoid claiming ownership beyond that.
 
 For a release where we need to validate the new version separately and switch traffic in a controlled way, I would use blue-green deployment.
 
@@ -465,7 +457,7 @@ With blue-green deployment:
 * The traffic switch is controlled.
 * If the new version has a serious issue, we can route traffic back to the previous version.
 
-For a banking application, this is useful because we want to control release risk and avoid unnecessary impact on customer-facing services.
+For a customer-facing application, this is useful because it helps control release risk and limit impact during deployment.
 
 We still need database-compatible changes and proper handling of sessions and in-flight transactions. Switching application traffic alone does not make every rollback safe.
 
@@ -521,7 +513,7 @@ I would choose based on application risk, traffic patterns, infrastructure cost,
 
 I would choose blue-green when I need to validate the new version separately and have a straightforward rollback path.
 
-For example, suppose the current banking application version is serving production traffic. I deploy the new version to green, verify Pod readiness, perform smoke tests and check important APIs.
+For example, suppose the current application version is serving production traffic. I deploy the new version to green, verify Pod readiness, perform smoke tests and check important APIs.
 
 Only after those checks pass do I switch traffic to green.
 
@@ -603,7 +595,7 @@ After deployment, I validate:
 6. **Logs and metrics:** no unexpected error spikes, latency increase or resource saturation.
 7. **Business validation:** application owners or QA validate the important user flows.
 
-For a banking application, I would also make sure transaction-related validation uses the approved test process. A green pipeline or healthy Pod alone does not prove that a business transaction is working correctly.
+For a customer-facing application, I would also make sure business-critical validation uses the approved test process. A green pipeline or healthy Pod alone does not prove that a business transaction is working correctly.
 
 Useful commands:
 
@@ -735,7 +727,7 @@ spec:
 * After the init container completes, the frontend container starts.
 * The frontend can use the backend Service DNS name for in-cluster communication.
 
-This example assumes the frontend container has server-side code or a proxy that reads `BACKEND_URL`. A browser running outside the cluster cannot resolve Kubernetes internal DNS names. For a React single-page application called directly by a user's browser, I would expose the backend through an Ingress or API gateway and configure the browser to call that external API route.
+This example assumes the frontend container has server-side code or a proxy that reads `BACKEND_URL`. A browser running outside the cluster cannot resolve Kubernetes internal DNS names. For a single-page application called directly by a user's browser, I would expose the backend through an Ingress or API gateway and configure the browser to call that external API route.
 
 # 29. You are deploying an application to Kubernetes using a CI/CD pipeline. You build an image, store it in ECR and have a Kubernetes Deployment manifest. How will you update the manifest so it uses the latest image stored in ECR?
 
@@ -751,7 +743,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/banking-backend:v1.2.0
+          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/sample-backend:v1.2.0
 ```
 
 The pipeline should generate the image tag and update the manifest automatically.
@@ -854,3 +846,7 @@ I would also make sure the pipeline uses an AWS IAM role or OIDC-based authentic
 * [Kubernetes probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
 * [Kubernetes init containers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
 * [Amazon ECR documentation](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
