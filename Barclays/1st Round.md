@@ -127,15 +127,7 @@
 
 ### Answer
 
-Sure. I’m a Cloud and Infrastructure Engineer with over five years of experience in IT infrastructure, Linux administration and cloud operations. I started with infrastructure and Linux operations, and gradually expanded my work towards AWS DevOps and Site Reliability Engineering, with a focus on automation, application deployments, production support and reliability.
-
-Currently, I’m working with Tata Consultancy Services as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My current project is a cloud-native banking application built around Java Spring Boot microservices and deployed on AWS EKS. The platform supports customer authentication, accounts, payments, card transactions, loans, statements and fraud detection.
-
-From the infrastructure and DevOps side, I support AWS and Linux operations, Kubernetes workloads, application deployments, CI/CD workflows and infrastructure changes through Terraform and CloudFormation. I also work with Docker and Helm for application packaging and Kubernetes deployment support. For monitoring and troubleshooting, I use tools such as CloudWatch, Prometheus and Grafana, along with centralised log-search tools such as Splunk and Kibana.
-
-My day-to-day work includes reviewing application and infrastructure health, investigating deployment or pod issues, supporting approved infrastructure changes, working on incidents and coordinating with development and QA teams. In a banking environment, I pay particular attention to service availability and transaction-related behaviour, not just whether the infrastructure is running.
-
-I hold RHCSA, Azure Fundamentals and AWS Solutions Architect – Associate certifications. I’m now looking to continue growing in cloud DevOps and SRE, especially around automation, platform reliability and production operations.
+Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
 
 # 2. You graduated in Mechanical Engineering. How did you move from Mechanical Engineering into IT?
 
@@ -958,3 +950,7 @@ kubectl rollout status deployment/<deployment-name> -n <namespace>
 * [AWS Application Load Balancer sticky sessions](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#sticky-sessions)
 * [AWS Network Load Balancer cross-zone settings](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html)
 * [Terraform S3 backend and state locking](https://developer.hashicorp.com/terraform/language/backend/s3)
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
