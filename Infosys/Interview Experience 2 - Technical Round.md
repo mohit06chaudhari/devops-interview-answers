@@ -234,3 +234,310 @@ aws sts get-caller-identity
 
 I would never hardcode AWS access keys in the Jenkinsfile. Credentials should be managed through IAM roles or Jenkins Credentials with restricted access.
 
+
+# 9. How do you back up Jenkins and Jenkins jobs?
+
+### Answer
+
+The main Jenkins data directory is called `JENKINS_HOME`. It contains the Jenkins configuration and job information.
+
+My backup approach would be:
+
+1. Back up the Jenkins configuration files.
+2. Back up the jobs directory, which contains job configuration.
+3. Back up required plugins and their versions.
+4. Securely back up credentials and other required secrets. The Jenkins encryption keys needed to restore them must also be protected.
+5. Store the backup in a secure location such as an encrypted S3 bucket.
+6. Take an EBS snapshot if Jenkins is hosted on EC2 and the storage design supports it.
+7. Test restoration periodically on a separate Jenkins instance.
+
+I would also keep Jenkinsfiles in Git wherever possible. This gives us version history for pipeline changes.
+
+I would not rely only on a backup file. I would test whether Jenkins can actually be restored and whether its jobs can run after recovery.
+
+# 10. Write a declarative Jenkins pipeline.
+
+### Answer
+
+A simple Declarative Pipeline for a Maven application would look like this:
+
+~~~groovy
+pipeline { // Start the Jenkins pipeline
+    agent any // Run on any available Jenkins agent
+
+    stages { // Start the pipeline stages
+
+        stage('Checkout') { // Get the source code
+            steps { // Start the checkout steps
+                checkout scm // Download code from the configured Git repository
+            } // End the checkout steps
+        } // End the Checkout stage
+
+        stage('Build') { // Build the Java application
+            steps { // Start the build steps
+                sh 'mvn clean compile' // Compile the application using Maven
+            } // End the build steps
+        } // End the Build stage
+
+        stage('Test') { // Run application tests
+            steps { // Start the test steps
+                sh 'mvn test' // Run the Maven unit tests
+            } // End the test steps
+        } // End the Test stage
+
+        stage('Package') { // Create the application package
+            steps { // Start the package steps
+                sh 'mvn package -DskipTests' // Create the package without running tests again
+            } // End the package steps
+        } // End the Package stage
+
+    } // End all stages
+} // End the pipeline
+~~~
+
+The pipeline checks out the source code, builds it, runs tests and creates the package. In a real project, I can add image creation, registry upload, deployment and approval stages as required.
+
+# 11. Write a Kubernetes Deployment YAML and explain every line.
+
+### Answer
+
+A basic Deployment YAML with three Nginx replicas would be:
+
+~~~yaml
+apiVersion: apps/v1              # Use the apps API
+kind: Deployment                 # Create a Deployment
+metadata:                        # Start Deployment details
+  name: nginx-deployment         # Give the Deployment a name
+spec:                            # Start the desired configuration
+  replicas: 3                    # Run three Pods
+  selector:                      # Tell Deployment which Pods it manages
+    matchLabels:                 # Match Pods using this label
+      app: nginx                 # Select Pods with app=nginx
+  template:                      # Define the Pod template
+    metadata:                    # Start Pod details
+      labels:                    # Add a label to the Pod
+        app: nginx               # This label must match the selector
+    spec:                        # Start container configuration
+      containers:                # List containers in the Pod
+        - name: nginx             # Give the container a name
+          image: nginx            # Use the Nginx image
+          ports:                  # Declare container ports
+            - containerPort: 80    # Nginx listens on port 80
+~~~
+
+**Line-by-line explanation:**
+
+- `apiVersion`: tells Kubernetes which API version to use.
+- `kind`: tells Kubernetes that we want to create a Deployment.
+- `metadata.name`: gives the Deployment its name.
+- `spec.replicas`: tells Kubernetes to run three Pods.
+- `selector.matchLabels`: tells the Deployment how to identify its Pods.
+- `template`: defines how the Pods should be created.
+- `template.metadata.labels`: adds the label to each new Pod.
+- `containers`: lists the containers inside the Pod.
+- `name`: gives the container its name.
+- `image`: tells Kubernetes which container image to run.
+- `containerPort`: declares the application port used inside the container.
+
+The value under `matchLabels` must match the label under the Pod template. Otherwise, the Deployment will not correctly select its Pods.
+
+# 12. Which Linux commands do you use, such as pwd, top and df -h?
+
+### Answer
+
+I use Linux commands for navigation, process monitoring, memory, disk and log troubleshooting.
+
+~~~bash
+# Show the current directory
+pwd
+
+# List files and folders
+ls -l
+
+# Show CPU and process usage
+top
+
+# Show filesystem disk usage in human-readable format
+df -h
+
+# Show memory usage
+free -h
+
+# Show the size of a directory
+du -sh /var/log
+
+# Show system uptime and load average
+uptime
+
+# Show running processes
+ps -ef
+
+# Check the status of a service
+systemctl status nginx
+
+# View recent system logs
+journalctl -u nginx
+
+# Show the last lines of a log file
+tail -n 50 /var/log/messages
+~~~
+
+For example, if a server reports high disk usage, I start with `df -h` to identify the full filesystem and then use `du -sh` to find which directory is consuming space.
+
+# 13. How do you create Datadog monitors, starting from agent installation?
+
+### Answer
+
+I understand the setup process, but Datadog is not listed as one of the monitoring tools I have used in my current production environment. My resume lists CloudWatch, Prometheus, Grafana and Nagios. So I would explain the Datadog process as follows:
+
+1. **Get the API key:** Create or use the organization's Datadog account and get the API key.
+2. **Install the Agent:** Install the Datadog Agent on the Linux or Windows servers that need monitoring.
+3. **Configure the Agent:** Set the API key, Datadog site and required host tags.
+4. **Verify the Agent:** Confirm that the Agent is running and that the host appears in Datadog.
+5. **Configure integrations:** Enable the required integrations to collect metrics from services such as Nginx or databases.
+6. **Create a monitor:** Go to Monitors, select New Monitor, and choose a metric monitor.
+7. **Select the metric:** Choose the metric to monitor, such as CPU usage or memory usage.
+8. **Set the condition:** Configure the threshold and evaluation period according to the application's agreed limits.
+9. **Add notifications:** Add the appropriate team email, Slack or other notification channel.
+10. **Test the alert:** Check that the monitor triggers and the correct team receives the notification.
+
+For example, a CPU monitor can notify the support team when CPU usage remains above the approved limit for the configured period.
+
+I would not choose an alert threshold randomly. I would use the application's baseline and agreed operational limits.
+
+# 14. How do you create Datadog dashboards?
+
+### Answer
+
+I understand the process, although I have not listed Datadog as a production monitoring tool in my resume.
+
+The basic steps are:
+
+1. Open Datadog and go to **Dashboards**.
+2. Select **New Dashboard**.
+3. Give the dashboard a name, such as Production Application Health.
+4. Select **Add Widget**.
+5. Choose a widget such as a timeseries graph, query value or table.
+6. Select the metric to display, such as CPU, memory, disk usage or request latency.
+7. Add filters or tags for the environment, host or application.
+8. Arrange the widgets so related metrics are together.
+9. Save and share the dashboard with the team.
+
+For an application dashboard, I would include CPU, memory, disk, request count, latency, error rate and application health. The exact dashboard depends on what the team needs to monitor.
+
+# 15. How do you install Datadog agents on Linux and Windows?
+
+### Answer
+
+**On Linux:**
+
+1. Get the Datadog API key and confirm the correct Datadog site.
+2. Open a terminal with the required administrator/root permissions.
+3. Run the official Datadog Agent installation command.
+4. Verify that the Agent service is running.
+5. Confirm that the server appears in the Datadog host list.
+
+Simple example for Agent 7:
+
+~~~bash
+# Install the Datadog Agent using the organization's API key
+DD_API_KEY="YOUR_API_KEY" DD_SITE="datadoghq.com" bash -c "$(curl -L https://install.datadoghq.com/scripts/install_script_agent7.sh)"
+
+# Check whether the Datadog Agent service is running
+sudo systemctl status datadog-agent
+
+# Check the Agent status and enabled integrations
+sudo datadog-agent status
+~~~
+
+I would replace the API key and site with the values provided by the organization. I would never expose the API key in screenshots, tickets or shared logs.
+
+**On Windows:**
+
+1. Download the Datadog Agent MSI installer.
+2. Run the installer as Administrator.
+3. Enter the Datadog API key and correct Datadog site.
+4. Complete the installation.
+5. Open Windows Services and confirm that the DatadogAgent service is running.
+6. Open Datadog Agent Manager or run the Agent status command to verify it.
+
+A simple command-line installation example, from an elevated Command Prompt or PowerShell, is:
+
+~~~powershell
+# Install the Datadog Agent using the organization's API key
+msiexec /qn /i datadog-agent-7-latest.amd64.msi APIKEY="YOUR_API_KEY" SITE="datadoghq.com"
+~~~
+
+The installer file should be downloaded first, and the command should be run with administrator permissions.
+
+# 16. Have you worked with Helm charts? What is a Helm chart?
+
+### Answer
+
+Yes. I have worked with Helm charts for Kubernetes application deployment support.
+
+A Helm chart is a package that contains the Kubernetes configuration needed to deploy an application. It helps us reuse the same deployment configuration across different environments.
+
+A chart commonly contains:
+
+- **Chart.yaml:** Basic chart information, such as name and version.
+- **values.yaml:** Default values such as image, replica count and ports.
+- **templates/:** Kubernetes YAML templates for Deployments, Services and other resources.
+- **charts/:** Optional dependent charts.
+
+For example, instead of maintaining separate Deployment YAML files for development, QA and production, we can use one chart and provide different values for each environment.
+
+Simple commands:
+
+~~~bash
+# Create a sample Helm chart
+helm create myapp
+
+# Install the chart in Kubernetes
+helm install myapp ./myapp
+
+# Update the installed chart after changing its values
+helm upgrade myapp ./myapp
+~~~
+
+The main benefit is reusable and consistent Kubernetes deployment configuration. We can change values for each environment without maintaining completely separate YAML files.
+
+---
+
+## Accuracy Notes
+
+- The experience and skills answer is based on the latest supplied resume: 5+ years at TCS, AWS infrastructure, Linux, Terraform, CloudFormation, Ansible, Jenkins/GitLab CI/CD, Docker, Kubernetes/Helm, monitoring, Bash/Python and RHCSA, Azure Fundamentals and AWS Solutions Architect – Associate.
+- The resume supports Jenkins build and deployment workflow experience. The Jenkins examples are practical interview explanations; do not claim to have independently built every job type or configured every agent connection method unless that matches your work.
+- Datadog is not listed in the latest resume. Answers 13–15 explicitly distinguish technical understanding from confirmed production hands-on experience.
+- The AWS architecture, Terraform example, Jenkins pipeline, Kubernetes YAML and Helm commands are illustrative interview examples, not claims that this exact configuration is currently deployed at TCS.
+- Use your actual Jenkins tool names, agent setup, backup frequency, AWS permissions and environment details if the interviewer asks for specifics.
+
+## Official Technical References
+
+### AWS
+- [AWS Well-Architected: Deploy the workload to multiple locations](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html)
+- [AWS Well-Architected: Load balancing](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/perf_networking_load_balancing_distribute_traffic.html)
+- [Amazon RDS Multi-AZ deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)
+
+### Terraform
+- [Terraform for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)
+- [Terraform modules overview](https://developer.hashicorp.com/terraform/tutorials/modules/module)
+- [Terraform S3 backend and state locking](https://developer.hashicorp.com/terraform/language/backend/s3)
+
+### Jenkins
+- [Using Jenkins agents](https://www.jenkins.io/doc/book/using/using-agents/)
+- [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/)
+- [Backing up and restoring Jenkins](https://www.jenkins.io/doc/book/system-administration/backing-up/)
+
+### Datadog
+- [Datadog Agent overview](https://docs.datadoghq.com/agent/)
+- [Install and configure the Agent on Linux](https://docs.datadoghq.com/agent/supported_platforms/linux/)
+- [Install the Agent on Windows](https://docs.datadoghq.com/agent/supported_platforms/windows/)
+- [Agent status and commands](https://docs.datadoghq.com/agent/configuration/agent-commands/)
+- [Create a metric monitor](https://docs.datadoghq.com/monitors/types/metric/)
+- [Create dashboards and add widgets](https://docs.datadoghq.com/dashboards/widgets/)
+
+### Kubernetes and Helm
+- [Kubernetes Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Helm chart structure](https://docs.helm.sh/docs/topics/charts/)
+- [Helm getting started](https://docs.helm.sh/docs/chart_template_guide/getting_started/)
