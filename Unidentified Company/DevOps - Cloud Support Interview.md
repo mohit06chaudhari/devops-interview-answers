@@ -107,11 +107,7 @@ use?
 
 **Suggested answer:**
 
-"I'm a Cloud and DevOps Support Engineer with over five years of experience in cloud infrastructure operations and production support. I'm currently working with Tata Consultancy Services as an AWS Dev Operations Engineer in the Cloud Infrastructure Operations team.
-
-My work covers AWS and GCP environments, Linux administration, Kubernetes workload operations across EKS and GKE, Docker and Helm-based deployments, and CI/CD workflows using Jenkins and GitLab. I also work with Terraform, CloudFormation, Ansible, Python and Bash automation, and monitoring tools such as CloudWatch, Prometheus, Grafana and Nagios.
-
-I coordinate with Development and QA teams on build, deployment and production issues, and I am involved in incident, change and release activities. My main focus is stable application delivery and reliable cloud operations."
+"I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026."
 
 **Keep in mind:** The resume confirms 5+ years overall experience. Do not describe all of those years as dedicated Kubernetes engineering experience.
 
@@ -635,32 +631,7 @@ GitHub workflow → ARC runner scale set → ephemeral runner Pod → Terraform 
 
 # Resume Alignment and Accuracy Notes
 
-The answers use the available cloud-support resume, **Mohit_Chaudhari_Persistent_GCP_DevOps_Support_Engineer_189184_Updated.pdf**, as the candidate evidence for this interview set.
-
-The resume supports:
-- 5+ years of overall cloud and DevOps support experience at TCS from April 2021.
-- AWS and GCP cloud exposure; EKS, GKE and Minikube listed for Kubernetes.
-- Docker-based application packaging, Kubernetes workload deployment and runtime operations, and Helm-based releases.
-- Jenkins and GitLab delivery workflows using Git and Maven, with build, automated testing and deployment work for Java, Python and Node.js applications.
-- AWS Secrets Manager, IAM, KMS, GuardDuty, WAF and Security Hub in the security toolkit.
-- CloudWatch, Prometheus, Grafana, Nagios, Splunk, Kibana and DLM Dashboard for monitoring and observability.
-- Terraform, AWS CloudFormation, Ansible, Python and Bash.
-- Blue-green, rolling and canary release approaches.
-- Troubleshooting of build, integration and deployment failures.
-
-The resume does **not** establish:
-- An exact number of Kubernetes-only years.
-- A production cluster count.
-- A named Ingress controller or completed Ingress NGINX-to-Gateway API migration.
-- Hands-on NetworkPolicy implementation, Rancher administration or a specific Kubernetes multi-cluster management tool.
-- A named Docker base image, container registry or image-scanning product.
-- Whether GitHub Actions ran on GitHub-hosted, persistent self-hosted or ephemeral Kubernetes runners.
-- A production implementation of Actions Runner Controller or a particular dynamic-runner architecture.
-
-Where the interviewer asks about these areas, the answers separate confirmed resume experience from technical knowledge and proposed implementation. Do not convert a suggested design into a claim of past production experience.
-
----
-
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. Kubernetes – Ingress NGINX retirement announcement: https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
