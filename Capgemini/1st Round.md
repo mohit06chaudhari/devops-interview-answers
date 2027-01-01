@@ -371,47 +371,20 @@ I generally use Bash for tasks close to the Linux operating system and Python wh
 Yes. A basic Declarative Jenkins pipeline for a Java application can look like this:
 
 ```groovy
-pipeline {  // Start the Jenkins pipeline.
-    agent any  // Choose where the pipeline runs.
-
-    stages {  // Start the pipeline stages.
-        stage('Checkout') {  // Name this stage.
-            steps {  // Start the stage steps.
-                checkout scm  // Get the source code.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Build') {  // Name this stage.
-            steps {  // Start the stage steps.
-                sh 'mvn clean compile'  // Run a shell command.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Test') {  // Name this stage.
-            steps {  // Start the stage steps.
-                sh 'mvn test'  // Run a shell command.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Package') {  // Name this stage.
-            steps {  // Start the stage steps.
-                sh 'mvn package -DskipTests'  // Run a shell command.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-    }  // End this Jenkins block.
-
-    post {  // Configure this pipeline step.
-        always {  // Configure this pipeline step.
-            junit 'target/surefire-reports/*.xml'  // Configure this pipeline step.
-        }  // End this Jenkins block.
-        success {  // Configure this pipeline step.
-            echo 'Build completed successfully'  // Print a message in the Jenkins log.
-        }  // End this Jenkins block.
-        failure {  // Configure this pipeline step.
-            echo 'Build failed. Check the console output.'  // Print a message in the Jenkins log.
-        }  // End this Jenkins block.
-    }  // End this Jenkins block.
-}  // End this Jenkins block.
+pipeline { // Start the Jenkins pipeline.
+    agent any // Use any available Jenkins agent.
+    stages { // Start the stages.
+        stage('Checkout') { // Get the source code.
+            steps { checkout scm } // Check out the Git repository.
+        } // End Checkout stage.
+        stage('Build') { // Build the application.
+            steps { sh 'mvn clean package' } // Build and package with Maven.
+        } // End Build stage.
+        stage('Test') { // Run the tests.
+            steps { sh 'mvn test' } // Run Maven tests.
+        } // End Test stage.
+    } // End the stages.
+} // End the pipeline.
 ```
 
 This pipeline checks out the code, builds the application, runs unit tests, packages the application and publishes the test results. The actual build command depends on the application's Maven configuration.
@@ -424,64 +397,22 @@ This pipeline checks out the code, builds the application, runs unit tests, pack
 Yes. In Declarative Pipeline, I can define parameters, environment variables, a scheduled trigger and parallel stages.
 
 ```groovy
-pipeline {  // Start the Jenkins pipeline.
-    agent any  // Choose where the pipeline runs.
-
-    parameters {  // Start the job parameters.
-        choice(  // Configure this pipeline step.
-            name: 'ENVIRONMENT',  // Configure this pipeline step.
-            choices: ['SIT', 'UAT', 'PROD'],  // Configure this pipeline step.
-            description: 'Select the deployment environment'  // Configure this pipeline step.
-        )  // Configure this pipeline step.
-    }  // End this Jenkins block.
-
-    environment {  // Set pipeline environment values.
-        APP_NAME = 'sample-service'  // Configure this pipeline step.
-        IMAGE_TAG = "${BUILD_NUMBER}"  // Configure this pipeline step.
-    }  // End this Jenkins block.
-
-    triggers {  // Set when the pipeline starts.
-        cron('H 2 * * *')  // Configure this pipeline step.
-    }  // End this Jenkins block.
-
-    stages {  // Start the pipeline stages.
-        stage('Checkout') {  // Name this stage.
-            steps {  // Start the stage steps.
-                checkout scm  // Get the source code.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Build') {  // Name this stage.
-            steps {  // Start the stage steps.
-                sh 'mvn clean package'  // Run a shell command.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Parallel Validation') {  // Name this stage.
-            parallel {  // Run these stages at the same time.
-                stage('Unit Tests') {  // Name this stage.
-                    steps {  // Start the stage steps.
-                        sh 'mvn test'  // Run a shell command.
-                    }  // End this Jenkins block.
-                }  // End this Jenkins block.
-                stage('Static Checks') {  // Name this stage.
-                    steps {  // Start the stage steps.
-                        echo 'Run the configured static/code-quality checks here'  // Print a message in the Jenkins log.
-                    }  // End this Jenkins block.
-                }  // End this Jenkins block.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Deploy') {  // Name this stage.
-            when {  // Set a condition for this stage.
-                expression { params.ENVIRONMENT != 'PROD' }  // Configure this pipeline step.
-            }  // End this Jenkins block.
-            steps {  // Start the stage steps.
-                echo "Deploying ${env.APP_NAME} to ${params.ENVIRONMENT}"  // Print a message in the Jenkins log.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-    }  // End this Jenkins block.
-}  // End this Jenkins block.
+pipeline { // Start the Jenkins pipeline.
+    agent any // Use an available agent.
+    parameters { choice(name: 'ENV', choices: ['DEV', 'UAT', 'PROD']) } // Let the user choose an environment.
+    environment { APP_NAME = 'sample-app' } // Set a reusable variable.
+    triggers { cron('H 2 * * *') } // Run every day around 2 AM.
+    stages { // Start the stages.
+        stage('Build') { steps { sh 'mvn clean package' } } // Build the application.
+        stage('Tests') { // Run checks in parallel.
+            parallel { // Start parallel stages.
+                stage('Unit') { steps { sh 'mvn test' } } // Run unit tests.
+                stage('Quality') { steps { echo 'Run code checks' } } // Run the configured checks.
+            } // End parallel stages.
+        } // End Tests stage.
+        stage('Deploy') { steps { echo "Deploying ${APP_NAME} to ${ENV}" } } // Deploy to the chosen environment.
+    } // End stages.
+} // End pipeline.
 ```
 
 This example demonstrates the Jenkins syntax. In a real pipeline, I would keep production deployment behind the required approval, credentials and change-control process. The `cron` schedule should also match the application's build requirement; it is not needed for every pipeline.
@@ -543,25 +474,19 @@ It is useful when different stages need different agents or when I want to avoid
 Example:
 
 ```groovy
-pipeline {  // Start the Jenkins pipeline.
-    agent none  // Choose where the pipeline runs.
-
-    stages {  // Start the pipeline stages.
-        stage('Build') {  // Name this stage.
-            agent { label 'linux-java' }  // Choose where the pipeline runs.
-            steps {  // Start the stage steps.
-                sh 'mvn clean package'  // Run a shell command.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-
-        stage('Container Build') {  // Name this stage.
-            agent { label 'docker' }  // Choose where the pipeline runs.
-            steps {  // Start the stage steps.
-                sh 'docker build -t sample-app:1.0 .'  // Run a shell command.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-    }  // End this Jenkins block.
-}  // End this Jenkins block.
+pipeline { // Start the Jenkins pipeline.
+    agent none // Do not assign one agent to the whole pipeline.
+    stages { // Start the stages.
+        stage('Build') { // Build on a Linux agent.
+            agent { label 'linux-java' } // Select a Java build agent.
+            steps { sh 'mvn clean package' } // Build the application.
+        } // End Build stage.
+        stage('Docker') { // Build the container image.
+            agent { label 'docker' } // Select an agent with Docker.
+            steps { sh 'docker build -t sample-app:1.0 .' } // Build the image.
+        } // End Docker stage.
+    } // End stages.
+} // End pipeline.
 ```
 
 Here, the build and Docker stages can run on agents that have different tools installed.
@@ -743,25 +668,17 @@ I keep the pipeline reusable and pass the target environment as a parameter. Env
 For example:
 
 ```groovy
-parameters {  // Start the job parameters.
-    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Select environment')  // Configure this pipeline step.
-}  // End this Jenkins block.
+parameters { // Start job parameters.
+    choice(name: 'ENVIRONMENT', choices: ['DEV', 'UAT', 'PROD']) // Let the user select an environment.
+} // End parameters.
 
-stages {  // Start the pipeline stages.
-    stage('Deploy') {  // Name this stage.
-        steps {  // Start the stage steps.
-            script {  // Run a small Groovy script.
-                if (params.ENVIRONMENT == 'SIT') {  // Check this condition.
-                    echo 'Deploy using SIT configuration'  // Print a message in the Jenkins log.
-                } else if (params.ENVIRONMENT == 'UAT') {  // Configure this pipeline step.
-                    echo 'Deploy using UAT configuration'  // Print a message in the Jenkins log.
-                } else {  // Configure this pipeline step.
-                    echo 'Deploy using PROD configuration after approval'  // Print a message in the Jenkins log.
-                }  // End this Jenkins block.
-            }  // End this Jenkins block.
-        }  // End this Jenkins block.
-    }  // End this Jenkins block.
-}  // End this Jenkins block.
+stages { // Start pipeline stages.
+    stage('Deploy') { // Start deployment.
+        steps { // Start the steps.
+            echo "Deploy to ${params.ENVIRONMENT}" // Show the selected environment.
+        } // End steps.
+    } // End Deploy stage.
+} // End stages.
 ```
 
 In the real deployment, I would call the approved deployment scripts or tools and use the correct credentials for that environment. I would also add a manual approval gate before production and restrict who can trigger it.
