@@ -62,11 +62,7 @@ I can adapt to the shift model based on the team's requirements.
 
 ### Answer
 
-My work is mainly around enterprise infrastructure and cloud operations. It includes Linux server administration, AWS infrastructure support, application deployment and CI/CD support, monitoring and production troubleshooting.
-
-At the team level, the work covers infrastructure operations and changes, server and storage support, access management, deployment coordination, monitoring and incident handling. We also work with development and QA teams when an application build, deployment or production issue requires infrastructure support.
-
-My role is to help keep the infrastructure stable, support application delivery and resolve operational issues. I would explain the exact client environment and project scope based on the work assigned to my team.
+My work is centred on AWS DevOps and cloud infrastructure operations. It includes AWS infrastructure provisioning and operations, Terraform and CloudFormation changes, CI/CD and build workflow support, Docker and Kubernetes deployment support, monitoring, production troubleshooting, and incident and change management. Linux administration is also part of my infrastructure responsibilities, including filesystems, permissions, patching and LVM. I coordinate with Development and QA teams during builds, releases and troubleshooting. The resume does not name a specific client or project, so I would describe the exact environment only when it is confirmed.
 
 # HR Follow-up – Answers
 
@@ -91,3 +87,7 @@ I am looking for a good team environment, clear responsibilities, opportunities 
 - The project and responsibility answer is based on the supplied resume: enterprise AWS infrastructure operations, Linux administration, CI/CD and deployment support, monitoring, incident/change management and collaboration with Development and QA.
 - The answers describe professional expectations and willingness to work in rotational shifts. Adjust them if your current availability or preference has changed.
 - No exact Infosys benefits, compensation range, project name, client name or team structure has been assumed.
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
