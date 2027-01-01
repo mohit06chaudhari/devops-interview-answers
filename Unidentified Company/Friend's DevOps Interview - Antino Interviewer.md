@@ -274,34 +274,35 @@ For example, I can route /api to the API Service and /web to the frontend Servic
 **Example Ingress:**
 
 ~~~yaml
-apiVersion: networking.k8s.io/v1  # Choose the Kubernetes API version.
-kind: Ingress  # Choose the resource type.
-metadata:  # Start the resource details.
-  name: app-ingress  # Set the resource name.
-  namespace: app  # Choose the namespace.
-  annotations:  # This line sets the required value.
-    kubernetes.io/ingress.class: alb  # This line sets the required value.
-    alb.ingress.kubernetes.io/scheme: internet-facing  # This line sets the required value.
-    alb.ingress.kubernetes.io/target-type: ip  # This line sets the required value.
-spec:  # Start the desired configuration.
-  rules:  # This line sets the required value.
-    - host: example.com  # Add an item to the list.
-      http:  # This line sets the required value.
-        paths:  # This line sets the required value.
-          - path: /api  # Add an item to the list.
-            pathType: Prefix  # This line sets the required value.
-            backend:  # This line sets the required value.
-              service:  # This line sets the required value.
-                name: api-service  # Set the resource name.
-                port:  # This line sets the required value.
-                  number: 80  # This line sets the required value.
-          - path: /web  # Add an item to the list.
-            pathType: Prefix  # This line sets the required value.
-            backend:  # This line sets the required value.
-              service:  # This line sets the required value.
-                name: web-service  # Set the resource name.
-                port:  # This line sets the required value.
-                  number: 80  # This line sets the required value.
+# Create an Ingress for public HTTP routing.
+apiVersion: networking.k8s.io/v1 # Use the Ingress API.
+kind: Ingress # Create an Ingress.
+metadata: # Set Ingress details.
+  name: app-ingress # Name the Ingress.
+  namespace: app # Use the app namespace.
+  annotations: # Set AWS Load Balancer Controller options.
+    alb.ingress.kubernetes.io/scheme: internet-facing # Create a public ALB.
+    alb.ingress.kubernetes.io/target-type: ip # Route directly to Pod IPs.
+spec: # Set routing rules.
+  ingressClassName: alb # Use the ALB controller.
+  rules: # Start host rules.
+    - host: example.com # Match this hostname.
+      http: # Use HTTP routing.
+        paths: # Start path rules.
+          - path: /api # Match the /api path.
+            pathType: Prefix # Match this path and children.
+            backend: # Choose the backend Service.
+              service: # Point to a Kubernetes Service.
+                name: api-service # Use the API Service.
+                port: # Set Service port.
+                  number: 80 # Use Service port 80.
+          - path: /web # Match the /web path.
+            pathType: Prefix # Match this path and children.
+            backend: # Choose the backend Service.
+              service: # Point to a Kubernetes Service.
+                name: web-service # Use the web Service.
+                port: # Set Service port.
+                  number: 80 # Use Service port 80.
 ~~~
 
 In a current cluster, I would follow the installed controller's recommended IngressClass configuration and annotation format, and add TLS and health-check settings required by the application.
