@@ -69,7 +69,7 @@ This round covered both HR screening and practical operations. The interviewer c
 
 ### Answer
 
-Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
+I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026.
 
 # 2. What is your notice period?
 
@@ -129,13 +129,13 @@ I would use the Linux `find` command. First, I would display the files to make s
 #!/bin/bash
 # Run this script using Bash
 
-DIR="/tmp/test"  # Folder where I want to find old files
+DIR="/tmp/test"  # Folder where I want to find old files  # Set a value used below.
 
 # Show files that are older than 7 days
-find "$DIR" -type f -mtime +7 -print
+find "$DIR" -type f -mtime +7 -print  # Find matching files.
 
 # Delete the same files after checking the list
-find "$DIR" -type f -mtime +7 -delete
+find "$DIR" -type f -mtime +7 -delete  # Find matching files.
 ```
 
 In this script:
@@ -202,16 +202,16 @@ These are some simple commands I use while checking a Pod:
 
 ```bash
 # Show Pods in all namespaces
-kubectl get pods -A
+kubectl get pods -A  # List a Kubernetes resource.
 
 # Show details of one Pod
-kubectl describe pod <pod-name> -n <namespace>
+kubectl describe pod <pod-name> -n <namespace>  # Show details and events.
 
 # Show logs from one Pod
-kubectl logs <pod-name> -n <namespace>
+kubectl logs <pod-name> -n <namespace>  # Read the container logs.
 
 # Show recent events in a namespace
-kubectl get events -n <namespace>
+kubectl get events -n <namespace>  # List a Kubernetes resource.
 ```
 
 I use these commands to check whether a Pod is running, why it may not be starting, and whether the application is showing errors.
@@ -336,4 +336,4 @@ The exact number of dashboards depends on the application and environment, so I 
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
