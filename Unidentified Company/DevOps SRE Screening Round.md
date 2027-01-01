@@ -103,22 +103,14 @@ For example, a script could check whether a list of EC2 instances is running and
 **Simple example – read and report instance IDs with Boto3:**
 
 ~~~python
-import boto3  # Import the required library.
+import boto3  # Import the AWS SDK for Python.
 
-# Create an EC2 client using the configured AWS identity and region.
-ec2 = boto3.client("ec2", region_name="ap-south-1")  # Set or process this value.
+ec2 = boto3.client("ec2", region_name="ap-south-1")  # Connect to EC2 in this region.
+response = ec2.describe_instances()  # Get information about EC2 instances.
 
-# Request information about instances that are currently running.
-response = ec2.describe_instances(  # Set or process this value.
-    Filters=[{"Name": "instance-state-name", "Values": ["running"]}]  # Set or process this value.
-)  # Set or process this value.
-
-# Walk through every reservation returned by AWS.
-for reservation in response["Reservations"]:  # Repeat this step for each item.
-    # Walk through the instances in this reservation.
-    for instance in reservation["Instances"]:  # Repeat this step for each item.
-        # Print the instance ID and current state for the audit output.
-        print(instance["InstanceId"], instance["State"]["Name"])  # Display the result.
+for reservation in response["Reservations"]:  # Go through each group of instances.
+    for instance in reservation["Instances"]:  # Go through each instance.
+        print(instance["InstanceId"])  # Print the instance ID.
 ~~~
 
 For production use, I would add pagination, error handling, structured logs, account/region validation and least-privilege IAM permissions. This is an example design, not a claim that this exact script is in the resume.
