@@ -264,26 +264,26 @@ Example policy to restrict ingress to backend Pods so only frontend Pods from a 
 
 ~~~yaml
 apiVersion: networking.k8s.io/v1 # Use the NetworkPolicy API.
-kind: NetworkPolicy # Create a policy.
-metadata:
+kind: NetworkPolicy # Create a network policy.
+metadata: # Set policy details.
   name: allow-frontend-only # Name the policy.
   namespace: backend # Protect backend Pods.
-spec:
-  podSelector:
-    matchLabels:
+spec: # Set policy rules.
+  podSelector: # Select the Pods to protect.
+    matchLabels: # Match by label.
       app: backend # Select backend Pods.
-  policyTypes:
+  policyTypes: # Choose traffic direction.
     - Ingress # Control incoming traffic.
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              name: frontend # Allow only frontend namespace.
-          podSelector:
-            matchLabels:
-              app: frontend # Allow only frontend Pods.
-      ports:
-        - protocol: TCP
+  ingress: # List allowed sources.
+    - from: # Start source rules.
+        - namespaceSelector: # Select the source namespace.
+            matchLabels: # Match namespace labels.
+              name: frontend # Allow frontend namespace.
+          podSelector: # Select source Pods.
+            matchLabels: # Match Pod labels.
+              app: frontend # Allow frontend Pods only.
+      ports: # Set the allowed ports.
+        - protocol: TCP # Use TCP.
           port: 8080 # Allow backend port 8080.
 ~~~
 
