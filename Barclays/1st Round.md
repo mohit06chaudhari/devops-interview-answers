@@ -802,14 +802,12 @@ Yes. My resume confirms that I have used Bash and Python for system-administrati
 Instead of logging in to each server and running the same commands manually, a script can read a server list and collect hostname, uptime, memory, filesystem and failed-service information:
 
 ```bash
-#!/bin/bash
+#!/bin/bash  # Run this file with Bash.
 
-while read -r host; do  # Run this step.
-  echo "===== $host ====="  # Set a value used by the script.
-  ssh -o ConnectTimeout=5 "$host" \
-  # Set a value used by the script.
-    'hostname; uptime; free -h; df -h; systemctl --failed'  # Run this step.
-done < servers.txt  # Run this step.
+while read -r host; do  # Read one server name at a time.
+  echo "Checking $host"  # Show which server is being checked.
+  ssh -o ConnectTimeout=5 "$host" "hostname; uptime; free -h; df -h"  # Run simple health checks on that server.
+done < servers.txt  # Read server names from this file.
 ```
 
 **Illustrative example 2: Filtering application errors using Python**
