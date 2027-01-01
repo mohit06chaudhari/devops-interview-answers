@@ -396,26 +396,26 @@ Yes. In a Jenkins Declarative Pipeline, I can define a Groovy function outside t
 For example:
 
 ~~~groovy
-// Create a small function that can be reused in stages.
-def showMessage(String stageName) { // Define the function.
-    echo "Running stage: " + stageName // Print the stage name.
-}
+// Reuse this function in multiple stages.
+def showMessage(String stageName) { // Define a function.
+    echo "Running: " + stageName // Print the stage name.
+} // End the function.
 
-pipeline { // Start the Jenkins pipeline.
+pipeline { // Start the pipeline.
     agent any // Use an available agent.
-    stages { // Start the stages.
-        stage('Build') { // Build stage.
-            steps { // Start the steps.
+    stages {
+        stage('Build') {
+            steps {
                 script { showMessage('Build') } // Call the function.
-            } // End steps.
-        } // End Build stage.
-        stage('Test') { // Test stage.
-            steps { // Start the steps.
-                script { showMessage('Test') } // Call the same function.
-            } // End steps.
-        } // End Test stage.
-    } // End stages.
-} // End pipeline.
+            }
+        }
+        stage('Test') {
+            steps {
+                script { showMessage('Test') } // Call it again.
+            }
+        }
+    }
+} // End the pipeline.
 ~~~
 
 For a larger team or multiple Jenkinsfiles, I would normally move common functions into a **Jenkins Shared Library**. That makes the code reusable across multiple pipelines and easier to maintain.
