@@ -268,17 +268,17 @@ I would check the Pod status, previous logs, current memory usage and historical
 Simple commands:
 
 ```bash
-# Check Pod status and restart count
-kubectl get pods -n <namespace>  # List a Kubernetes resource.
+# Check Pod status and restart count.
+kubectl get pods -n <namespace> # List Pods and restarts.
 
-# Check why the Pod was terminated
-kubectl describe pod <pod-name> -n <namespace>  # Show details and events.
+# Check why the Pod stopped.
+kubectl describe pod <pod-name> -n <namespace> # Show events and termination reason.
 
-# Check current Pod memory usage
-kubectl top pod <pod-name> -n <namespace>  # Set or check this value.
+# Check Pod memory usage.
+kubectl top pod <pod-name> -n <namespace> # Show CPU and memory.
 
-# Check logs from the previous container
-kubectl logs <pod-name> -n <namespace> --previous  # Read the container logs.
+# Check logs from the previous container.
+kubectl logs <pod-name> -n <namespace> --previous # Read previous container logs.
 ```
 
 I would not simply increase memory without checking the reason.
@@ -494,14 +494,14 @@ I would follow the traffic path from the client to the application.
 Simple commands:
 
 ```bash
-# Check DNS resolution
-nslookup example.com  # Check DNS resolution.
+# Check DNS resolution.
+nslookup example.com # Resolve the domain.
 
-# Check whether TCP port 443 is reachable
-nc -vz <server-ip> 443  # Set or check this value.
+# Check whether TCP port 443 is reachable.
+nc -vz <server-ip> 443 # Test the TCP connection.
 
-# Check the HTTP or HTTPS connection
-curl -v https://example.com  # Test the HTTP endpoint.
+# Check the HTTPS response.
+curl -v https://example.com # Show connection and HTTP details.
 ```
 
 I would compare the results from the client, application VM and load balancer path to isolate the failing network hop.
