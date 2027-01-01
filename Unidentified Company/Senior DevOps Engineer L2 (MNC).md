@@ -125,33 +125,20 @@ For example, a build job may check out code, set up Java, run Maven tests and up
 **Simple YAML example:**
 
 ~~~yaml
-name: Java CI  # Set the resource name.
+name: Java CI # Name the workflow.
 
-on:  # This line sets the required value.
-  pull_request:  # This line sets the required value.
-  push:  # This line sets the required value.
-    branches:  # This line sets the required value.
-      - main  # Add an item to the list.
+on: # Choose workflow triggers.
+  push: # Run when code is pushed.
+  pull_request: # Run when a pull request is opened.
 
-permissions:  # This line sets the required value.
-  contents: read  # This line sets the required value.
-
-jobs:  # This line sets the required value.
-  build:  # This line sets the required value.
-    runs-on: ubuntu-latest  # This line sets the required value.
-
-    steps:  # This line sets the required value.
-      - name: Checkout source code  # Add an item to the list.
-        uses: actions/checkout@v4  # This line sets the required value.
-
-      - name: Set up Java  # Add an item to the list.
-        uses: actions/setup-java@v4  # This line sets the required value.
-        with:  # This line sets the required value.
-          distribution: temurin  # This line sets the required value.
-          java-version: '17'  # This line sets the required value.
-
-      - name: Build and test  # Add an item to the list.
-        run: mvn clean verify  # This line sets the required value.
+jobs: # Start workflow jobs.
+  build: # Name this job.
+    runs-on: ubuntu-latest # Use a GitHub-hosted Linux runner.
+    steps: # Start the job steps.
+      - name: Checkout code # Name the step.
+        uses: actions/checkout@v4 # Download the repository.
+      - name: Build and test # Name the step.
+        run: mvn clean verify # Build the Java app and run tests.
 ~~~
 
 The example is illustrative. In a real repository, action versions, Java version, permissions and build commands should match the organization's approved standards.
@@ -189,34 +176,23 @@ Jobs run in parallel by default unless we use `needs` to make one job wait for a
 **Hierarchy:**
 
 ~~~yaml
-name: Application CI  # Set the resource name.
+name: Build and deploy # Name the workflow.
 
-on:  # This line sets the required value.
-  push:  # This line sets the required value.
-  pull_request:  # This line sets the required value.
+on: # Choose workflow triggers.
+  push: # Run when code is pushed.
+    branches: [main] # Run for the main branch.
 
-permissions:  # This line sets the required value.
-  contents: read  # This line sets the required value.
-
-env:  # This line sets the required value.
-  APP_ENV: test  # This line sets the required value.
-
-jobs:  # This line sets the required value.
-  build:  # This line sets the required value.
-    runs-on: ubuntu-latest  # This line sets the required value.
-    steps:  # This line sets the required value.
-      - name: Checkout code  # Add an item to the list.
-        uses: actions/checkout@v4  # This line sets the required value.
-
-      - name: Run build  # Add an item to the list.
-        run: echo "Build application"  # This line sets the required value.
-
-  deploy:  # This line sets the required value.
-    needs: build  # This line sets the required value.
-    runs-on: ubuntu-latest  # This line sets the required value.
-    steps:  # This line sets the required value.
-      - name: Deploy  # Add an item to the list.
-        run: echo "Deploy application"  # This line sets the required value.
+jobs: # Start workflow jobs.
+  build: # First job.
+    runs-on: ubuntu-latest # Use a hosted runner.
+    steps: # Start build steps.
+      - uses: actions/checkout@v4 # Download the code.
+      - run: mvn clean package # Build the application.
+  deploy: # Second job.
+    needs: build # Wait for the build job.
+    runs-on: ubuntu-latest # Use a hosted runner.
+    steps: # Start deployment steps.
+      - run: echo "Deploy the application" # Replace with the approved deploy command.
 ~~~
 
 **How to explain it:**
@@ -239,43 +215,30 @@ This allows the build and deployment jobs to run on different runners while usin
 **Example:**
 
 ~~~yaml
-name: Build and deploy  # Set the resource name.
+name: Share build artifact # Name the workflow.
 
-on:  # This line sets the required value.
-  push:  # This line sets the required value.
-    branches:  # This line sets the required value.
-      - main  # Add an item to the list.
+on: # Choose when it runs.
+  push: # Start after a push.
+    branches: [main] # Run for main.
 
-jobs:  # This line sets the required value.
-  build:  # This line sets the required value.
-    runs-on: ubuntu-latest  # This line sets the required value.
-    steps:  # This line sets the required value.
-      - name: Checkout code  # Add an item to the list.
-        uses: actions/checkout@v4  # This line sets the required value.
-
-      - name: Build application  # Add an item to the list.
-        run: |  # This line sets the required value.
-          mkdir -p output  # This line sets the required value.
-          echo "sample package" > output/app.jar  # This line sets the required value.
-
-      - name: Upload build artifact  # Add an item to the list.
-        uses: actions/upload-artifact@v4  # This line sets the required value.
-        with:  # This line sets the required value.
-          name: application-package  # Set the resource name.
-          path: output/app.jar  # This line sets the required value.
-
-  deploy:  # This line sets the required value.
-    needs: build  # This line sets the required value.
-    runs-on: ubuntu-latest  # This line sets the required value.
-    steps:  # This line sets the required value.
-      - name: Download build artifact  # Add an item to the list.
-        uses: actions/download-artifact@v5  # This line sets the required value.
-        with:  # This line sets the required value.
-          name: application-package  # Set the resource name.
-          path: ./package  # This line sets the required value.
-
-      - name: Verify downloaded package  # Add an item to the list.
-        run: ls -l ./package  # This line sets the required value.
+jobs: # Start jobs.
+  build: # Build job.
+    runs-on: ubuntu-latest # Use a hosted runner.
+    steps: # Start build steps.
+      - uses: actions/checkout@v4 # Download source code.
+      - run: mvn clean package # Build the Java package.
+      - uses: actions/upload-artifact@v4 # Save the build output.
+        with: # Set artifact details.
+          name: app-package # Name the artifact.
+          path: target/*.jar # Upload the JAR file.
+  deploy: # Deployment job.
+    needs: build # Wait for the build job.
+    runs-on: ubuntu-latest # Use a hosted runner.
+    steps: # Start deploy steps.
+      - uses: actions/download-artifact@v4 # Download the build output.
+        with: # Set download details.
+          name: app-package # Get the named artifact.
+      - run: ls -l # Check that the artifact exists.
 ~~~
 
 **Explain the important points:**
