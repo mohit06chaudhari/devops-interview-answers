@@ -32,3 +32,5 @@ All candidate-specific answers in this repository must align exclusively to the 
 
 Each company folder contains round-wise Markdown files. Original interviewer questions are preserved, followed by practical first-person answers, examples, commands, and configuration snippets where relevant.
 
+**Interview answer and code style:** Keep answers natural, direct and aligned only to resume V7. Clearly separate verified hands-on work from conceptual understanding or a proposed design. Code samples must be simple enough to write during a live interview, use familiar commands and short examples, and include a plain-language comment on every executable/configuration line. Avoid over-engineered scripts; explain optional production hardening separately.
+
