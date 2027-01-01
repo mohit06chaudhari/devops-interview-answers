@@ -133,13 +133,14 @@ I would use the Linux `find` command. First, I would display the files to make s
 
 ```bash
 #!/bin/bash
-# Select the folder where I want to check old files
-DIR="/path/to/directory"
+# Run this script using Bash
 
-# Display files older than 7 days
+DIR="/tmp/test"  # Folder where I want to find old files
+
+# Show files that are older than 7 days
 find "$DIR" -type f -mtime +7 -print
 
-# Delete files older than 7 days
+# Delete the same files after checking the list
 find "$DIR" -type f -mtime +7 -delete
 ```
 
@@ -202,7 +203,25 @@ Yes. I have submitted my resignation and I’m currently serving my notice perio
 
 ### Answer
 
-Yes. I have worked with Kubernetes, mainly in application deployment and workload-support activities. My exposure includes Pods, Deployments, Services, namespaces, configuration, Helm-based deployments and checking workload health. I have also supported Kubernetes workloads on EKS. When troubleshooting, I use commands such as `kubectl get pods`, `kubectl describe pod`, `kubectl logs` and `kubectl get events` to understand scheduling, startup, configuration or application issues.
+Yes. I have worked with Kubernetes, mainly in application deployment and workload-support activities. My exposure includes Pods, Deployments, Services, namespaces, configuration, Helm-based deployments and checking workload health. I have also supported Kubernetes workloads on EKS.
+
+These are some simple commands I use while checking a Pod:
+
+```bash
+# Show Pods in all namespaces
+kubectl get pods -A
+
+# Show details of one Pod
+kubectl describe pod <pod-name> -n <namespace>
+
+# Show logs from one Pod
+kubectl logs <pod-name> -n <namespace>
+
+# Show recent events in a namespace
+kubectl get events -n <namespace>
+```
+
+I use these commands to check whether a Pod is running, why it may not be starting, and whether the application is showing errors.
 
 
 # 15. What is a Kubelet?
