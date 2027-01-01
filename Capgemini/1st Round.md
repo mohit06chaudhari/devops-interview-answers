@@ -855,19 +855,19 @@ For example, when I run `docker run`, the client sends the request to the daemon
 For a Java application, a basic runtime Dockerfile can look like this. This example assumes the application has already been packaged as a JAR and uses Java 17; the version should match the application's actual runtime.
 
 ```dockerfile
-# Explain this Dockerfile instruction.
+# Start from a small Java runtime image.
 FROM eclipse-temurin:17-jre
 
-# Explain this Dockerfile instruction.
+# Set the application folder inside the image.
 WORKDIR /app
 
-# Explain this Dockerfile instruction.
+# Copy the JAR file into the image.
 COPY target/*.jar app.jar
 
-# Explain this Dockerfile instruction.
+# Document the port used by the application.
 EXPOSE 8080
 
-# Explain this Dockerfile instruction.
+# Start the Java application.
 ENTRYPOINT ["java", "-jar", "app.jar"]
 ```
 
@@ -899,9 +899,10 @@ Provides the default command or default arguments. It can be replaced by argumen
 Example:
 
 ```dockerfile
-# Explain this Dockerfile instruction.
+# Start the Java application.
 ENTRYPOINT ["java", "-jar", "app.jar"]
-# Explain this Dockerfile instruction.
+
+# Set the default Spring profile.
 CMD ["--spring.profiles.active=dev"]
 ```
 
@@ -1044,9 +1045,10 @@ This helps to:
 Example:
 
 ```dockerfile
-# Explain this Dockerfile instruction.
+# Set the Java version as a build argument.
 ARG JAVA_VERSION=17
-# Explain this Dockerfile instruction.
+
+# Use the selected Java runtime image.
 FROM eclipse-temurin:${JAVA_VERSION}-jre
 ```
 
@@ -1068,7 +1070,7 @@ docker build --build-arg JAVA_VERSION=17 -t my-app:1.0 .  # Set a value used by 
 Example:
 
 ```dockerfile
-# Explain this Dockerfile instruction.
+# Set the application port as an environment variable.
 ENV APP_PORT=8080
 ```
 
