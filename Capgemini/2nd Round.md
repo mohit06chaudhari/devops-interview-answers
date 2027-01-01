@@ -611,62 +611,62 @@ metadata: # Set Deployment details.
 spec: # Set desired state.
   replicas: 2 # Run two Pods.
   selector: # Select backend Pods.
-    matchLabels:
+    matchLabels: # Match by label.
       app: backend # Match app=backend.
-  template: # Define the Pod.
-    metadata:
-      labels:
-        app: backend # Add the matching label.
-    spec:
-      containers:
+  template: # Define the Pod template.
+    metadata: # Set Pod details.
+      labels: # Add Pod labels.
+        app: backend # Match the selector.
+    spec: # Set container details.
+      containers: # List containers.
         - name: backend # Name the container.
           image: <backend-image> # Use the backend image.
-          ports:
-            - containerPort: 8080 # App listens on 8080.
+          ports: # List container ports.
+            - containerPort: 8080 # App listens on port 8080.
           readinessProbe: # Check when the Pod is ready.
-            httpGet:
-              path: /health # Use the health URL.
-              port: 8080 # Check port 8080.
+            httpGet: # Send an HTTP health check.
+              path: /health # Use the health endpoint.
+              port: 8080 # Check the app port.
 ---
-# Backend Service.
-apiVersion: v1 # Use the core API.
+# Internal Service for backend Pods.
+apiVersion: v1 # Use the core Kubernetes API.
 kind: Service # Create a Service.
-metadata:
+metadata: # Set Service details.
   name: backend-service # Name the Service.
   namespace: backend # Use the backend namespace.
-spec:
-  selector:
-    app: backend # Send traffic to backend Pods.
-  ports:
-    - port: 80 # Service port.
-      targetPort: 8080 # Container port.
+spec: # Set Service behaviour.
+  selector: # Select backend Pods.
+    app: backend # Match the backend label.
+  ports: # Set the Service port.
+    - port: 80 # Other Pods connect to port 80.
+      targetPort: 8080 # Forward to the app port.
 ```
 
 ### Frontend Deployment and Service
 
 ```yaml
-# Frontend waits for backend health before starting.
+# Frontend waits for the backend health endpoint.
 apiVersion: apps/v1 # Use the Deployment API.
 kind: Deployment # Create a Deployment.
-metadata:
+metadata: # Set Deployment details.
   name: frontend # Name the Deployment.
   namespace: frontend # Use the frontend namespace.
-spec:
-  replicas: 2 # Run two frontend Pods.
-  selector:
-    matchLabels:
-      app: frontend # Select frontend Pods.
-  template:
-    metadata:
-      labels:
-        app: frontend # Add the matching label.
-    spec:
-      initContainers: # Run this check first.
-        - name: wait-backend
-          image: busybox:1.36 # Small utility image.
+spec: # Set desired state.
+  replicas: 2 # Run two Pods.
+  selector: # Select frontend Pods.
+    matchLabels: # Match by label.
+      app: frontend # Use app=frontend.
+  template: # Define the Pod template.
+    metadata: # Set Pod details.
+      labels: # Add Pod labels.
+        app: frontend # Match the selector.
+    spec: # Set container details.
+      initContainers: # Run before the frontend starts.
+        - name: wait-backend # Name the init container.
+          image: busybox:1.36 # Use a small utility image.
           command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Wait for backend health.
-      containers:
-        - name: frontend
+      containers: # Start the frontend.
+        - name: frontend # Name the container.
           image: <frontend-image> # Use the frontend image.
 ```
 
