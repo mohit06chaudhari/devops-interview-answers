@@ -129,9 +129,7 @@ My resume does not separate the exact number of Kubernetes-only years, so I woul
 
 **Suggested answer:**
 
-"My primary cloud operations experience is on AWS, and I also have experience with GCP. On AWS, my work includes EC2, VPC, IAM, EKS, ECS, S3, EBS, load balancing, Auto Scaling and CloudWatch. For Kubernetes, the platforms listed in my experience are EKS and GKE, along with Minikube for local practice.
-
-I also have Azure and VMware in my technical exposure, but I would distinguish that from my stronger operational experience in AWS and GCP."
+"My professional cloud operations experience is mainly on AWS. My resume also lists GCP, Azure and VMware in my technical skills, but it does not detail separate project responsibilities or durations for those platforms. My Kubernetes skills include EKS, GKE and Minikube."
 
 **Interview point:** Be clear about the difference between production cloud work, platform exposure and lab practice.
 
@@ -150,11 +148,11 @@ I also coordinate with Development and QA when an issue is related to the applic
 Useful commands:
 
 ~~~bash
-kubectl get pods -n <namespace>
-kubectl describe pod <pod-name> -n <namespace>
-kubectl logs <pod-name> -n <namespace>
-kubectl get events -n <namespace> --sort-by=.metadata.creationTimestamp
-kubectl rollout status deployment/<deployment-name> -n <namespace>
+kubectl get pods -n <namespace>  # List the Kubernetes resource.
+kubectl describe pod <pod-name> -n <namespace>  # Show detailed information and events.
+kubectl logs <pod-name> -n <namespace>  # Read the application logs.
+kubectl get events -n <namespace> --sort-by=.metadata.creationTimestamp  # List the Kubernetes resource.
+kubectl rollout status deployment/<deployment-name> -n <namespace>  # Check the deployment rollout.
 ~~~
 
 ## 5. On a scale of five, how do you rate yourself in Kubernetes overall?
@@ -269,28 +267,28 @@ For example, if the frontend in one namespace should talk only to the backend in
 Example policy to restrict ingress to backend Pods so only frontend Pods from a labelled namespace can connect on TCP port 8080:
 
 ~~~yaml
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: allow-frontend-only
-  namespace: backend
-spec:
-  podSelector:
-    matchLabels:
-      app: backend
-  policyTypes:
-    - Ingress
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              name: frontend
-          podSelector:
-            matchLabels:
-              app: frontend
-      ports:
-        - protocol: TCP
-          port: 8080
+apiVersion: networking.k8s.io/v1  # Choose the Kubernetes API version.
+kind: NetworkPolicy  # Choose the Kubernetes resource type.
+metadata:  # Start the resource details.
+  name: allow-frontend-only  # Set the resource name.
+  namespace: backend  # Choose the namespace.
+spec:  # Start the desired configuration.
+  podSelector:  # Explain this line in the example.
+    matchLabels:  # Explain this line in the example.
+      app: backend  # Explain this line in the example.
+  policyTypes:  # Explain this line in the example.
+    - Ingress  # Add an item to the list.
+  ingress:  # Explain this line in the example.
+    - from:  # Add an item to the list.
+        - namespaceSelector:  # Add an item to the list.
+            matchLabels:  # Explain this line in the example.
+              name: frontend  # Set the resource name.
+          podSelector:  # Explain this line in the example.
+            matchLabels:  # Explain this line in the example.
+              app: frontend  # Explain this line in the example.
+      ports:  # List the ports.
+        - protocol: TCP  # Add an item to the list.
+          port: 8080  # Explain this line in the example.
 ~~~
 
 The namespace must carry the label name: frontend, and the frontend Pods must carry app: frontend. A separate default-deny policy may be required depending on the full policy design.
@@ -467,10 +465,10 @@ My responsibilities have included Kubernetes application deployment and runtime 
 For example, with EKS:
 
 ~~~bash
-aws eks update-kubeconfig --region <region> --name <cluster-name>
-kubectl config get-contexts
-kubectl config use-context <context-name>
-kubectl get nodes
+aws eks update-kubeconfig --region <region> --name <cluster-name>  # Run the AWS CLI command.
+kubectl config get-contexts  # Explain this line in the example.
+kubectl config use-context <context-name>  # Explain this line in the example.
+kubectl get nodes  # List the Kubernetes resource.
 ~~~
 
 For monitoring, I have worked with CloudWatch, Prometheus and Grafana dashboards. A management dashboard and an observability dashboard serve different purposes: a cluster-management tool controls access and cluster operations, while Grafana visualizes metrics and alerts."
