@@ -296,25 +296,25 @@ The pipeline checks out the source code, builds it, runs tests and creates the p
 A basic Deployment YAML with three Nginx replicas would be:
 
 ~~~yaml
-apiVersion: apps/v1              # Use the apps API  # Choose the Kubernetes API version.
-kind: Deployment                 # Create a Deployment  # Choose the Kubernetes resource type.
-metadata:                        # Start Deployment details  # Start the resource details.
-  name: nginx-deployment         # Give the Deployment a name  # Set the resource name.
-spec:                            # Start the desired configuration  # Start the desired configuration.
-  replicas: 3                    # Run three Pods  # Set how many Pods should run.
-  selector:                      # Tell Deployment which Pods it manages  # Select the Pods for this resource.
-    matchLabels:                 # Match Pods using this label  # Explain this line in the example.
-      app: nginx                 # Select Pods with app=nginx  # Explain this line in the example.
-  template:                      # Define the Pod template  # Explain this line in the example.
-    metadata:                    # Start Pod details  # Start the resource details.
-      labels:                    # Add a label to the Pod  # Explain this line in the example.
-        app: nginx               # This label must match the selector  # Explain this line in the example.
-    spec:                        # Start container configuration  # Start the desired configuration.
-      containers:                # List containers in the Pod  # Explain this line in the example.
-        - name: nginx             # Give the container a name  # Add an item to the list.
-          image: nginx            # Use the Nginx image  # Choose the container image.
-          ports:                  # Declare container ports  # List the ports.
-            - containerPort: 80    # Nginx listens on port 80  # Add an item to the list.
+apiVersion: apps/v1  # Use the apps API.
+kind: Deployment  # Create a Deployment.
+metadata:  # Set Deployment details.
+  name: nginx-deployment  # Name this Deployment.
+spec:  # Set the desired state.
+  replicas: 3  # Run three Pods.
+  selector:  # Select the Pods managed by this Deployment.
+    matchLabels:  # Match the label below.
+      app: nginx  # Use app=nginx.
+  template:  # Define each Pod.
+    metadata:  # Set Pod details.
+      labels:  # Add a Pod label.
+        app: nginx  # Match the selector above.
+    spec:  # Set container details.
+      containers:  # List the containers.
+        - name: nginx  # Name the container.
+          image: nginx  # Use the Nginx image.
+          ports:  # List container ports.
+            - containerPort: 80  # Nginx listens on port 80.
 ~~~
 
 **Line-by-line explanation:**
