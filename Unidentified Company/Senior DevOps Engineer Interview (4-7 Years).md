@@ -113,16 +113,16 @@ If I can access the instance through an approved route, I check CPU, memory, loa
 **Commands:**
 
 ~~~bash
-uptime
-top
-free -h
-df -h
-df -i
-iostat -xz 1 5
-vmstat 1 5
-ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head
-sudo journalctl -u sshd --since "30 minutes ago"
-sudo tail -n 100 /var/log/messages
+uptime  # Check system uptime and load.
+top  # View running processes.
+free -h  # Check memory usage.
+df -h  # Check disk space.
+df -i  # Check disk space.
+iostat -xz 1 5  # This line sets the required value.
+vmstat 1 5  # This line sets the required value.
+ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head  # List processes.
+sudo journalctl -u sshd --since "30 minutes ago"  # This line sets the required value.
+sudo tail -n 100 /var/log/messages  # This line sets the required value.
 ~~~
 
 Also check EBS metrics, instance limits and network throughput. Preserve diagnostic information before rebooting a production server.
@@ -157,15 +157,15 @@ If capacity is full, I identify the directory consuming space before deleting an
 **Commands:**
 
 ~~~bash
-lsblk
-df -hT
-df -i
-sudo du -xhd1 /var 2>/dev/null | sort -h
-sudo dmesg -T | tail -n 50
-sudo journalctl -p err --since "1 hour ago"
-sudo pvs
-sudo vgs
-sudo lvs
+lsblk  # List disks and partitions.
+df -hT  # Check disk space.
+df -i  # Check disk space.
+sudo du -xhd1 /var 2>/dev/null | sort -h  # This line sets the required value.
+sudo dmesg -T | tail -n 50  # This line sets the required value.
+sudo journalctl -p err --since "1 hour ago"  # This line sets the required value.
+sudo pvs  # This line sets the required value.
+sudo vgs  # This line sets the required value.
+sudo lvs  # This line sets the required value.
 ~~~
 
 For XFS, use the appropriate partition/LVM expansion and then xfs_growfs. For ext4, use the appropriate expansion and then resize2fs. Do not run filesystem repair tools on a mounted production filesystem without following the recovery procedure.
@@ -213,7 +213,7 @@ The template can define parameters, resources, outputs, mappings, conditions and
 I would use the minimum required duration, restrict the signing role to that object or prefix, and avoid exposing the URL in logs or public channels. Anyone who receives the URL can use it until it expires, so I treat it like a temporary bearer credential."
 
 ~~~bash
-aws s3 presign s3://private-bucket/reports/report.pdf --expires-in 900
+aws s3 presign s3://private-bucket/reports/report.pdf --expires-in 900  # Run the AWS CLI command.
 ~~~
 
 This example creates a URL valid for 15 minutes, subject to the signing credentials and bucket policies.
@@ -386,8 +386,8 @@ I would use a Deployment for a stateless central service where I want a chosen n
 I would restrict access to the metrics endpoint to Prometheus, apply the right host metrics mounts and permissions for the deployment model, and check that targets are up in Prometheus."
 
 ~~~bash
-kubectl get daemonset -n monitoring
-kubectl get pods -n monitoring -o wide
+kubectl get daemonset -n monitoring  # List the Kubernetes resource.
+kubectl get pods -n monitoring -o wide  # List the Kubernetes resource.
 ~~~
 
 Then I would check Prometheus Targets or query the up metric and verify that the exporter targets are being scraped.
@@ -446,30 +446,30 @@ retrieve the subnet ID and pass it to an EC2 resource in Terraform?
 I would make the query unambiguous. If more than one subnet matches, I would filter by Availability Zone or subnet role rather than arbitrarily choosing the first one."
 
 ~~~hcl
-data "aws_vpc" "existing" {
-  filter {
-    name   = "tag:Name"
-    values = ["shared-vpc"]
-  }
-}
+data "aws_vpc" "existing" {  # Look up an existing resource.
+  filter {  # This line sets the required value.
+    name   = "tag:Name"  # Set this Terraform value.
+    values = ["shared-vpc"]  # Set this Terraform value.
+  }  # End this block.
+}  # End this block.
 
-data "aws_subnets" "app" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.existing.id]
-  }
+data "aws_subnets" "app" {  # Look up an existing resource.
+  filter {  # This line sets the required value.
+    name   = "vpc-id"  # Set this Terraform value.
+    values = [data.aws_vpc.existing.id]  # Set this Terraform value.
+  }  # End this block.
 
-  filter {
-    name   = "tag:Name"
-    values = ["app-private-subnet-a"]
-  }
-}
+  filter {  # This line sets the required value.
+    name   = "tag:Name"  # Set this Terraform value.
+    values = ["app-private-subnet-a"]  # Set this Terraform value.
+  }  # End this block.
+}  # End this block.
 
-resource "aws_instance" "app" {
-  ami           = var.ami_id
-  instance_type = "t3.small"
-  subnet_id     = one(data.aws_subnets.app.ids)
-}
+resource "aws_instance" "app" {  # Declare the Terraform resource.
+  ami           = var.ami_id  # Set this Terraform value.
+  instance_type = "t3.small"  # Set this Terraform value.
+  subnet_id     = one(data.aws_subnets.app.ids)  # Set this Terraform value.
+}  # End this block.
 ~~~
 
 The one() function fails if zero or more than one IDs are returned, which is safer than silently selecting an arbitrary subnet. In production, also filter for the expected Availability Zone and subnet role.
@@ -484,14 +484,14 @@ created only after the VPC is ready?
 If an ordering dependency is not represented by an input reference, I can use module-level depends_on, but I prefer explicit data flow through outputs."
 
 ~~~hcl
-module "vpc" {
-  source = "./modules/vpc"
-}
+module "vpc" {  # Call a reusable module.
+  source = "./modules/vpc"  # Set this Terraform value.
+}  # End this block.
 
-module "database" {
-  source     = "./modules/rds"
-  subnet_ids = module.vpc.private_subnet_ids
-}
+module "database" {  # Call a reusable module.
+  source     = "./modules/rds"  # Set this Terraform value.
+  subnet_ids = module.vpc.private_subnet_ids  # Set this Terraform value.
+}  # End this block.
 ~~~
 
 The output reference already creates the dependency. Add depends_on only when there is a real dependency not represented in the data flow.
@@ -505,14 +505,14 @@ The output reference already creates the dependency. Add depends_on only when th
 If disk usage is normal but the server is still slow, I check disk latency and throughput using iostat, system load using uptime, and process activity using top. If more capacity is required, I extend the EBS volume and the partition, LVM and filesystem in the correct order."
 
 ~~~bash
-df -hT
-df -i
-lsblk
-sudo du -xhd1 /var 2>/dev/null | sort -h
-sudo find /var/log -type f -size +500M -ls
-iostat -xz 1 5
-top
-vmstat 1 5
+df -hT  # Check disk space.
+df -i  # Check disk space.
+lsblk  # List disks and partitions.
+sudo du -xhd1 /var 2>/dev/null | sort -h  # This line sets the required value.
+sudo find /var/log -type f -size +500M -ls  # This line sets the required value.
+iostat -xz 1 5  # This line sets the required value.
+top  # View running processes.
+vmstat 1 5  # This line sets the required value.
 ~~~
 
 ## 34. How would you make an application highly available and scalable?
@@ -552,12 +552,12 @@ you use to check its status?
 I then inspect the Deployment, ReplicaSet, image, environment variables, ConfigMaps, Secrets, resource limits and probes. Depending on the reason, I may find OOMKilled, application startup failure, missing configuration, failed dependency connectivity or an incorrect command."
 
 ~~~bash
-kubectl get pods -n <namespace>
-kubectl describe pod <pod-name> -n <namespace>
-kubectl logs <pod-name> -n <namespace>
-kubectl logs <pod-name> -n <namespace> --previous
-kubectl get events -n <namespace> --sort-by=.metadata.creationTimestamp
-kubectl get deployment <deployment-name> -n <namespace> -o yaml
+kubectl get pods -n <namespace>  # List the Kubernetes resource.
+kubectl describe pod <pod-name> -n <namespace>  # Show details and events.
+kubectl logs <pod-name> -n <namespace>  # Read the container logs.
+kubectl logs <pod-name> -n <namespace> --previous  # Read the container logs.
+kubectl get events -n <namespace> --sort-by=.metadata.creationTimestamp  # List the Kubernetes resource.
+kubectl get deployment <deployment-name> -n <namespace> -o yaml  # List the Kubernetes resource.
 ~~~
 
 ## 38. What are the possible causes of ImagePullBackOff?
@@ -577,12 +577,12 @@ I check the exact error in kubectl describe pod, verify the image path and tag, 
 I use ls -l, namei -l, file and mount to inspect the issue. If the script needs execute permission, I use a controlled chmod or group ownership change, following least privilege. I also check whether the filesystem is mounted with noexec."
 
 ~~~bash
-ls -l script.sh
-namei -l /path/to/script.sh
-file script.sh
-head -n 1 script.sh
-mount | grep noexec
-chmod u+x script.sh
+ls -l script.sh  # This line sets the required value.
+namei -l /path/to/script.sh  # This line sets the required value.
+file script.sh  # This line sets the required value.
+head -n 1 script.sh  # This line sets the required value.
+mount | grep noexec  # This line sets the required value.
+chmod u+x script.sh  # Change file permissions.
 ~~~
 
 ## 40. What is the difference between git fetch and git pull?
@@ -594,9 +594,9 @@ chmod u+x script.sh
 git pull fetches the remote updates and then integrates them into the current branch, usually through merge or rebase depending on configuration. I use fetch when I want to review changes before integrating them."
 
 ~~~bash
-git fetch origin
-git log --oneline HEAD..origin/main
-git pull --rebase origin main
+git fetch origin  # Run the Git command.
+git log --oneline HEAD..origin/main  # Run the Git command.
+git pull --rebase origin main  # Run the Git command.
 ~~~
 
 ## 41. What is Blue Ocean in Jenkins?
@@ -616,18 +616,18 @@ It is a visualization and user-experience layer, not a separate CI/CD engine. Je
 For AWS, I prefer short-lived role credentials or OIDC federation where supported instead of long-lived access keys. I also rotate credentials and restrict who can configure or read them."
 
 ~~~groovy
-pipeline {
-    agent any
-    stages {
-        stage('Call API') {
-            steps {
-                withCredentials([string(credentialsId: 'api-token', variable: 'API_TOKEN')]) {
-                    sh 'curl --fail --silent -H "Authorization: Bearer $API_TOKEN" https://api.example.internal/health'
-                }
-            }
-        }
-    }
-}
+pipeline {  // Start the Jenkins pipeline.
+    agent any  // Choose where the pipeline runs.
+    stages {  // Start the pipeline stages.
+        stage('Call API') {  // Name this stage.
+            steps {  // Start the stage steps.
+                withCredentials([string(credentialsId: 'api-token', variable: 'API_TOKEN')]) {  // Configure this pipeline step.
+                    sh 'curl --fail --silent -H "Authorization: Bearer $API_TOKEN" https://api.example.internal/health'  // Run a shell command.
+                }  // End this Jenkins block.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ~~~
 
 Do not use Groovy string interpolation to insert secrets into shell commands. Let the shell expand the environment variable, and ensure command tracing cannot expose it.
@@ -674,16 +674,16 @@ If the requirement is to run a task whenever an instance is launched or reaches 
 
 ~~~bash
 #!/bin/bash
-set -euo pipefail
+set -euo pipefail  # This line sets the required value.
 
 # Install the monitoring agent package on a compatible Linux AMI.
-dnf install -y amazon-cloudwatch-agent
+dnf install -y amazon-cloudwatch-agent  # This line sets the required value.
 
 # Create a restricted directory for application bootstrap files.
-install -d -m 0750 -o root -g root /opt/app/bootstrap
+install -d -m 0750 -o root -g root /opt/app/bootstrap  # This line sets the required value.
 
 # Write a marker so the initialization can be verified later.
-date -Is > /opt/app/bootstrap/initialized-at.txt
+date -Is > /opt/app/bootstrap/initialized-at.txt  # This line sets the required value.
 ~~~
 
 The exact package manager and commands depend on the AMI. The resume does not confirm a particular user-data implementation.
@@ -706,22 +706,7 @@ In my current experience, monitoring and observability improvements contributed 
 
 # Resume Alignment and Accuracy Notes
 
-The answers use the available cloud-support resume **Mohit_Chaudhari_Persistent_GCP_DevOps_Support_Engineer_189184_Updated.pdf**.
-
-The resume supports:
-- 5+ years of overall cloud and DevOps support experience at TCS from April 2021.
-- AWS services including EC2, VPC, IAM, Route 53, Lambda, ECS/EKS, Auto Scaling, ELB/ALB, S3, EBS, NAT instances, CloudWatch and security groups.
-- Terraform, CloudFormation, Ansible, Python and Bash.
-- Jenkins and GitLab delivery workflows using Git and Maven.
-- Kubernetes workload operations across EKS, GKE and Minikube; Docker and Helm.
-- Monitoring with CloudWatch, Prometheus, Grafana and Nagios.
-- AWS security capabilities including Secrets Manager, KMS, GuardDuty, WAF and Security Hub.
-- A documented 40% reduction in MTTR through monitoring and observability improvements.
-
-The resume does not establish hands-on production use of Karpenter, Datadog Agent, a particular SNS integration, a specific Jenkins Shared Library implementation or the 40% deployment-time claim. For those questions, distinguish technical design knowledge from verified implementation.
-
----
-
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. AWS – VPC connectivity and Transit Gateway: https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/vpc-region-communication.html
