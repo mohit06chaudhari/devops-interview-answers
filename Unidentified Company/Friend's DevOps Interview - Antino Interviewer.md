@@ -277,32 +277,32 @@ For example, I can route /api to the API Service and /web to the frontend Servic
 # ALB Ingress with path-based routing.
 apiVersion: networking.k8s.io/v1 # Use the Ingress API.
 kind: Ingress # Create an Ingress.
-metadata:
+metadata: # Set Ingress details.
   name: app-ingress # Name the Ingress.
-  namespace: app # Use this namespace.
-  annotations:
-    alb.ingress.kubernetes.io/scheme: internet-facing # Public ALB.
+  namespace: app # Use the app namespace.
+  annotations: # Set AWS load balancer options.
+    alb.ingress.kubernetes.io/scheme: internet-facing # Create a public ALB.
     alb.ingress.kubernetes.io/target-type: ip # Route to Pod IPs.
-spec:
-  ingressClassName: alb # Use AWS Load Balancer Controller.
-  rules:
+spec: # Set routing rules.
+  ingressClassName: alb # Use the ALB controller.
+  rules: # Start host rules.
     - host: example.com # Match this domain.
-      http:
-        paths:
-          - path: /api # Route API path.
-            pathType: Prefix
-            backend:
-              service:
-                name: api-service # Send to API Service.
-                port:
-                  number: 80
-          - path: /web # Route web path.
-            pathType: Prefix
-            backend:
-              service:
-                name: web-service # Send to web Service.
-                port:
-                  number: 80
+      http: # Use HTTP routing.
+        paths: # Start path rules.
+          - path: /api # Match the API path.
+            pathType: Prefix # Include child paths.
+            backend: # Choose the backend.
+              service: # Point to a Service.
+                name: api-service # Use API Service.
+                port: # Set Service port.
+                  number: 80 # Use port 80.
+          - path: /web # Match the web path.
+            pathType: Prefix # Include child paths.
+            backend: # Choose the backend.
+              service: # Point to a Service.
+                name: web-service # Use web Service.
+                port: # Set Service port.
+                  number: 80 # Use port 80.
 ~~~
 
 In a current cluster, I would follow the installed controller's recommended IngressClass configuration and annotation format, and add TLS and health-check settings required by the application.
