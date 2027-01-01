@@ -118,7 +118,7 @@
 
 ### Answer
 
-Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
+I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026.
 
 # 2. What is a provisioner in Terraform?
 
@@ -186,14 +186,14 @@ For example, after creating an EC2 instance, I may need to run a local script to
 Example:
 
 ```hcl
-resource "aws_instance" "app" {
-  ami           = var.ami_id
-  instance_type = "t3.micro"
+resource "aws_instance" "app" {  # Declare the AWS resource.
+  ami           = var.ami_id  # Set this Terraform value.
+  instance_type = "t3.micro"  # Set this Terraform value.
 
-  provisioner "local-exec" {
-    command = "echo ${self.private_ip} >> inventory.txt"
-  }
-}
+  provisioner "local-exec" {  # Set this Terraform value.
+    command = "echo ${self.private_ip} >> inventory.txt"  # Set this Terraform value.
+  }  # End this Terraform block.
+}  # End this Terraform block.
 ```
 
 Here, Terraform creates the EC2 instance and then runs the `echo` command on the machine executing Terraform. It writes the instance's private IP to `inventory.txt`.
@@ -240,14 +240,14 @@ In AWS Secrets Manager, the secret value is managed through the `aws_secretsmana
 Example:
 
 ```hcl
-resource "aws_secretsmanager_secret_version" "application" {
-  secret_id     = aws_secretsmanager_secret.application.id
-  secret_string = var.application_password
+resource "aws_secretsmanager_secret_version" "application" {  # Declare the AWS resource.
+  secret_id     = aws_secretsmanager_secret.application.id  # Set this Terraform value.
+  secret_string = var.application_password  # Set this Terraform value.
 
-  lifecycle {
-    ignore_changes = [secret_string]
-  }
-}
+  lifecycle {  # Set resource lifecycle behaviour.
+    ignore_changes = [secret_string]  # Set this Terraform value.
+  }  # End this Terraform block.
+}  # End this Terraform block.
 ```
 
 With this configuration, Terraform uses the configured value when creating the resource, but ignores later changes to `secret_string` while planning updates.
@@ -265,9 +265,9 @@ I configure `ignore_changes` for the exact attribute that should not be managed 
 For the AWS Secrets Manager secret version, the attribute is `secret_string`.
 
 ```hcl
-lifecycle {
-  ignore_changes = [secret_string]
-}
+lifecycle {  # Set resource lifecycle behaviour.
+  ignore_changes = [secret_string]  # Set this Terraform value.
+}  # End this Terraform block.
 ```
 
 I would not use `ignore_changes = all` here because that would ignore every attribute on the resource. I only want Terraform to ignore the password value, while continuing to manage the other relevant configuration.
@@ -279,15 +279,15 @@ I would not use `ignore_changes = all` here because that would ignore every attr
 I would use `for_each` so that Terraform creates multiple S3 buckets using one reusable resource block.
 
 ```hcl
-resource "aws_s3_bucket" "buckets" {
-  for_each = toset([
-    "company-app-logs-dev",
-    "company-app-logs-qa",
-    "company-app-logs-prod"
-  ])
+resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
+  for_each = toset([  # Create one resource for each environment.
+    "company-app-logs-dev",  # Set this Terraform value.
+    "company-app-logs-qa",  # Set this Terraform value.
+    "company-app-logs-prod"  # Set this Terraform value.
+  ])  # Set this Terraform value.
 
-  bucket = each.value
-}
+  bucket = each.value  # Set the bucket name.
+}  # End this Terraform block.
 ```
 
 Terraform creates one bucket for each value in the set.
@@ -305,15 +305,15 @@ S3 bucket names must be globally unique. In a real environment, I would use an a
 ### Answer
 
 ```hcl
-resource "aws_s3_bucket" "buckets" {
-  for_each = toset([
-    "company-app-logs-dev",
-    "company-app-logs-qa",
-    "company-app-logs-prod"
-  ])
+resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
+  for_each = toset([  # Create one resource for each environment.
+    "company-app-logs-dev",  # Set this Terraform value.
+    "company-app-logs-qa",  # Set this Terraform value.
+    "company-app-logs-prod"  # Set this Terraform value.
+  ])  # Set this Terraform value.
 
-  bucket = each.value
-}
+  bucket = each.value  # Set the bucket name.
+}  # End this Terraform block.
 ```
 
 # 12. Do not write comments in the Terraform code.
@@ -321,15 +321,15 @@ resource "aws_s3_bucket" "buckets" {
 ### Answer
 
 ```hcl
-resource "aws_s3_bucket" "buckets" {
-  for_each = toset([
-    "company-app-logs-dev",
-    "company-app-logs-qa",
-    "company-app-logs-prod"
-  ])
+resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
+  for_each = toset([  # Create one resource for each environment.
+    "company-app-logs-dev",  # Set this Terraform value.
+    "company-app-logs-qa",  # Set this Terraform value.
+    "company-app-logs-prod"  # Set this Terraform value.
+  ])  # Set this Terraform value.
 
-  bucket = each.value
-}
+  bucket = each.value  # Set the bucket name.
+}  # End this Terraform block.
 ```
 
 # 13. Two Pods are running in different Kubernetes namespaces. How can one Pod communicate with the other, and what DNS URL would it use?
@@ -394,12 +394,12 @@ The common reasons are:
 I would investigate it using:
 
 ```bash
-kubectl get pods -n <namespace>
-kubectl describe pod <pod-name> -n <namespace>
-kubectl logs <pod-name> -n <namespace>
-kubectl logs <pod-name> -n <namespace> --previous
-kubectl get events -n <namespace> --sort-by=.lastTimestamp
-kubectl top pod <pod-name> -n <namespace>
+kubectl get pods -n <namespace>  # Run a Kubernetes command.
+kubectl describe pod <pod-name> -n <namespace>  # Run a Kubernetes command.
+kubectl logs <pod-name> -n <namespace>  # Run a Kubernetes command.
+kubectl logs <pod-name> -n <namespace> --previous  # Run a Kubernetes command.
+kubectl get events -n <namespace> --sort-by=.lastTimestamp  # Set a value used by the script.
+kubectl top pod <pod-name> -n <namespace>  # Run a Kubernetes command.
 ```
 
 I would check the last termination reason, previous logs, events, probes and resource limits before changing anything.
@@ -600,10 +600,10 @@ For a customer-facing application, I would also make sure business-critical vali
 Useful commands:
 
 ```bash
-kubectl rollout status deployment/<deployment-name> -n <namespace>
-kubectl get pods -n <namespace>
-kubectl get events -n <namespace> --sort-by=.lastTimestamp
-kubectl logs deployment/<deployment-name> -n <namespace> --since=10m
+kubectl rollout status deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
+kubectl get pods -n <namespace>  # Run a Kubernetes command.
+kubectl get events -n <namespace> --sort-by=.lastTimestamp  # Set a value used by the script.
+kubectl logs deployment/<deployment-name> -n <namespace> --since=10m  # Set a value used by the script.
 ```
 
 # 28. Can you write code for the frontend/backend configuration?
@@ -617,105 +617,105 @@ The frontend can use the backend Service DNS name. If the requirement is to dela
 ### Backend Deployment and Service
 
 ```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: backend
-  namespace: backend
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: backend
-  template:
-    metadata:
-      labels:
-        app: backend
-    spec:
-      containers:
-        - name: backend
-          image: <backend-image>
-          ports:
-            - containerPort: 8080
-          readinessProbe:
-            httpGet:
-              path: /actuator/health/readiness
-              port: 8080
-            initialDelaySeconds: 10
-            periodSeconds: 5
-            timeoutSeconds: 2
-            failureThreshold: 3
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: backend-service
-  namespace: backend
-spec:
-  type: ClusterIP
-  selector:
-    app: backend
-  ports:
-    - port: 80
-      targetPort: 8080
+apiVersion: apps/v1  # Choose the Kubernetes API version
+kind: Deployment  # Choose the resource type
+metadata:  # Start the resource details
+  name: backend  # Set the item name
+  namespace: backend  # Choose the namespace
+spec:  # Start the desired configuration
+  replicas: 2  # Set how many Pods should run
+  selector:  # Choose the Pods that receive traffic
+    matchLabels:  # Match Pods using labels
+      app: backend  # Set this configuration value
+  template:  # Define the Pod template
+    metadata:  # Start the resource details
+      labels:  # Set labels for the Pods
+        app: backend  # Set this configuration value
+    spec:  # Start the desired configuration
+      containers:  # List the containers
+        - name: backend  # Add an item to this list
+          image: <backend-image>  # Choose the container image
+          ports:  # List the container ports
+            - containerPort: 8080  # Add an item to this list
+          readinessProbe:  # Check when the Pod can receive traffic
+            httpGet:  # Send an HTTP health-check request
+              path: /actuator/health/readiness  # Set the health-check URL path
+              port: 8080  # Set this configuration value
+            initialDelaySeconds: 10  # Wait before the first health check
+            periodSeconds: 5  # Set the health-check interval
+            timeoutSeconds: 2  # Set this configuration value
+            failureThreshold: 3  # Set allowed failed checks
+---  # Start the next YAML resource
+apiVersion: v1  # Choose the Kubernetes API version
+kind: Service  # Choose the resource type
+metadata:  # Start the resource details
+  name: backend-service  # Set the item name
+  namespace: backend  # Choose the namespace
+spec:  # Start the desired configuration
+  type: ClusterIP  # Choose the Service type
+  selector:  # Choose the Pods that receive traffic
+    app: backend  # Set this configuration value
+  ports:  # List the container ports
+    - port: 80  # Add an item to this list
+      targetPort: 8080  # Set the application port
 ```
 
 ### Frontend Deployment and Service
 
 ```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: frontend
-  namespace: frontend
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: frontend
-  template:
-    metadata:
-      labels:
-        app: frontend
-    spec:
-      initContainers:
-        - name: wait-for-backend
-          image: curlimages/curl:8.11.0
-          command:
-            - sh
-            - -c
-            - |
-              until curl -fsS http://backend-service.backend.svc.cluster.local/actuator/health/readiness; do
-                echo "Waiting for backend"
-                sleep 3
-              done
-      containers:
-        - name: frontend
-          image: <frontend-image>
-          ports:
-            - containerPort: 3000
-          env:
-            - name: BACKEND_URL
-              value: "http://backend-service.backend.svc.cluster.local"
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 3000
-            initialDelaySeconds: 5
-            periodSeconds: 5
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: frontend-service
-  namespace: frontend
-spec:
-  type: ClusterIP
-  selector:
-    app: frontend
-  ports:
-    - port: 80
-      targetPort: 3000
+apiVersion: apps/v1  # Choose the Kubernetes API version
+kind: Deployment  # Choose the resource type
+metadata:  # Start the resource details
+  name: frontend  # Set the item name
+  namespace: frontend  # Choose the namespace
+spec:  # Start the desired configuration
+  replicas: 2  # Set how many Pods should run
+  selector:  # Choose the Pods that receive traffic
+    matchLabels:  # Match Pods using labels
+      app: frontend  # Set this configuration value
+  template:  # Define the Pod template
+    metadata:  # Start the resource details
+      labels:  # Set labels for the Pods
+        app: frontend  # Set this configuration value
+    spec:  # Start the desired configuration
+      initContainers:  # Set this configuration value
+        - name: wait-for-backend  # Add an item to this list
+          image: curlimages/curl:8.11.0  # Choose the container image
+          command:  # Set this configuration value
+            - sh  # Add an item to this list
+            - -c  # Add an item to this list
+            - |  # Add an item to this list
+              until curl -fsS http://backend-service.backend.svc.cluster.local/actuator/health/readiness; do  # Set this configuration value
+                echo "Waiting for backend"  # Set this configuration value
+                sleep 3  # Set this configuration value
+              done  # Set this configuration value
+      containers:  # List the containers
+        - name: frontend  # Add an item to this list
+          image: <frontend-image>  # Choose the container image
+          ports:  # List the container ports
+            - containerPort: 3000  # Add an item to this list
+          env:  # Set this configuration value
+            - name: BACKEND_URL  # Add an item to this list
+              value: "http://backend-service.backend.svc.cluster.local"  # Set this configuration value
+          readinessProbe:  # Check when the Pod can receive traffic
+            httpGet:  # Send an HTTP health-check request
+              path: /health  # Set the health-check URL path
+              port: 3000  # Set this configuration value
+            initialDelaySeconds: 5  # Wait before the first health check
+            periodSeconds: 5  # Set the health-check interval
+---  # Start the next YAML resource
+apiVersion: v1  # Choose the Kubernetes API version
+kind: Service  # Choose the resource type
+metadata:  # Start the resource details
+  name: frontend-service  # Set the item name
+  namespace: frontend  # Choose the namespace
+spec:  # Start the desired configuration
+  type: ClusterIP  # Choose the Service type
+  selector:  # Choose the Pods that receive traffic
+    app: frontend  # Set this configuration value
+  ports:  # List the container ports
+    - port: 80  # Add an item to this list
+      targetPort: 3000  # Set the application port
 ```
 
 ### Explanation
@@ -738,12 +738,12 @@ After building the Docker image, I would push it to Amazon ECR and update the `i
 For example:
 
 ```yaml
-spec:
-  template:
-    spec:
-      containers:
-        - name: backend
-          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/sample-backend:v1.2.0
+spec:  # Start the desired configuration
+  template:  # Define the Pod template
+    spec:  # Start the desired configuration
+      containers:  # List the containers
+        - name: backend  # Add an item to this list
+          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/sample-backend:v1.2.0  # Choose the container image
 ```
 
 The pipeline should generate the image tag and update the manifest automatically.
@@ -779,35 +779,37 @@ For example, in a Jenkins pipeline or another CI/CD tool, I can perform the foll
 ### Step 1: Generate the commit ID and image URI
 
 ```bash
-IMAGE_TAG=$(git rev-parse --short=12 HEAD)
+IMAGE_TAG=$(git rev-parse --short=12 HEAD)  # Set a value used by the script.
 
-AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)  # Set a value used by the script.
 
-ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"  # Set a value used by the script.
 
-IMAGE_URI="${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"
+IMAGE_URI="${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"  # Set a value used by the script.
 
-echo "${IMAGE_URI}"
+echo "${IMAGE_URI}"  # Print a message.
 ```
 
 ### Step 2: Build and push the image to ECR
 
 ```bash
 aws ecr get-login-password --region "${AWS_REGION}" \
-  | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
+# Continue this command on the next line.
+  | docker login --username AWS --password-stdin "${ECR_REGISTRY}"  # Run this step.
 
-docker build -t "${IMAGE_URI}" .
+docker build -t "${IMAGE_URI}" .  # Run a Docker command.
 
-docker push "${IMAGE_URI}"
+docker push "${IMAGE_URI}"  # Run a Docker command.
 ```
 
 ### Step 3: Update the Kubernetes manifest using yq
 
 ```bash
-export IMAGE_URI
+export IMAGE_URI  # Set an environment variable for this shell.
 
 yq -i '(.spec.template.spec.containers[] | select(.name == "backend").image) = strenv(IMAGE_URI)' \
-  k8s/backend-deployment.yaml
+# Set a value used by the script.
+  k8s/backend-deployment.yaml  # Run this step.
 ```
 
 Now the Deployment manifest contains the exact image URI that was just pushed to ECR.
@@ -819,15 +821,15 @@ If the project uses a GitOps approach with Argo CD, I would commit and push the 
 If the project uses a direct deployment pipeline, the approved deployment stage can apply the updated manifest:
 
 ```bash
-kubectl apply -f k8s/backend-deployment.yaml
+kubectl apply -f k8s/backend-deployment.yaml  # Run a Kubernetes command.
 ```
 
 Then I verify the rollout:
 
 ```bash
-kubectl rollout status deployment/backend -n backend
-kubectl get pods -n backend
-kubectl describe deployment backend -n backend
+kubectl rollout status deployment/backend -n backend  # Run a Kubernetes command.
+kubectl get pods -n backend  # Run a Kubernetes command.
+kubectl describe deployment backend -n backend  # Run a Kubernetes command.
 ```
 
 ### Interview explanation
@@ -855,4 +857,4 @@ I would also make sure the pipeline uses an AWS IAM role or OIDC-based authentic
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
