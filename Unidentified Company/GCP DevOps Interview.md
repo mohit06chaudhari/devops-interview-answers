@@ -45,9 +45,9 @@
 
 **Suggested answer:**
 
-"I have over five years of overall cloud and DevOps operations experience, and GCP is part of my cloud exposure alongside AWS. My resume confirms GCP cloud operations exposure and Kubernetes/GKE in my technical experience, but it does not separately state the exact number of GCP-only years.
+"I have 5+ years of overall DevOps and cloud infrastructure experience, mainly in AWS. GCP is listed in my V7 technical skills, but the resume does not state how many years I have worked specifically on GCP or describe the GCP tasks I performed.
 
-I would give the exact GCP duration based on the period I personally worked on GCP projects, rather than count my full five-plus years of cloud experience as GCP experience."
+I would give a GCP-only duration only after checking my project records. I would not count my full five-plus years of overall experience as GCP experience."
 
 **Before the interview:** Confirm the GCP project start and end dates from your work records. Do not substitute total DevOps experience for GCP-specific tenure.
 
