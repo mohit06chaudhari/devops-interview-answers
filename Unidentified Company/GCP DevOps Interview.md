@@ -55,7 +55,7 @@ I would give the exact GCP duration based on the period I personally worked on G
 
 **Suggested answer:**
 
-"My resume confirms GCP cloud exposure, but it does not document that I designed or owned an enterprise GCP landing zone. I understand what a landing zone means.
+"My V7 resume lists GCP as a cloud platform skill, but it does not document that I designed or owned an enterprise GCP landing zone. I understand what a landing zone means.
 
 A GCP landing zone is the secure and governed foundation created before teams deploy workloads. It establishes the organization and folder hierarchy, project provisioning, identity and access management, network connectivity, security guardrails, logging, monitoring, billing and policy controls.
 
@@ -233,18 +233,7 @@ If the VM needs outbound access to the general internet but should not have a pu
 
 # Resume Alignment and Accuracy Notes
 
-The answers use the available cloud-support resume **Mohit_Chaudhari_Persistent_GCP_DevOps_Support_Engineer_189184_Updated.pdf**.
-
-The resume supports:
-- 5+ years of overall cloud and DevOps support experience at TCS from April 2021.
-- AWS and GCP cloud exposure.
-- Kubernetes listed across EKS, GKE and Minikube.
-- Cloud infrastructure operations and GCP support exposure.
-
-The resume does not state the exact GCP-only duration or confirm that the candidate designed an enterprise GCP landing zone, resource hierarchy, Shared VPC topology or organization-wide IAM model. Answers distinguish general technical understanding from specific project ownership. Confirm the exact services and responsibilities before presenting them as hands-on experience.
-
----
-
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. Google Cloud – Resource hierarchy: https://docs.cloud.google.com/resource-manager/docs/resource-manager-overview
