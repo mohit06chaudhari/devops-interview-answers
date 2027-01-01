@@ -16,6 +16,7 @@ Company-wise interview preparation notes based on questions shared from actual i
 
 - [NTT DATA – Linux Interview Questions](NTT%20DATA/Interview%20Questions.md) — Linux administration, troubleshooting and high-availability interview questions with structured answers.
 
+- [Unidentified Company – Senior DevOps Engineer L2 (MNC)](Unidentified%20Company/Senior%20DevOps%20Engineer%20L2%20%28MNC%29.md) — GitHub Actions, runners, workflow artifacts, Kubernetes Services, API Gateway, Kong, PostgreSQL, authentication and Keycloak.
 - [Unidentified Company – DevOps / Cloud Support Interview](Unidentified%20Company/DevOps%20-%20Cloud%20Support%20Interview.md) — Kubernetes, Gateway API, NetworkPolicy, secrets, container security, CI/CD runners, cluster operations and EKS networking.
 - [Unidentified Company – UK MNC Senior DevOps / SRE Interview](Unidentified%20Company/UK%20MNC%20-%20Senior%20DevOps-SRE%20Interview.md) — CV validation, AWS, scripting, CI/CD, Terraform, DNS, deployment strategies and HAProxy health checks.
 
