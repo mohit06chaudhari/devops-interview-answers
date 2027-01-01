@@ -120,16 +120,14 @@ For scalability, I would configure Auto Scaling based on suitable metrics. For h
 I can use the Terraform `for_each` option. It allows me to create the same resource for dev, test and prod without writing three separate resource blocks.
 
 ~~~hcl
-resource "aws_s3_bucket" "environment" { # Create S3 buckets for environments  # Declare the Terraform resource.
-  for_each = toset(["dev", "test", "prod"]) # Create one bucket for each environment  # Set this Terraform value.
-
-  bucket = "replace-with-unique-name-${each.key}" # Give each bucket a unique name  # Set this Terraform value.
-
-  tags = { # Add tags to the bucket  # Set this Terraform value.
-    Environment = each.key # Mark which environment this bucket belongs to  # Set this Terraform value.
-    ManagedBy   = "Terraform" # Show that Terraform manages this bucket  # Set this Terraform value.
-  } # End the tags block  # Explain this line in the example.
-} # End the S3 bucket resource  # Explain this line in the example.
+resource "aws_s3_bucket" "environment" { # Create an S3 bucket for each environment.
+  for_each = toset(["dev", "test", "prod"]) # Create three buckets.
+  bucket   = "replace-with-unique-name-${each.key}" # Set each bucket name.
+  tags = { # Add tags to each bucket.
+    Environment = each.key # Record the environment.
+    ManagedBy   = "Terraform" # Show Terraform ownership.
+  } # End the tags block.
+} # End the S3 bucket resource.
 ~~~
 
 Here, Terraform creates three buckets, one each for dev, test and prod.
@@ -254,37 +252,31 @@ I would not rely only on a backup file. I would test whether Jenkins can actuall
 A simple Declarative Pipeline for a Maven application would look like this:
 
 ~~~groovy
-pipeline { // Start the Jenkins pipeline  // Start the Jenkins pipeline.
-    agent any // Run on any available Jenkins agent  // Choose where the pipeline runs.
-
-    stages { // Start the pipeline stages  // Start the stages.
-
-        stage('Checkout') { // Get the source code  // Name this stage.
-            steps { // Start the checkout steps  // Start the stage steps.
-                checkout scm // Download code from the configured Git repository  // Get the source code.
-            } // End the checkout steps  // Configure this pipeline step.
-        } // End the Checkout stage  // Configure this pipeline step.
-
-        stage('Build') { // Build the Java application  // Name this stage.
-            steps { // Start the build steps  // Start the stage steps.
-                sh 'mvn clean compile' // Compile the application using Maven  // Run a shell command.
-            } // End the build steps  // Configure this pipeline step.
-        } // End the Build stage  // Configure this pipeline step.
-
-        stage('Test') { // Run application tests  // Name this stage.
-            steps { // Start the test steps  // Start the stage steps.
-                sh 'mvn test' // Run the Maven unit tests  // Run a shell command.
-            } // End the test steps  // Configure this pipeline step.
-        } // End the Test stage  // Configure this pipeline step.
-
-        stage('Package') { // Create the application package  // Name this stage.
-            steps { // Start the package steps  // Start the stage steps.
-                sh 'mvn package -DskipTests' // Create the package without running tests again  // Run a shell command.
-            } // End the package steps  // Configure this pipeline step.
-        } // End the Package stage  // Configure this pipeline step.
-
-    } // End all stages  // Configure this pipeline step.
-} // End the pipeline  // Configure this pipeline step.
+pipeline { // Start the Jenkins pipeline.
+    agent any // Use any available agent.
+    stages { // Start the pipeline stages.
+        stage('Checkout') { // Get the source code.
+            steps { // Start the checkout steps.
+                checkout scm // Pull source from the configured repository.
+            } // End checkout steps.
+        } // End Checkout stage.
+        stage('Build') { // Build the Java application.
+            steps { // Start build steps.
+                sh 'mvn clean compile' // Compile the Java code.
+            } // End build steps.
+        } // End Build stage.
+        stage('Test') { // Run application tests.
+            steps { // Start test steps.
+                sh 'mvn test' // Run Maven tests.
+            } // End test steps.
+        } // End Test stage.
+        stage('Package') { // Create the application package.
+            steps { // Start package steps.
+                sh 'mvn package -DskipTests' // Create the JAR or WAR package.
+            } // End package steps.
+        } // End Package stage.
+    } // End pipeline stages.
+} // End the Jenkins pipeline.
 ~~~
 
 The pipeline checks out the source code, builds it, runs tests and creates the package. In a real project, I can add image creation, registry upload, deployment and approval stages as required.
@@ -340,38 +332,38 @@ The value under `matchLabels` must match the label under the Pod template. Other
 I use Linux commands for navigation, process monitoring, memory, disk and log troubleshooting.
 
 ~~~bash
-# Show the current directory
-pwd  # Explain this line in the example.
+# Show the current working directory.
+pwd # Print the current directory.
 
-# List files and folders
-ls -l  # Explain this line in the example.
+# List files and folders.
+ls -l # Show files with permissions.
 
-# Show CPU and process usage
-top  # View processes and resource usage.
+# Show CPU and process activity.
+top # View running processes.
 
-# Show filesystem disk usage in human-readable format
-df -h  # Check disk space.
+# Show disk space.
+df -h # Display filesystem usage.
 
-# Show memory usage
-free -h  # Check memory usage.
+# Show memory.
+free -h # Display RAM and swap usage.
 
-# Show the size of a directory
-du -sh /var/log  # Check directory size.
+# Check the size of the log folder.
+du -sh /var/log # Show folder size.
 
-# Show system uptime and load average
-uptime  # Check system uptime and load.
+# Check server uptime and load.
+uptime # Display uptime and load average.
 
-# Show running processes
-ps -ef  # List running processes.
+# List running processes.
+ps -ef # Show process details.
 
-# Check the status of a service
-systemctl status nginx  # Check or manage a Linux service.
+# Check a service.
+systemctl status nginx # Show Nginx service status.
 
-# View recent system logs
-journalctl -u nginx  # Read system or service logs.
+# Read service logs.
+journalctl -u nginx # Display Nginx logs.
 
-# Show the last lines of a log file
-tail -n 50 /var/log/messages  # Explain this line in the example.
+# Read the latest system log lines.
+tail -n 50 /var/log/messages # Show the last 50 lines.
 ~~~
 
 For example, if a server reports high disk usage, I start with `df -h` to identify the full filesystem and then use `du -sh` to find which directory is consuming space.
@@ -432,14 +424,14 @@ For an application dashboard, I would include CPU, memory, disk, request count, 
 Simple example for Agent 7:
 
 ~~~bash
-# Install the Datadog Agent using the organization's API key
-DD_API_KEY="YOUR_API_KEY" DD_SITE="datadoghq.com" bash -c "$(curl -L https://install.datadoghq.com/scripts/install_script_agent7.sh)"  # Set a value used by the script.
+# Install Datadog Agent on Linux using the approved API key.
+DD_API_KEY="YOUR_API_KEY" DD_SITE="datadoghq.com" bash -c "$(curl -L https://install.datadoghq.com/scripts/install_script_agent7.sh)" # Run the official installer.
 
-# Check whether the Datadog Agent service is running
-sudo systemctl status datadog-agent  # Explain this line in the example.
+# Check whether the agent is running.
+sudo systemctl status datadog-agent # Show service status.
 
-# Check the Agent status and enabled integrations
-sudo datadog-agent status  # Explain this line in the example.
+# Check agent health and integrations.
+sudo datadog-agent status # Display agent status.
 ~~~
 
 I would replace the API key and site with the values provided by the organization. I would never expose the API key in screenshots, tickets or shared logs.
