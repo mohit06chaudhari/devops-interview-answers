@@ -41,7 +41,7 @@
 
 # Summary Insight
 
-This NTT DATA round is strongly focused on Linux system administration and production troubleshooting. The interviewer is checking whether the candidate follows a safe, evidence-based sequence rather than jumping directly to restarting services, killing processes or deleting files.
+This NTT DATA round is strongly focused on Linux administration and production troubleshooting, which are part of the broader DevOps and cloud infrastructure profile in the current resume. The interviewer is checking whether the candidate follows a safe, evidence-based sequence rather than jumping directly to restarting services, killing processes or deleting files.
 
 The recurring pattern is: confirm the alert and impact, collect system evidence, identify the actual cause, apply the least-risk corrective action, verify recovery, and document the incident. Be comfortable with filesystem and inode checks, LVM capacity, memory versus cache, systemd services, cron logs, Apache logs, RAID trade-offs and Linux load averages.
 
@@ -378,7 +378,12 @@ sar -q 1 5                       # Collect load and run-queue statistics
 
 # Accuracy Notes
 
-- The current resume supports Linux administration, filesystems, permissions, packages, patching, LVM, disk expansion, Bash/Python scripting, cron/crontab, Nagios monitoring and production incident/change support.
+- The current resume identifies the candidate as a DevOps and Cloud Infrastructure Engineer with 5+ years of experience at TCS. It supports enterprise Linux operations including filesystems, permissions, packages, patching and LVM, along with Bash/Python automation, cron/crontab, Nagios monitoring and production incident/change support.
 - Pacemaker, Corosync, RAID administration and Apache administration are not explicitly listed as hands-on responsibilities in the current resume. The answers explain standard Linux concepts and troubleshooting approaches; describe them as practical experience only if they match work actually performed.
 - Commands and log paths can vary between RHEL, SUSE, Ubuntu and software versions. Confirm the distribution, service name, filesystem type and cluster version before executing a command.
 - Any cleanup, process termination, service restart, filesystem expansion or cluster recovery in production must follow the organisation's approval, backup and change-control procedures.
+
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
