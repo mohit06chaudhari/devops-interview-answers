@@ -315,29 +315,25 @@ The value under `matchLabels` must match the label under the Pod template. Other
 I use Linux commands for navigation, process monitoring, memory, disk and log troubleshooting.
 
 ~~~bash
-# Check the current folder.
-pwd # Print the current path.
+# Check the current path.
+pwd # Print the folder.
 
 # List files.
-ls -l # Show files and permissions.
+ls -l # Show file permissions.
 
 # Check CPU and processes.
 top # View running processes.
 
-# Check disk space.
-df -h # Show filesystem usage.
-
-# Check memory.
+# Check memory and disk.
 free -h # Show RAM and swap.
+df -h # Show filesystem space.
 
 # Check system load.
-uptime # Show uptime and load average.
+uptime # Show load average.
 
-# Check a service.
-systemctl status nginx # Show Nginx status.
-
-# Read service logs.
-journalctl -u nginx # Show Nginx logs.
+# Check a service and its logs.
+systemctl status nginx # Check Nginx.
+journalctl -u nginx # Read Nginx logs.
 ~~~
 
 For example, if a server reports high disk usage, I start with `df -h` to identify the full filesystem and then use `du -sh` to find which directory is consuming space.
