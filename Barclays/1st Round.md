@@ -564,14 +564,14 @@ For an **Application Load Balancer**, cross-zone load balancing is enabled at th
 
 ```bash
 # Turn on cross-zone load balancing for the target group.
-aws elbv2 modify-target-group-attributes --target-group-arn <target-group-arn> --attributes Key=load_balancing.cross_zone.enabled,Value=true
+aws elbv2 modify-target-group-attributes --target-group-arn <target-group-arn> --attributes Key=load_balancing.cross_zone.enabled,Value=true # Enable cross-zone balancing.
 ```
 
 For a **Network Load Balancer**, I can configure cross-zone load balancing in the load balancer's **Attributes** tab, or override it at the target-group level. To enable it at the NLB level:
 
 ```bash
 # Turn on cross-zone load balancing for the load balancer.
-aws elbv2 modify-load-balancer-attributes --load-balancer-arn <load-balancer-arn> --attributes Key=load_balancing.cross_zone.enabled,Value=true
+aws elbv2 modify-load-balancer-attributes --load-balancer-arn <load-balancer-arn> --attributes Key=load_balancing.cross_zone.enabled,Value=true # Enable cross-zone balancing.
 ```
 
 I would then verify the effective target-group setting. For ALB, I would not try to change the load-balancer-level setting; I would use the target-group attribute when an override is required.
@@ -588,7 +588,7 @@ In the EC2 console, I would open **Target Groups → Targets** and check the tar
 
 ```bash
 # Check the health of targets in the target group.
-aws elbv2 describe-target-health --target-group-arn <target-group-arn>
+aws elbv2 describe-target-health --target-group-arn <target-group-arn> # Show healthy and unhealthy targets.
 ```
 
 ### Step 2: Verify the health-check configuration
@@ -885,23 +885,23 @@ I would run the commands in this order. I would replace the namespace, Deploymen
 
 ```bash
 # Check the Deployment and rollout.
-kubectl get deployment -n <namespace>
-kubectl rollout status deployment/<deployment-name> -n <namespace>
+kubectl get deployment -n <namespace> # List Deployments.
+kubectl rollout status deployment/<deployment-name> -n <namespace> # Check rollout progress.
 
 # Find Pods and restart counts.
-kubectl get pods -n <namespace>
+kubectl get pods -n <namespace> # List Pods and restart counts.
 
 # Inspect one Pod and its events.
-kubectl describe pod <pod-name> -n <namespace>
+kubectl describe pod <pod-name> -n <namespace> # Show Pod details and events.
 
 # Read the current container logs.
-kubectl logs <pod-name> -n <namespace> --tail=100
+kubectl logs <pod-name> -n <namespace> --tail=100 # Show the latest logs.
 
 # Read the previous crashed container logs.
-kubectl logs <pod-name> -n <namespace> --previous
+kubectl logs <pod-name> -n <namespace> --previous # Show logs from the previous container.
 
 # Check recent namespace events.
-kubectl get events -n <namespace>
+kubectl get events -n <namespace> # List recent events.
 ```
 
 In the `describe` output and events, I would look for `OOMKilled`, `BackOff`, failed liveness or readiness probes, image pull errors, missing Secrets or ConfigMaps, volume mount problems and scheduling failures.
