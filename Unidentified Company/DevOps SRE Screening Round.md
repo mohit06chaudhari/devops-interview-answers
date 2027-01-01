@@ -280,14 +280,14 @@ I check whether the process is expected, whether there was a recent deployment o
 **Commands:**
 
 ~~~bash
-uptime  # Check system uptime and load.
-top  # View process activity.
-ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head  # List processes.
-vmstat 1 5  # Set or check this value.
-mpstat -P ALL 1 5  # Set or check this value.
-iostat -xz 1 5  # Set or check this value.
-free -h  # Check memory.
-journalctl -p warning --since "30 minutes ago"  # Read service or system logs.
+uptime # Check system load averages.
+top # View CPU and process activity.
+ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head # Show top CPU processes.
+vmstat 1 5 # Sample memory and CPU activity five times.
+mpstat -P ALL 1 5 # Check usage for each CPU.
+iostat -xz 1 5 # Check disk I/O performance.
+free -h # Check RAM and swap.
+journalctl -p warning --since "30 minutes ago" # Read recent warnings.
 ~~~
 
 High load with low CPU can indicate blocked tasks or I/O wait. On virtual machines, high steal time can indicate host CPU contention.
