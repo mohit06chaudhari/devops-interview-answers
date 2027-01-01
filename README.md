@@ -17,6 +17,11 @@ Company-wise interview preparation notes based on questions shared from actual i
 - [NTT DATA – Linux Interview Questions](NTT%20DATA/Interview%20Questions.md) — Linux administration, troubleshooting and high-availability interview questions with structured answers.
 
 - [Unidentified Company – Senior DevOps Engineer L2 (MNC)](Unidentified%20Company/Senior%20DevOps%20Engineer%20L2%20%28MNC%29.md) — GitHub Actions, runners, workflow artifacts, Kubernetes Services, API Gateway, Kong, PostgreSQL, authentication and Keycloak.
+- [Unidentified Company – AWS / GCP DevOps Interview](Unidentified%20Company/AWS%20-%20GCP%20DevOps%20Interview.md) — AWS compute, storage, load balancing, EC2 recovery, S3 and Route 53.
+- [Unidentified Company – DevOps SRE Screening Round](Unidentified%20Company/DevOps%20SRE%20Screening%20Round.md) — SRE principles, error budgets, SLIs/SLOs, incident management, Terraform and compliance as code.
+- [Unidentified Company – GCP DevOps Interview](Unidentified%20Company/GCP%20DevOps%20Interview.md) — GCP landing zones, resource hierarchy, IAM, Shared VPC and secure Compute Engine access.
+- [Unidentified Company – Senior DevOps Engineer Interview (4–7 Years)](Unidentified%20Company/Senior%20DevOps%20Engineer%20Interview%20%284-7%20Years%29.md) — AWS, Terraform, CI/CD, Kubernetes, Linux, scaling and troubleshooting.
+- [Friend's DevOps Interview – Interviewer from Antino](Unidentified%20Company/Friend's%20DevOps%20Interview%20-%20Antino%20Interviewer.md) — Kubernetes API deployment, secrets, load balancing, storage, Istio, Jenkins and Prometheus.
 - [Unidentified Company – DevOps / Cloud Support Interview](Unidentified%20Company/DevOps%20-%20Cloud%20Support%20Interview.md) — Kubernetes, Gateway API, NetworkPolicy, secrets, container security, CI/CD runners, cluster operations and EKS networking.
 - [Unidentified Company – UK MNC Senior DevOps / SRE Interview](Unidentified%20Company/UK%20MNC%20-%20Senior%20DevOps-SRE%20Interview.md) — CV validation, AWS, scripting, CI/CD, Terraform, DNS, deployment strategies and HAProxy health checks.
 
