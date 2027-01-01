@@ -48,15 +48,13 @@ In terms of benefits, I would expect the standard benefits offered by Infosys, a
 
 ### Answer
 
-Yes. I understand that infrastructure and production support require coverage based on business needs. I am comfortable working according to the shift roster shared by the team.
+I understand that infrastructure and production support roles may require shift coverage. I would review the actual roster and confirm my availability against the timings before committing to a specific shift arrangement.
 
 # 3. Are you comfortable with rotational shifts, and can you adapt to the shift model?
 
 ### Answer
 
-Yes, I am comfortable with rotational shifts. I have experience working in a rotational support environment, so I understand the importance of shift handovers, following the runbook and keeping the next shift updated about open incidents or pending activities.
-
-I can adapt to the shift model based on the team's requirements.
+I understand the importance of shift handovers, following runbooks and keeping the next shift updated about open incidents and pending activities. My resume does not specify my current shift pattern, so I would confirm that the roster for this role is workable before making a commitment.
 
 # 4. What kind of projects do you work on? What types of projects does your team handle?
 
@@ -85,7 +83,7 @@ I am looking for a good team environment, clear responsibilities, opportunities 
 ## Accuracy Notes
 
 - The project and responsibility answer is based on the supplied resume: enterprise AWS infrastructure operations, Linux administration, CI/CD and deployment support, monitoring, incident/change management and collaboration with Development and QA.
-- The answers describe professional expectations and willingness to work in rotational shifts. Adjust them if your current availability or preference has changed.
+- Shift availability is not specified in the resume. Confirm the actual roster and your availability before giving a firm commitment.
 - No exact Infosys benefits, compensation range, project name, client name or team structure has been assumed.
 
 ## Resume Alignment
