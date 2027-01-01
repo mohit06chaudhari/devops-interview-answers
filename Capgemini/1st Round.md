@@ -1528,7 +1528,7 @@ This was a question I asked the interviewer, rather than a question asked to me.
 
 ## Accuracy Notes
 
-* The profile details and certifications in these answers are aligned with the supplied resume and interview-coaching documents.
+* The profile details, employment history, skills and certifications in these answers are aligned with the latest supplied resume.
 * The latest resume does not identify a specific project domain or customer. Any banking-related examples in this guide are illustrative interview scenarios, not a description of the candidate’s current project.
 * The resume lists Git, Maven, Jenkins and GitLab CI/CD for application build and deployment workflows. It does not identify which tool is used in a particular project or pipeline. Name only the platform that was actually used for the example being discussed.
 * Do not add unverified team sizes, service counts, server counts, incident stories or numerical automation savings. For scripting questions, use an example that reflects a script you have actually written and quantify time saved only when you have measured it.
