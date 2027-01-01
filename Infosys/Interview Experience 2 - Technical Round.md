@@ -59,7 +59,7 @@ This technical round covered AWS high availability and scaling, Terraform, Jenki
 
 ### Answer
 
-Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
+I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026.
 
 # 2. Design a highly available and scalable AWS architecture.
 
@@ -120,16 +120,16 @@ For scalability, I would configure Auto Scaling based on suitable metrics. For h
 I can use the Terraform `for_each` option. It allows me to create the same resource for dev, test and prod without writing three separate resource blocks.
 
 ~~~hcl
-resource "aws_s3_bucket" "environment" { # Create S3 buckets for environments
-  for_each = toset(["dev", "test", "prod"]) # Create one bucket for each environment
+resource "aws_s3_bucket" "environment" { # Create S3 buckets for environments  # Declare the Terraform resource.
+  for_each = toset(["dev", "test", "prod"]) # Create one bucket for each environment  # Set this Terraform value.
 
-  bucket = "replace-with-unique-name-${each.key}" # Give each bucket a unique name
+  bucket = "replace-with-unique-name-${each.key}" # Give each bucket a unique name  # Set this Terraform value.
 
-  tags = { # Add tags to the bucket
-    Environment = each.key # Mark which environment this bucket belongs to
-    ManagedBy   = "Terraform" # Show that Terraform manages this bucket
-  } # End the tags block
-} # End the S3 bucket resource
+  tags = { # Add tags to the bucket  # Set this Terraform value.
+    Environment = each.key # Mark which environment this bucket belongs to  # Set this Terraform value.
+    ManagedBy   = "Terraform" # Show that Terraform manages this bucket  # Set this Terraform value.
+  } # End the tags block  # Explain this line in the example.
+} # End the S3 bucket resource  # Explain this line in the example.
 ~~~
 
 Here, Terraform creates three buckets, one each for dev, test and prod.
@@ -221,7 +221,7 @@ For example, I can run this command from the Jenkins agent:
 
 ~~~bash
 # Check which AWS identity the Jenkins agent is using
-aws sts get-caller-identity
+aws sts get-caller-identity  # Run the AWS CLI command.
 ~~~
 
 I would never hardcode AWS access keys in the Jenkinsfile. Credentials should be managed through IAM roles or Jenkins Credentials with restricted access.
@@ -254,37 +254,37 @@ I would not rely only on a backup file. I would test whether Jenkins can actuall
 A simple Declarative Pipeline for a Maven application would look like this:
 
 ~~~groovy
-pipeline { // Start the Jenkins pipeline
-    agent any // Run on any available Jenkins agent
+pipeline { // Start the Jenkins pipeline  // Start the Jenkins pipeline.
+    agent any // Run on any available Jenkins agent  // Choose where the pipeline runs.
 
-    stages { // Start the pipeline stages
+    stages { // Start the pipeline stages  // Start the stages.
 
-        stage('Checkout') { // Get the source code
-            steps { // Start the checkout steps
-                checkout scm // Download code from the configured Git repository
-            } // End the checkout steps
-        } // End the Checkout stage
+        stage('Checkout') { // Get the source code  // Name this stage.
+            steps { // Start the checkout steps  // Start the stage steps.
+                checkout scm // Download code from the configured Git repository  // Get the source code.
+            } // End the checkout steps  // Configure this pipeline step.
+        } // End the Checkout stage  // Configure this pipeline step.
 
-        stage('Build') { // Build the Java application
-            steps { // Start the build steps
-                sh 'mvn clean compile' // Compile the application using Maven
-            } // End the build steps
-        } // End the Build stage
+        stage('Build') { // Build the Java application  // Name this stage.
+            steps { // Start the build steps  // Start the stage steps.
+                sh 'mvn clean compile' // Compile the application using Maven  // Run a shell command.
+            } // End the build steps  // Configure this pipeline step.
+        } // End the Build stage  // Configure this pipeline step.
 
-        stage('Test') { // Run application tests
-            steps { // Start the test steps
-                sh 'mvn test' // Run the Maven unit tests
-            } // End the test steps
-        } // End the Test stage
+        stage('Test') { // Run application tests  // Name this stage.
+            steps { // Start the test steps  // Start the stage steps.
+                sh 'mvn test' // Run the Maven unit tests  // Run a shell command.
+            } // End the test steps  // Configure this pipeline step.
+        } // End the Test stage  // Configure this pipeline step.
 
-        stage('Package') { // Create the application package
-            steps { // Start the package steps
-                sh 'mvn package -DskipTests' // Create the package without running tests again
-            } // End the package steps
-        } // End the Package stage
+        stage('Package') { // Create the application package  // Name this stage.
+            steps { // Start the package steps  // Start the stage steps.
+                sh 'mvn package -DskipTests' // Create the package without running tests again  // Run a shell command.
+            } // End the package steps  // Configure this pipeline step.
+        } // End the Package stage  // Configure this pipeline step.
 
-    } // End all stages
-} // End the pipeline
+    } // End all stages  // Configure this pipeline step.
+} // End the pipeline  // Configure this pipeline step.
 ~~~
 
 The pipeline checks out the source code, builds it, runs tests and creates the package. In a real project, I can add image creation, registry upload, deployment and approval stages as required.
@@ -296,25 +296,25 @@ The pipeline checks out the source code, builds it, runs tests and creates the p
 A basic Deployment YAML with three Nginx replicas would be:
 
 ~~~yaml
-apiVersion: apps/v1              # Use the apps API
-kind: Deployment                 # Create a Deployment
-metadata:                        # Start Deployment details
-  name: nginx-deployment         # Give the Deployment a name
-spec:                            # Start the desired configuration
-  replicas: 3                    # Run three Pods
-  selector:                      # Tell Deployment which Pods it manages
-    matchLabels:                 # Match Pods using this label
-      app: nginx                 # Select Pods with app=nginx
-  template:                      # Define the Pod template
-    metadata:                    # Start Pod details
-      labels:                    # Add a label to the Pod
-        app: nginx               # This label must match the selector
-    spec:                        # Start container configuration
-      containers:                # List containers in the Pod
-        - name: nginx             # Give the container a name
-          image: nginx            # Use the Nginx image
-          ports:                  # Declare container ports
-            - containerPort: 80    # Nginx listens on port 80
+apiVersion: apps/v1              # Use the apps API  # Choose the Kubernetes API version.
+kind: Deployment                 # Create a Deployment  # Choose the Kubernetes resource type.
+metadata:                        # Start Deployment details  # Start the resource details.
+  name: nginx-deployment         # Give the Deployment a name  # Set the resource name.
+spec:                            # Start the desired configuration  # Start the desired configuration.
+  replicas: 3                    # Run three Pods  # Set how many Pods should run.
+  selector:                      # Tell Deployment which Pods it manages  # Select the Pods for this resource.
+    matchLabels:                 # Match Pods using this label  # Explain this line in the example.
+      app: nginx                 # Select Pods with app=nginx  # Explain this line in the example.
+  template:                      # Define the Pod template  # Explain this line in the example.
+    metadata:                    # Start Pod details  # Start the resource details.
+      labels:                    # Add a label to the Pod  # Explain this line in the example.
+        app: nginx               # This label must match the selector  # Explain this line in the example.
+    spec:                        # Start container configuration  # Start the desired configuration.
+      containers:                # List containers in the Pod  # Explain this line in the example.
+        - name: nginx             # Give the container a name  # Add an item to the list.
+          image: nginx            # Use the Nginx image  # Choose the container image.
+          ports:                  # Declare container ports  # List the ports.
+            - containerPort: 80    # Nginx listens on port 80  # Add an item to the list.
 ~~~
 
 **Line-by-line explanation:**
@@ -341,37 +341,37 @@ I use Linux commands for navigation, process monitoring, memory, disk and log tr
 
 ~~~bash
 # Show the current directory
-pwd
+pwd  # Explain this line in the example.
 
 # List files and folders
-ls -l
+ls -l  # Explain this line in the example.
 
 # Show CPU and process usage
-top
+top  # View processes and resource usage.
 
 # Show filesystem disk usage in human-readable format
-df -h
+df -h  # Check disk space.
 
 # Show memory usage
-free -h
+free -h  # Check memory usage.
 
 # Show the size of a directory
-du -sh /var/log
+du -sh /var/log  # Check directory size.
 
 # Show system uptime and load average
-uptime
+uptime  # Check system uptime and load.
 
 # Show running processes
-ps -ef
+ps -ef  # List running processes.
 
 # Check the status of a service
-systemctl status nginx
+systemctl status nginx  # Check or manage a Linux service.
 
 # View recent system logs
-journalctl -u nginx
+journalctl -u nginx  # Read system or service logs.
 
 # Show the last lines of a log file
-tail -n 50 /var/log/messages
+tail -n 50 /var/log/messages  # Explain this line in the example.
 ~~~
 
 For example, if a server reports high disk usage, I start with `df -h` to identify the full filesystem and then use `du -sh` to find which directory is consuming space.
@@ -433,13 +433,13 @@ Simple example for Agent 7:
 
 ~~~bash
 # Install the Datadog Agent using the organization's API key
-DD_API_KEY="YOUR_API_KEY" DD_SITE="datadoghq.com" bash -c "$(curl -L https://install.datadoghq.com/scripts/install_script_agent7.sh)"
+DD_API_KEY="YOUR_API_KEY" DD_SITE="datadoghq.com" bash -c "$(curl -L https://install.datadoghq.com/scripts/install_script_agent7.sh)"  # Set a value used by the script.
 
 # Check whether the Datadog Agent service is running
-sudo systemctl status datadog-agent
+sudo systemctl status datadog-agent  # Explain this line in the example.
 
 # Check the Agent status and enabled integrations
-sudo datadog-agent status
+sudo datadog-agent status  # Explain this line in the example.
 ~~~
 
 I would replace the API key and site with the values provided by the organization. I would never expose the API key in screenshots, tickets or shared logs.
@@ -457,7 +457,7 @@ A simple command-line installation example, from an elevated Command Prompt or P
 
 ~~~powershell
 # Install the Datadog Agent using the organization's API key
-msiexec /qn /i datadog-agent-7-latest.amd64.msi APIKEY="YOUR_API_KEY" SITE="datadoghq.com"
+msiexec /qn /i datadog-agent-7-latest.amd64.msi APIKEY="YOUR_API_KEY" SITE="datadoghq.com"  # Set a value used by the script.
 ~~~
 
 The installer file should be downloaded first, and the command should be run with administrator permissions.
@@ -483,13 +483,13 @@ Simple commands:
 
 ~~~bash
 # Create a sample Helm chart
-helm create myapp
+helm create myapp  # Run the Helm command.
 
 # Install the chart in Kubernetes
-helm install myapp ./myapp
+helm install myapp ./myapp  # Run the Helm command.
 
 # Update the installed chart after changing its values
-helm upgrade myapp ./myapp
+helm upgrade myapp ./myapp  # Run the Helm command.
 ~~~
 
 The main benefit is reusable and consistent Kubernetes deployment configuration. We can change values for each environment without maintaining completely separate YAML files.
@@ -536,4 +536,4 @@ The main benefit is reusable and consistent Kubernetes deployment configuration.
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
