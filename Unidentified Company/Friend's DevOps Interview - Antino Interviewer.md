@@ -71,11 +71,7 @@ Questions 30–32.
 
 **Suggested answer:**
 
-"I'm a Cloud and DevOps Support Engineer with over five years of experience in cloud infrastructure operations and production support. I'm currently working with Tata Consultancy Services as an AWS Dev Operations Engineer in the Cloud Infrastructure Operations team.
-
-My work covers AWS and GCP environments, Kubernetes workload operations across EKS and GKE, Docker and Helm-based application delivery, and Jenkins and GitLab CI/CD workflows using Git and Maven. I also work with Terraform, CloudFormation, Ansible, Python and Bash, and monitoring tools such as CloudWatch, Prometheus, Grafana and Nagios.
-
-My responsibilities include cloud infrastructure support, incident and change handling, troubleshooting build and deployment failures, supporting Kubernetes workloads and coordinating with Development and QA teams."
+"I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026."
 
 **Accuracy note:** The resume does not identify a healthcare project or name a specific production application. Do not introduce the healthcare domain as your own project unless that is confirmed separately.
 
@@ -186,11 +182,11 @@ After deployment, I would test the public endpoint with Postman or curl, verify 
 **Example validation:**
 
 ~~~bash
-kubectl get pods -n app
-kubectl get svc,ingress -n app
-kubectl rollout status deployment/api -n app
-kubectl logs deployment/api -n app
-curl -i https://api.example.com/health
+kubectl get pods -n app  # List the Kubernetes resource.
+kubectl get svc,ingress -n app  # List the Kubernetes resource.
+kubectl rollout status deployment/api -n app  # Check the deployment status.
+kubectl logs deployment/api -n app  # Read the container logs.
+curl -i https://api.example.com/health  # Test the HTTP endpoint.
 ~~~
 
 A successful Postman test should validate the real API endpoint, not only the Kubernetes Pod status.
@@ -206,18 +202,18 @@ Once the deployment is proven, I would move those same steps into a CI/CD pipeli
 **Manual first deployment outline:**
 
 ~~~bash
-git clone <repository-url>
-cd <repository>
-docker build -t <registry>/api:<commit-id> .
-docker push <registry>/api:<commit-id>
+git clone <repository-url>  # Run the Git command.
+cd <repository>  # This line sets the required value.
+docker build -t <registry>/api:<commit-id> .  # Run the Docker command.
+docker push <registry>/api:<commit-id>  # Run the Docker command.
 
-kubectl create namespace app
-kubectl apply -f deployment.yaml
-kubectl apply -f service.yaml
-kubectl apply -f ingress.yaml
+kubectl create namespace app  # This line sets the required value.
+kubectl apply -f deployment.yaml  # Apply the Kubernetes configuration.
+kubectl apply -f service.yaml  # Apply the Kubernetes configuration.
+kubectl apply -f ingress.yaml  # Apply the Kubernetes configuration.
 
-kubectl rollout status deployment/api -n app
-kubectl get pods,svc,ingress -n app
+kubectl rollout status deployment/api -n app  # Check the deployment status.
+kubectl get pods,svc,ingress -n app  # List the Kubernetes resource.
 ~~~
 
 Credentials should be supplied through the approved login or secret mechanism; do not place registry passwords in shell history.
@@ -278,34 +274,34 @@ For example, I can route /api to the API Service and /web to the frontend Servic
 **Example Ingress:**
 
 ~~~yaml
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: app-ingress
-  namespace: app
-  annotations:
-    kubernetes.io/ingress.class: alb
-    alb.ingress.kubernetes.io/scheme: internet-facing
-    alb.ingress.kubernetes.io/target-type: ip
-spec:
-  rules:
-    - host: example.com
-      http:
-        paths:
-          - path: /api
-            pathType: Prefix
-            backend:
-              service:
-                name: api-service
-                port:
-                  number: 80
-          - path: /web
-            pathType: Prefix
-            backend:
-              service:
-                name: web-service
-                port:
-                  number: 80
+apiVersion: networking.k8s.io/v1  # Choose the Kubernetes API version.
+kind: Ingress  # Choose the resource type.
+metadata:  # Start the resource details.
+  name: app-ingress  # Set the resource name.
+  namespace: app  # Choose the namespace.
+  annotations:  # This line sets the required value.
+    kubernetes.io/ingress.class: alb  # This line sets the required value.
+    alb.ingress.kubernetes.io/scheme: internet-facing  # This line sets the required value.
+    alb.ingress.kubernetes.io/target-type: ip  # This line sets the required value.
+spec:  # Start the desired configuration.
+  rules:  # This line sets the required value.
+    - host: example.com  # Add an item to the list.
+      http:  # This line sets the required value.
+        paths:  # This line sets the required value.
+          - path: /api  # Add an item to the list.
+            pathType: Prefix  # This line sets the required value.
+            backend:  # This line sets the required value.
+              service:  # This line sets the required value.
+                name: api-service  # Set the resource name.
+                port:  # This line sets the required value.
+                  number: 80  # This line sets the required value.
+          - path: /web  # Add an item to the list.
+            pathType: Prefix  # This line sets the required value.
+            backend:  # This line sets the required value.
+              service:  # This line sets the required value.
+                name: web-service  # Set the resource name.
+                port:  # This line sets the required value.
+                  number: 80  # This line sets the required value.
 ~~~
 
 In a current cluster, I would follow the installed controller's recommended IngressClass configuration and annotation format, and add TLS and health-check settings required by the application.
@@ -356,18 +352,18 @@ On EKS, for example, a StorageClass can use the EBS CSI driver to dynamically pr
 **Simple dynamic PVC example:**
 
 ~~~yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: postgres-data
-  namespace: database
-spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: gp3
-  resources:
-    requests:
-      storage: 20Gi
+apiVersion: v1  # Choose the Kubernetes API version.
+kind: PersistentVolumeClaim  # Choose the resource type.
+metadata:  # Start the resource details.
+  name: postgres-data  # Set the resource name.
+  namespace: database  # Choose the namespace.
+spec:  # Start the desired configuration.
+  accessModes:  # This line sets the required value.
+    - ReadWriteOnce  # Add an item to the list.
+  storageClassName: gp3  # This line sets the required value.
+  resources:  # This line sets the required value.
+    requests:  # This line sets the required value.
+      storage: 20Gi  # This line sets the required value.
 ~~~
 
 The StorageClass must exist and its CSI driver must be installed. EBS volumes are normally zonal, so the Pod and volume topology must be compatible.
@@ -404,16 +400,16 @@ For example, if I have four replicas, I can set a minimum of three available. Ku
 **Example:**
 
 ~~~yaml
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
-  name: api-pdb
-  namespace: app
-spec:
-  minAvailable: 3
-  selector:
-    matchLabels:
-      app: api
+apiVersion: policy/v1  # Choose the Kubernetes API version.
+kind: PodDisruptionBudget  # Choose the resource type.
+metadata:  # Start the resource details.
+  name: api-pdb  # Set the resource name.
+  namespace: app  # Choose the namespace.
+spec:  # Start the desired configuration.
+  minAvailable: 3  # This line sets the required value.
+  selector:  # This line sets the required value.
+    matchLabels:  # This line sets the required value.
+      app: api  # This line sets the required value.
 ~~~
 
 The selector must match the application Pods, and the replica count must make the budget achievable.
@@ -498,9 +494,9 @@ I would include useful labels such as cluster, namespace, workload and severity,
 **Example PromQL idea:**
 
 ~~~promql
-kube_deployment_status_replicas_available
-<
-kube_deployment_spec_replicas
+kube_deployment_status_replicas_available  # This line sets the required value.
+<  # This line sets the required value.
+kube_deployment_spec_replicas  # This line sets the required value.
 ~~~
 
 The actual query should include the correct labels and grouping so it compares matching Deployment series.
@@ -524,16 +520,16 @@ PromQL is Prometheus Query Language. It is used to select and calculate metrics 
 **Simple rule example:**
 
 ~~~yaml
-groups:
-  - name: workload-alerts
-    rules:
-      - alert: DeploymentReplicasUnavailable
-        expr: kube_deployment_status_replicas_available < kube_deployment_spec_replicas
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: "Deployment has unavailable replicas"
+groups:  # This line sets the required value.
+  - name: workload-alerts  # Add an item to the list.
+    rules:  # This line sets the required value.
+      - alert: DeploymentReplicasUnavailable  # Add an item to the list.
+        expr: kube_deployment_status_replicas_available < kube_deployment_spec_replicas  # This line sets the required value.
+        for: 5m  # This line sets the required value.
+        labels:  # This line sets the required value.
+          severity: warning  # This line sets the required value.
+        annotations:  # This line sets the required value.
+          summary: "Deployment has unavailable replicas"  # This line sets the required value.
 ~~~
 
 The metric labels and query grouping should be adjusted to the actual cluster and monitoring labels.
@@ -603,33 +599,7 @@ Choose two or three questions based on the time available. Do not ask all five i
 
 # Resume Alignment and Accuracy Notes
 
-The answers use the available cloud-support resume **Mohit_Chaudhari_Persistent_GCP_DevOps_Support_Engineer_189184_Updated.pdf**.
-
-The resume supports:
-- 5+ years of overall cloud and DevOps support experience at TCS from April 2021.
-- AWS and GCP exposure; EKS, GKE and Minikube listed for Kubernetes.
-- Docker-based application packaging, Kubernetes workload deployment and runtime operations, and Helm-based releases.
-- Jenkins and GitLab delivery workflows using Git and Maven.
-- GitHub Actions and AWS CodePipeline in the broader CI/CD toolkit.
-- Terraform, CloudFormation, Ansible, Python and Bash.
-- AWS Secrets Manager, IAM, KMS, GuardDuty, WAF and Security Hub.
-- CloudWatch, Prometheus, Grafana, Nagios, Splunk, Kibana and DLM Dashboard.
-- MySQL, PostgreSQL, MongoDB Atlas and Redis in the database/cache skill list.
-
-The resume does **not** establish:
-- That the current project is a healthcare application.
-- Which database is attached to a specific production EKS or GKE workload.
-- A direct production implementation of AWS Certificate Manager for database connectivity.
-- Cloud Armor administration.
-- Production use of Istio, KEDA, Datadog Agent or a specific ingress/load-balancer architecture.
-- A database deployed as a Kubernetes StatefulSet with PV/PVC.
-- The exact Jenkins controller hosting model or a Slack/Teams alert integration.
-- Specific Terraform workspace or remote-state locking implementation details beyond the general Terraform experience.
-
-The answers separate candidate experience from architectural examples. Do not turn the healthcare scenario or proposed configuration into a claim about your actual project unless you can verify it.
-
----
-
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. AWS Secrets Manager best practices: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
