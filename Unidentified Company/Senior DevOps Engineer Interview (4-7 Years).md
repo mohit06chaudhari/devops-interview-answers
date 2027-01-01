@@ -446,30 +446,32 @@ retrieve the subnet ID and pass it to an EC2 resource in Terraform?
 I would make the query unambiguous. If more than one subnet matches, I would filter by Availability Zone or subnet role rather than arbitrarily choosing the first one."
 
 ~~~hcl
-data "aws_vpc" "existing" {  # Look up an existing resource.
-  filter {  # This line sets the required value.
-    name   = "tag:Name"  # Set this Terraform value.
-    values = ["shared-vpc"]  # Set this Terraform value.
-  }  # End this block.
-}  # End this block.
+# Find the existing VPC by its Name tag.
+data "aws_vpc" "existing" { # Look up the VPC.
+  filter { # Add a filter.
+    name   = "tag:Name" # Search the Name tag.
+    values = ["shared-vpc"] # Match this VPC name.
+  } # End the filter.
+} # End the VPC lookup.
 
-data "aws_subnets" "app" {  # Look up an existing resource.
-  filter {  # This line sets the required value.
-    name   = "vpc-id"  # Set this Terraform value.
-    values = [data.aws_vpc.existing.id]  # Set this Terraform value.
-  }  # End this block.
+# Find the subnet inside that VPC.
+data "aws_subnet" "app" { # Look up one subnet.
+  filter { # Add a filter.
+    name   = "vpc-id" # Search by VPC ID.
+    values = [data.aws_vpc.existing.id] # Use the VPC found above.
+  } # End the filter.
+  filter { # Add another filter.
+    name   = "tag:Name" # Search the subnet Name tag.
+    values = ["app-private-subnet-a"] # Match this subnet.
+  } # End the filter.
+} # End the subnet lookup.
 
-  filter {  # This line sets the required value.
-    name   = "tag:Name"  # Set this Terraform value.
-    values = ["app-private-subnet-a"]  # Set this Terraform value.
-  }  # End this block.
-}  # End this block.
-
-resource "aws_instance" "app" {  # Declare the Terraform resource.
-  ami           = var.ami_id  # Set this Terraform value.
-  instance_type = "t3.small"  # Set this Terraform value.
-  subnet_id     = one(data.aws_subnets.app.ids)  # Set this Terraform value.
-}  # End this block.
+# Launch an EC2 instance in that subnet.
+resource "aws_instance" "app" { # Create an EC2 instance.
+  ami           = var.ami_id # Use the selected AMI.
+  instance_type = "t3.small" # Choose the instance size.
+  subnet_id     = data.aws_subnet.app.id # Place it in the subnet.
+} # End the EC2 resource.
 ~~~
 
 The one() function fails if zero or more than one IDs are returned, which is safer than silently selecting an arbitrary subnet. In production, also filter for the expected Availability Zone and subnet role.
