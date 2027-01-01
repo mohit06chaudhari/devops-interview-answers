@@ -279,15 +279,10 @@ I would not use `ignore_changes = all` here because that would ignore every attr
 I would use `for_each` so that Terraform creates multiple S3 buckets using one reusable resource block.
 
 ```hcl
-resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
-  for_each = toset([  # Create one resource for each environment.
-    "company-app-logs-dev",  # Set this Terraform value.
-    "company-app-logs-qa",  # Set this Terraform value.
-    "company-app-logs-prod"  # Set this Terraform value.
-  ])  # Set this Terraform value.
-
-  bucket = each.value  # Set the bucket name.
-}  # End this Terraform block.
+resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
+  for_each = toset(["dev", "qa", "prod"]) # Use three environment names.
+  bucket   = "company-app-logs-${each.key}" # Give each bucket a unique name.
+}
 ```
 
 Terraform creates one bucket for each value in the set.
@@ -305,15 +300,10 @@ S3 bucket names must be globally unique. In a real environment, I would use an a
 ### Answer
 
 ```hcl
-resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
-  for_each = toset([  # Create one resource for each environment.
-    "company-app-logs-dev",  # Set this Terraform value.
-    "company-app-logs-qa",  # Set this Terraform value.
-    "company-app-logs-prod"  # Set this Terraform value.
-  ])  # Set this Terraform value.
-
-  bucket = each.value  # Set the bucket name.
-}  # End this Terraform block.
+resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
+  for_each = toset(["dev", "qa", "prod"]) # Use three environment names.
+  bucket   = "company-app-logs-${each.key}" # Give each bucket a unique name.
+}
 ```
 
 # 12. Do not write comments in the Terraform code.
@@ -321,15 +311,10 @@ resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
 ### Answer
 
 ```hcl
-resource "aws_s3_bucket" "buckets" {  # Declare the AWS resource.
-  for_each = toset([  # Create one resource for each environment.
-    "company-app-logs-dev",  # Set this Terraform value.
-    "company-app-logs-qa",  # Set this Terraform value.
-    "company-app-logs-prod"  # Set this Terraform value.
-  ])  # Set this Terraform value.
-
-  bucket = each.value  # Set the bucket name.
-}  # End this Terraform block.
+resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
+  for_each = toset(["dev", "qa", "prod"]) # Use three environment names.
+  bucket   = "company-app-logs-${each.key}" # Give each bucket a unique name.
+}
 ```
 
 # 13. Two Pods are running in different Kubernetes namespaces. How can one Pod communicate with the other, and what DNS URL would it use?
@@ -663,59 +648,42 @@ spec:  # Start the desired configuration
 ### Frontend Deployment and Service
 
 ```yaml
-apiVersion: apps/v1  # Choose the Kubernetes API version
-kind: Deployment  # Choose the resource type
-metadata:  # Start the resource details
-  name: frontend  # Set the item name
-  namespace: frontend  # Choose the namespace
-spec:  # Start the desired configuration
-  replicas: 2  # Set how many Pods should run
-  selector:  # Choose the Pods that receive traffic
-    matchLabels:  # Match Pods using labels
-      app: frontend  # Set this configuration value
-  template:  # Define the Pod template
-    metadata:  # Start the resource details
-      labels:  # Set labels for the Pods
-        app: frontend  # Set this configuration value
-    spec:  # Start the desired configuration
-      initContainers:  # Set this configuration value
-        - name: wait-for-backend  # Add an item to this list
-          image: curlimages/curl:8.11.0  # Choose the container image
-          command:  # Set this configuration value
-            - sh  # Add an item to this list
-            - -c  # Add an item to this list
-            - |  # Add an item to this list
-              until curl -fsS http://backend-service.backend.svc.cluster.local/actuator/health/readiness; do  # Set this configuration value
-                echo "Waiting for backend"  # Set this configuration value
-                sleep 3  # Set this configuration value
-              done  # Set this configuration value
-      containers:  # List the containers
-        - name: frontend  # Add an item to this list
-          image: <frontend-image>  # Choose the container image
-          ports:  # List the container ports
-            - containerPort: 3000  # Add an item to this list
-          env:  # Set this configuration value
-            - name: BACKEND_URL  # Add an item to this list
-              value: "http://backend-service.backend.svc.cluster.local"  # Set this configuration value
-          readinessProbe:  # Check when the Pod can receive traffic
-            httpGet:  # Send an HTTP health-check request
-              path: /health  # Set the health-check URL path
-              port: 3000  # Set this configuration value
-            initialDelaySeconds: 5  # Wait before the first health check
-            periodSeconds: 5  # Set the health-check interval
----  # Start the next YAML resource
-apiVersion: v1  # Choose the Kubernetes API version
-kind: Service  # Choose the resource type
-metadata:  # Start the resource details
-  name: frontend-service  # Set the item name
-  namespace: frontend  # Choose the namespace
-spec:  # Start the desired configuration
-  type: ClusterIP  # Choose the Service type
-  selector:  # Choose the Pods that receive traffic
-    app: frontend  # Set this configuration value
-  ports:  # List the container ports
-    - port: 80  # Add an item to this list
-      targetPort: 3000  # Set the application port
+# Create the backend Service in the backend namespace.
+apiVersion: v1 # Use the core Kubernetes API.
+kind: Service # Create a Service.
+metadata: # Set the Service details.
+  name: backend-service # Give the Service a name.
+  namespace: backend # Put it in the backend namespace.
+spec: # Set the Service configuration.
+  selector: # Select backend Pods.
+    app: backend # Match Pods labelled app=backend.
+  ports: # Set the Service port.
+    - port: 80 # Port used by other Pods.
+      targetPort: 8080 # Port used by the backend container.
+---
+# Create the frontend Deployment in a separate namespace.
+apiVersion: apps/v1 # Use the apps API.
+kind: Deployment # Create a Deployment.
+metadata: # Set the Deployment details.
+  name: frontend # Give the Deployment a name.
+  namespace: frontend # Put it in the frontend namespace.
+spec: # Set the Deployment configuration.
+  replicas: 2 # Run two frontend Pods.
+  selector: # Select the frontend Pods.
+    matchLabels: # Match by label.
+      app: frontend # Use this label.
+  template: # Define the Pod template.
+    metadata: # Set Pod details.
+      labels: # Add Pod labels.
+        app: frontend # Match the selector above.
+    spec: # Set Pod containers.
+      initContainers: # Run this check before the frontend starts.
+        - name: wait-for-backend # Name the waiting container.
+          image: busybox:1.36 # Use a small utility image.
+          command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Wait for the backend health URL.
+      containers: # Start the frontend container.
+        - name: frontend # Name the frontend container.
+          image: <frontend-image> # Use the frontend image.
 ```
 
 ### Explanation
@@ -793,23 +761,21 @@ echo "${IMAGE_URI}"  # Print a message.
 ### Step 2: Build and push the image to ECR
 
 ```bash
-aws ecr get-login-password --region "${AWS_REGION}" \
-# Continue this command on the next line.
-  | docker login --username AWS --password-stdin "${ECR_REGISTRY}"  # Run this step.
+# Log in to the ECR registry.
+aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin <account-id>.dkr.ecr.ap-south-1.amazonaws.com
 
-docker build -t "${IMAGE_URI}" .  # Run a Docker command.
+# Build the image with the tag created earlier.
+docker build -t "$IMAGE_URI" .
 
-docker push "${IMAGE_URI}"  # Run a Docker command.
+# Push the image to ECR.
+docker push "$IMAGE_URI"
 ```
 
 ### Step 3: Update the Kubernetes manifest using yq
 
 ```bash
-export IMAGE_URI  # Set an environment variable for this shell.
-
-yq -i '(.spec.template.spec.containers[] | select(.name == "backend").image) = strenv(IMAGE_URI)' \
-# Set a value used by the script.
-  k8s/backend-deployment.yaml  # Run this step.
+# Update the image used by the backend Deployment.
+kubectl set image deployment/backend backend="$IMAGE_URI" -n backend
 ```
 
 Now the Deployment manifest contains the exact image URI that was just pushed to ECR.
