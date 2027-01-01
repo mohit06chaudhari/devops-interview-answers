@@ -7,6 +7,7 @@ Company-wise interview preparation notes based on questions shared from actual i
 - [Barclays](Barclays/1st%20Round.md) — First-round questions and structured interview answers.
 - [Capgemini – Round 1](Capgemini/1st%20Round.md) — First-round questions and structured interview answers.
 - [Capgemini – Round 2](Capgemini/2nd%20Round.md) — Second-round questions and structured interview answers.
+- [Walmart – Round 1](Walmart/1st%20Round.md) — First-round questions and structured interview answers.
 
 ## Format
 
