@@ -1099,31 +1099,13 @@ The main benefit is repeatability. Instead of running the same manual steps ever
 A simple script can copy files from a source directory into a timestamped backup directory.
 
 ```python
-import os  # Import the library needed below.
-import shutil  # Import the library needed below.
-from datetime import datetime  # Import the item needed below.
+import shutil  # Use shutil to create a ZIP backup.
 
-source_dir = "/data/source"  # Set or process this value.
-backup_root = "/data/backup"  # Set or process this value.
+source = "/data/source"  # Folder that needs a backup.
+backup_name = "/data/backup/app-backup"  # Name of the backup file without .zip.
 
-try:  # Start a block that may report an error.
-    if not os.path.isdir(source_dir):  # Check this condition.
-        raise FileNotFoundError(f"Source directory not found: {source_dir}")  # Set or process this value.
-
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")  # Set or process this value.
-    destination = os.path.join(backup_root, f"backup_{timestamp}")  # Set or process this value.
-    os.makedirs(destination, exist_ok=True)  # Set or process this value.
-
-    for filename in os.listdir(source_dir):  # Repeat this step for each item.
-        source_file = os.path.join(source_dir, filename)  # Set or process this value.
-
-        if os.path.isfile(source_file):  # Check this condition.
-            shutil.copy2(source_file, destination)  # Set or process this value.
-
-    print(f"Backup completed: {destination}")  # Display the result.
-
-except OSError as error:  # Handle the error safely.
-    print(f"Backup failed: {error}")  # Display the result.
+shutil.make_archive(backup_name, "zip", source)  # Create the ZIP file.
+print("Backup completed")  # Confirm the backup finished.
 ```
 
 ### Explanation
@@ -1143,18 +1125,10 @@ This is a basic example. For production use, I would also add logging, retention
 Yes. I can read the file line by line and print only the entries that contain the word `ERROR`.
 
 ```python
-log_file = "/var/log/application.log"  # Set or process this value.
-
-try:  # Start a block that may report an error.
-    with open(log_file, "r", encoding="utf-8", errors="replace") as file:  # Open the file or resource safely.
-        for line in file:  # Repeat this step for each item.
-            if "ERROR" in line.upper():  # Check this condition.
-                print(line.rstrip())  # Display the result.
-
-except FileNotFoundError:  # Handle the error safely.
-    print(f"Log file not found: {log_file}")  # Display the result.
-except PermissionError:  # Handle the error safely.
-    print(f"Permission denied while reading: {log_file}")  # Display the result.
+with open("/var/log/application.log", "r") as log_file:  # Open the application log.
+    for line in log_file:  # Read one line at a time.
+        if "ERROR" in line:  # Find lines that contain ERROR.
+            print(line.strip())  # Print the error line.
 ```
 
 ### Explanation
@@ -1188,13 +1162,13 @@ Runs whether an exception occurred or not. It is commonly used for cleanup, such
 Example:
 
 ```python
-try:  # Start a block that may report an error.
-    number = int("abc")  # Set or process this value.
-    print(number)  # Display the result.
-except ValueError as error:  # Handle the error safely.
-    print(f"Invalid number: {error}")  # Display the result.
-finally:  # Run this cleanup step at the end.
-    print("Execution completed")  # Display the result.
+try:  # Start the code that may fail.
+    number = int("10")  # Convert the text into a number.
+    print(number)  # Display the number.
+except ValueError:  # Handle an invalid number.
+    print("Please enter a valid number")  # Show a simple error message.
+finally:  # Run this step at the end.
+    print("Script finished")  # Confirm the script has finished.
 ```
 
 
@@ -1242,10 +1216,10 @@ Common built-in data types include:
 Example:
 
 ```python
-name = "server-01"       # str  # Set or process this value.
-cpu_count = 4            # int  # Set or process this value.
-memory_gb = 8.0          # float  # Set or process this value.
-is_running = True        # bool  # Set or process this value.
+name = "server-01"  # Store a server name.
+cpu_count = 4  # Store an integer value.
+memory_gb = 8.0  # Store a decimal value.
+is_running = True  # Store a True/False value.
 ```
 
 
@@ -1262,8 +1236,9 @@ The main differences are ordering, mutability and how values are accessed.
 * Accessed by index.
 
 ```python
-servers = ["web01", "web02", "web03"]  # Set or process this value.
-servers.append("web04")  # Set or process this value.
+servers = ["web01", "web02"]  # Create a list of servers.
+servers.append("web03")  # Add one more server.
+print(servers)  # Display the list.
 ```
 
 ### Tuple
@@ -1273,7 +1248,8 @@ servers.append("web04")  # Set or process this value.
 * Accessed by index.
 
 ```python
-server = ("web01", "10.0.1.10")  # Set or process this value.
+server = ("web01", "10.0.1.10")  # Store values in a tuple.
+print(server[0])  # Display the server name.
 ```
 
 ### Dictionary
@@ -1283,8 +1259,8 @@ server = ("web01", "10.0.1.10")  # Set or process this value.
 * Values are accessed using keys.
 
 ```python
-server = {"name": "web01", "ip": "10.0.1.10"}  # Set or process this value.
-print(server["ip"])  # Display the result.
+server = {"name": "web01", "ip": "10.0.1.10"}  # Create a dictionary.
+print(server["ip"])  # Display the server IP address.
 ```
 
 ### Set
@@ -1294,8 +1270,8 @@ print(server["ip"])  # Display the result.
 * Useful when duplicate values need to be removed or membership needs to be checked.
 
 ```python
-environments = {"SIT", "UAT", "PROD", "SIT"}  # Set or process this value.
-print(environments)  # each value appears only once  # Display the result.
+environments = {"SIT", "UAT", "PROD"}  # Create a set of environments.
+print(environments)  # Display the unique values.
 ```
 
 
