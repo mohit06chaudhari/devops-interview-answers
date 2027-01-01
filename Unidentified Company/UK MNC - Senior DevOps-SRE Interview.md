@@ -101,7 +101,7 @@ HAProxy?
 
 This interview tested both CV accuracy and practical Senior DevOps/SRE knowledge. The first part was not just an introduction: the interviewer challenged project dates, company order, employer history, graduation date and a project name. Those details must be reconciled against the exact CV that was sent for the interview before giving a definitive answer.
 
-The current source-of-truth resume for this repository is **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**. It identifies the candidate as a DevOps and Cloud Infrastructure Engineer with 5+ years of experience at TCS from April 2021 to the present, with a B.E. in Mechanical Engineering from the University of Mumbai in 2019. It does not list Nam Global, the Fourth TestOps project, overlapping project dates in August 2025, golden AMI creation, an EC2 scheduling script, logrotate implementation, Packer or HAProxy hands-on experience. The answers therefore distinguish confirmed profile facts from technical explanations and details that must be checked against the CV actually received by the interviewer.
+The current source-of-truth resume for this repository is **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. It identifies the candidate as a DevOps and Cloud Infrastructure Engineer with 5+ years of experience at TCS from April 2021 to the present, with a B.E. in Mechanical Engineering from the University of Mumbai in 2019. It does not list Nam Global, the Fourth TestOps project, overlapping project dates in August 2025, golden AMI creation, an EC2 scheduling script, logrotate implementation, Packer or HAProxy hands-on experience. The answers therefore distinguish confirmed profile facts from technical explanations and details that must be checked against the CV actually received by the interviewer.
 
 The technical topics are image building, Bash/Python automation, EC2 lifecycle scheduling, cron and log retention, CI/CD, reusable Jenkins pipeline functions, DNS resolution, deployment strategies, Terraform state/provider configuration, and HAProxy health checks. The examples below explain the approach but must not be presented as completed personal work unless they match the candidate's actual work.
 
@@ -132,7 +132,7 @@ a more updated version?
 
 ### Answer
 
-Thank you for pointing that out. The latest resume I am using is the DevOps and Cloud Infrastructure Engineer version. It shows my employment at Tata Consultancy Services from April 2021 to the present.
+Thank you for pointing that out. The latest resume I am using is the DevOps Engineer version. It shows my employment at Tata Consultancy Services from April 2021 to the present.
 
 The project dates should align with the actual project allocation and transition dates. I do not want to give you an incorrect date from memory, so I would cross-check the version you received against the confirmed project records and share a corrected, consistent copy. I will also make sure the overall employment dates and project timelines are clearly separated.
 
@@ -324,6 +324,7 @@ Cron is used to schedule commands or scripts at a defined time. For example, a j
 A cron entry has five schedule fields followed by the command:
 
 ~~~cron
+# This line sets the build or schedule step.
 0 2 * * * /opt/scripts/health-check.sh
 ~~~
 
@@ -396,43 +397,43 @@ For example:
 
 ~~~groovy
 // Define a reusable function outside the pipeline.
-def showMessage(String stageName) {
+def showMessage(String stageName) {  // Configure this pipeline step.
     // Print the stage name to the Jenkins console.
-    echo "Running stage: " + stageName
-}
+    echo "Running stage: " + stageName  // Print a message.
+}  // End this Jenkins block.
 
 // Start the Declarative Pipeline.
-pipeline {
+pipeline {  // Start the Jenkins pipeline.
     // Run the pipeline on an available Jenkins agent.
-    agent any
+    agent any  // Choose where the pipeline runs.
 
     // Define the pipeline stages.
-    stages {
+    stages {  // Start the pipeline stages.
         // First stage of the pipeline.
-        stage('Build') {
+        stage('Build') {  // Name this stage.
             // Run the stage steps.
-            steps {
+            steps {  // Start the stage steps.
                 // Call the reusable function.
-                script {
+                script {  // Configure this pipeline step.
                     // Pass the Build stage name to the function.
-                    showMessage('Build')
-                }
-            }
-        }
+                    showMessage('Build')  // Configure this pipeline step.
+                }  // End this Jenkins block.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
         // Second stage of the pipeline.
-        stage('Test') {
+        stage('Test') {  // Name this stage.
             // Run the stage steps.
-            steps {
+            steps {  // Start the stage steps.
                 // Call the same function again.
-                script {
+                script {  // Configure this pipeline step.
                     // Pass the Test stage name to the function.
-                    showMessage('Test')
-                }
-            }
-        }
-    }
-}
+                    showMessage('Test')  // Configure this pipeline step.
+                }  // End this Jenkins block.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ~~~
 
 For a larger team or multiple Jenkinsfiles, I would normally move common functions into a **Jenkins Shared Library**. That makes the code reusable across multiple pipelines and easier to maintain.
@@ -445,26 +446,26 @@ I can use commands such as getent, dig, host or nslookup.
 
 ~~~bash
 # Use the system name-service configuration to resolve the hostname.
-getent hosts example.com
+getent hosts example.com  # This line sets the required value.
 
 # Query the DNS A record.
-dig example.com A
+dig example.com A  # This line sets the required value.
 
 # Return only the IPv4 address records.
-dig +short example.com A
+dig +short example.com A  # This line sets the required value.
 
 # Resolve the hostname with the host command.
-host example.com
+host example.com  # This line sets the required value.
 
 # Check the configured DNS resolver and lookup result.
-nslookup example.com
+nslookup example.com  # Check DNS resolution.
 ~~~
 
 If I specifically need to test a domain against one known IP without changing DNS, I can use curl with the resolve option:
 
 ~~~bash
 # Send the request to the specified IP while retaining the hostname for HTTP Host and TLS SNI.
-curl --resolve example.com:443:192.0.2.10 https://example.com/
+curl --resolve example.com:443:192.0.2.10 https://example.com/  # Test the HTTP endpoint.
 ~~~
 
 The /etc/hosts file can also provide a local static name-to-IP mapping, but I would use it only when that is appropriate and approved.
@@ -518,15 +519,15 @@ I would keep separate state keys for different environments or infrastructure co
 A simplified backend configuration is:
 
 ~~~hcl
-terraform {
-  backend "s3" {
-    bucket       = "company-terraform-state"
-    key          = "prod/network/terraform.tfstate"
-    region       = "ap-south-1"
-    encrypt      = true
-    use_lockfile = true
-  }
-}
+terraform {  # This line sets the required value.
+  backend "s3" {  # This line sets the required value.
+    bucket       = "company-terraform-state"  # Set this Terraform value.
+    key          = "prod/network/terraform.tfstate"  # Set this Terraform value.
+    region       = "ap-south-1"  # Set this Terraform value.
+    encrypt      = true  # Set this Terraform value.
+    use_lockfile = true  # Set this Terraform value.
+  }  # End this block.
+}  # End this block.
 ~~~
 
 The bucket name and key above are examples. In an actual project, I would use the approved backend, account, region, permissions and locking configuration.
@@ -540,9 +541,9 @@ The **provider block** tells Terraform which provider to use and configures its 
 For example:
 
 ~~~hcl
-provider "aws" {
-  region = "ap-south-1"
-}
+provider "aws" {  # Configure the provider.
+  region = "ap-south-1"  # Set this Terraform value.
+}  # End this block.
 ~~~
 
 The provider plugin is declared in the terraform required_providers block, while the provider block configures the provider instance.
@@ -599,18 +600,18 @@ In HAProxy, I would configure an HTTP health check in the backend section. I can
 For example:
 
 ~~~haproxy
-backend application_servers
+backend application_servers  # This line sets the required value.
     # Enable HTTP-based health checks.
-    option httpchk
+    option httpchk  # This line sets the required value.
 
     # Send a GET request to the application's readiness endpoint.
-    http-check send meth GET uri /readyz ver HTTP/1.1 hdr Host app.example.com
+    http-check send meth GET uri /readyz ver HTTP/1.1 hdr Host app.example.com  # This line sets the required value.
 
     # Consider the server healthy only when it returns HTTP 200.
-    http-check expect status 200
+    http-check expect status 200  # This line sets the required value.
 
     # Define the backend application server and health-check thresholds.
-    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2
+    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2  # This line sets the required value.
 ~~~
 
 Here, inter 5s means HAProxy checks every five seconds, fall 3 means three consecutive failures mark the server down, and rise 2 means two consecutive successful checks are needed before it is marked healthy again.
@@ -618,24 +619,24 @@ Here, inter 5s means HAProxy checks every five seconds, fall 3 means three conse
 If the requirement is to check multiple endpoints, supported HAProxy versions can run a sequence of HTTP checks. For example, the proxy can query two local application components on different ports. If either check fails, the overall health check fails.
 
 ~~~haproxy
-backend application_servers
+backend application_servers  # This line sets the required value.
     # Enable HTTP health checks.
-    option httpchk
+    option httpchk  # This line sets the required value.
 
     # Connect to the first component.
-    http-check connect port 8081
+    http-check connect port 8081  # This line sets the required value.
 
     # Check the first component's health endpoint.
-    http-check send meth GET uri /health
+    http-check send meth GET uri /health  # This line sets the required value.
 
     # Connect to the second component.
-    http-check connect port 8082
+    http-check connect port 8082  # This line sets the required value.
 
     # Check the second component's readiness endpoint.
-    http-check send meth GET uri /ready
+    http-check send meth GET uri /ready  # This line sets the required value.
 
     # Define the application server.
-    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2
+    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2  # This line sets the required value.
 ~~~
 
 In practice, if the application can expose one reliable readiness endpoint that checks all required dependencies, I prefer that because it keeps the proxy configuration simpler.
@@ -661,7 +662,7 @@ My Linux administration work includes users and groups, filesystems, permissions
 
 # Accuracy Notes
 
-- **Source of truth:** DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf. It lists DevOps and Cloud Infrastructure Engineer, 5+ years, TCS April 2021–Present, AWS Dev Operations Engineer in Cloud Infrastructure Operations, B.E. Mechanical Engineering from University of Mumbai in 2019, Pune, India, and approximately one month remaining in the notice period.
+- **Source of truth:** DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf. It lists DevOps and Cloud Infrastructure Engineer, 5+ years, TCS April 2021–Present, AWS Dev Operations Engineer in Cloud Infrastructure Operations, B.E. Mechanical Engineering from University of Mumbai in 2019, Pune, India, and approximately one month remaining in the notice period.
 - The latest resume does not list Nam Global, a Junior DevOps Engineer role, Fourth TestOps, project-level dates for August 2025, or a September 2020 graduation date. Questions 4–9 and 11 must be reconciled against the exact CV the interviewer received before the candidate confirms those details.
 - The resume supports AWS as the primary cloud platform and also lists GCP, Microsoft Azure and VMware. It does not name EC2 scheduling as a specific Python project.
 - The resume lists Bash and Python automation, cron/crontab, Git, GitHub, GitHub Actions, Jenkins, GitLab CI/CD, AWS CodePipeline, Maven, Docker, Kubernetes, Helm, Terraform, CloudFormation and Ansible. It does not describe a specific EC2 scheduling script, custom Bash deployment script, logrotate policy, Packer build, EC2 Image Builder pipeline or HAProxy implementation.
@@ -682,4 +683,4 @@ My Linux administration work includes users and groups, filesystems, permissions
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**. The profile is DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; B.E. Mechanical Engineering, University of Mumbai, 2019; Pune, India; serving notice period with approximately one month remaining. The resume does not identify the client or specific current project, list Nam Global or Fourth TestOps, establish project allocation dates, or confirm hands-on use of Packer, EC2 Image Builder or HAProxy.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
