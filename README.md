@@ -4,6 +4,7 @@ Company-wise interview preparation notes based on questions shared from actual i
 
 ## Companies
 
+- [Accenture – Interview Experience 2](Accenture/Accenture%20experience%202.md) — Four rounds covering DevSecOps, CI/CD, AWS/Azure, Kubernetes, Terraform, security controls and client technical scenarios.
 - [Barclays](Barclays/1st%20Round.md) — First-round questions and structured interview answers.
 - [Capgemini – Round 1](Capgemini/1st%20Round.md) — First-round questions and structured interview answers.
 - [Capgemini – Round 2](Capgemini/2nd%20Round.md) — Second-round questions and structured interview answers.
