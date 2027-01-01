@@ -53,13 +53,7 @@
 
 **Suggested answer:**
 
-"I'm a Cloud and DevOps Support Engineer with over five years of experience in cloud infrastructure operations, production support and application delivery. I'm currently working with Tata Consultancy Services as an AWS Dev Operations Engineer in the Cloud Infrastructure Operations team.
-
-My main skills include AWS services such as EC2, VPC, IAM, EKS, ECS, S3, EBS, load balancing and CloudWatch; GCP cloud exposure; Linux administration; Docker and Kubernetes workload operations across EKS and GKE; and Helm-based releases.
-
-On the CI/CD side, my current role includes Jenkins and GitLab delivery workflows using Git and Maven for Java, Python and Node.js applications. I also have GitHub Actions and AWS CodePipeline in my wider toolkit. For infrastructure automation, I work with Terraform, CloudFormation, Ansible, Python and Bash. Monitoring tools include CloudWatch, Prometheus, Grafana and Nagios.
-
-My day-to-day responsibilities include supporting cloud infrastructure, production issues, incidents and changes; troubleshooting build and deployment failures; coordinating with Development and QA; supporting Kubernetes application delivery; and improving operational reliability."
+"I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026."
 
 **Keep the experience boundaries clear:**
 - Your resume supports 5+ years of overall DevOps/cloud operations experience.
@@ -131,33 +125,33 @@ For example, a build job may check out code, set up Java, run Maven tests and up
 **Simple YAML example:**
 
 ~~~yaml
-name: Java CI
+name: Java CI  # Set the resource name.
 
-on:
-  pull_request:
-  push:
-    branches:
-      - main
+on:  # This line sets the required value.
+  pull_request:  # This line sets the required value.
+  push:  # This line sets the required value.
+    branches:  # This line sets the required value.
+      - main  # Add an item to the list.
 
-permissions:
-  contents: read
+permissions:  # This line sets the required value.
+  contents: read  # This line sets the required value.
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+jobs:  # This line sets the required value.
+  build:  # This line sets the required value.
+    runs-on: ubuntu-latest  # This line sets the required value.
 
-    steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
+    steps:  # This line sets the required value.
+      - name: Checkout source code  # Add an item to the list.
+        uses: actions/checkout@v4  # This line sets the required value.
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Set up Java  # Add an item to the list.
+        uses: actions/setup-java@v4  # This line sets the required value.
+        with:  # This line sets the required value.
+          distribution: temurin  # This line sets the required value.
+          java-version: '17'  # This line sets the required value.
 
-      - name: Build and test
-        run: mvn clean verify
+      - name: Build and test  # Add an item to the list.
+        run: mvn clean verify  # This line sets the required value.
 ~~~
 
 The example is illustrative. In a real repository, action versions, Java version, permissions and build commands should match the organization's approved standards.
@@ -195,34 +189,34 @@ Jobs run in parallel by default unless we use `needs` to make one job wait for a
 **Hierarchy:**
 
 ~~~yaml
-name: Application CI
+name: Application CI  # Set the resource name.
 
-on:
-  push:
-  pull_request:
+on:  # This line sets the required value.
+  push:  # This line sets the required value.
+  pull_request:  # This line sets the required value.
 
-permissions:
-  contents: read
+permissions:  # This line sets the required value.
+  contents: read  # This line sets the required value.
 
-env:
-  APP_ENV: test
+env:  # This line sets the required value.
+  APP_ENV: test  # This line sets the required value.
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+jobs:  # This line sets the required value.
+  build:  # This line sets the required value.
+    runs-on: ubuntu-latest  # This line sets the required value.
+    steps:  # This line sets the required value.
+      - name: Checkout code  # Add an item to the list.
+        uses: actions/checkout@v4  # This line sets the required value.
 
-      - name: Run build
-        run: echo "Build application"
+      - name: Run build  # Add an item to the list.
+        run: echo "Build application"  # This line sets the required value.
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy
-        run: echo "Deploy application"
+  deploy:  # This line sets the required value.
+    needs: build  # This line sets the required value.
+    runs-on: ubuntu-latest  # This line sets the required value.
+    steps:  # This line sets the required value.
+      - name: Deploy  # Add an item to the list.
+        run: echo "Deploy application"  # This line sets the required value.
 ~~~
 
 **How to explain it:**
@@ -245,43 +239,43 @@ This allows the build and deployment jobs to run on different runners while usin
 **Example:**
 
 ~~~yaml
-name: Build and deploy
+name: Build and deploy  # Set the resource name.
 
-on:
-  push:
-    branches:
-      - main
+on:  # This line sets the required value.
+  push:  # This line sets the required value.
+    branches:  # This line sets the required value.
+      - main  # Add an item to the list.
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+jobs:  # This line sets the required value.
+  build:  # This line sets the required value.
+    runs-on: ubuntu-latest  # This line sets the required value.
+    steps:  # This line sets the required value.
+      - name: Checkout code  # Add an item to the list.
+        uses: actions/checkout@v4  # This line sets the required value.
 
-      - name: Build application
-        run: |
-          mkdir -p output
-          echo "sample package" > output/app.jar
+      - name: Build application  # Add an item to the list.
+        run: |  # This line sets the required value.
+          mkdir -p output  # This line sets the required value.
+          echo "sample package" > output/app.jar  # This line sets the required value.
 
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: application-package
-          path: output/app.jar
+      - name: Upload build artifact  # Add an item to the list.
+        uses: actions/upload-artifact@v4  # This line sets the required value.
+        with:  # This line sets the required value.
+          name: application-package  # Set the resource name.
+          path: output/app.jar  # This line sets the required value.
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v5
-        with:
-          name: application-package
-          path: ./package
+  deploy:  # This line sets the required value.
+    needs: build  # This line sets the required value.
+    runs-on: ubuntu-latest  # This line sets the required value.
+    steps:  # This line sets the required value.
+      - name: Download build artifact  # Add an item to the list.
+        uses: actions/download-artifact@v5  # This line sets the required value.
+        with:  # This line sets the required value.
+          name: application-package  # Set the resource name.
+          path: ./package  # This line sets the required value.
 
-      - name: Verify downloaded package
-        run: ls -l ./package
+      - name: Verify downloaded package  # Add an item to the list.
+        run: ls -l ./package  # This line sets the required value.
 ~~~
 
 **Explain the important points:**
@@ -311,20 +305,20 @@ For example, a frontend application should not connect to a backend Pod IP direc
 **Example:**
 
 ~~~yaml
-apiVersion: v1
-kind: Service
-metadata:
-  name: backend-service
-  namespace: app
-spec:
-  type: ClusterIP
-  selector:
-    app: backend
-  ports:
-    - name: http
-      port: 80
-      targetPort: 8080
-      protocol: TCP
+apiVersion: v1  # Choose the Kubernetes API version.
+kind: Service  # Choose the resource type.
+metadata:  # Start the resource details.
+  name: backend-service  # Set the resource name.
+  namespace: app  # Choose the namespace.
+spec:  # Start the desired configuration.
+  type: ClusterIP  # This line sets the required value.
+  selector:  # This line sets the required value.
+    app: backend  # This line sets the required value.
+  ports:  # This line sets the required value.
+    - name: http  # Add an item to the list.
+      port: 80  # This line sets the required value.
+      targetPort: 8080  # This line sets the required value.
+      protocol: TCP  # This line sets the required value.
 ~~~
 
 The selector matches Pods labelled `app: backend`. Clients in the cluster can call `backend-service.app.svc.cluster.local` (or simply `backend-service` from the same namespace).
@@ -533,32 +527,7 @@ Keycloak can act as an identity provider and OAuth 2.0 authorization server, and
 
 # Resume Alignment and Accuracy Notes
 
-The answers use the available cloud-support resume, **Mohit_Chaudhari_Persistent_GCP_DevOps_Support_Engineer_189184_Updated.pdf**, which was used for the preceding DevOps / Cloud Support interview guide.
-
-The resume supports:
-- 5+ years of overall cloud and DevOps support experience at TCS from April 2021.
-- AWS and GCP cloud exposure; EKS, GKE and Minikube listed for Kubernetes.
-- Docker-based application packaging, Kubernetes workload deployment and runtime operations, and Helm-based releases.
-- Jenkins and GitLab delivery workflows using Git and Maven, with build, automated testing and deployment work for Java, Python and Node.js applications.
-- GitHub Actions and AWS CodePipeline in the broader CI/CD toolkit.
-- Terraform, AWS CloudFormation, Ansible, Python and Bash.
-- PostgreSQL, MySQL, MongoDB Atlas and Redis in the database / cache skills list.
-- IAM, Secrets Manager, KMS, GuardDuty, WAF and Security Hub in the security toolkit.
-- CloudWatch, Prometheus, Grafana, Nagios, Splunk, Kibana and DLM Dashboard for monitoring and observability.
-
-The resume does **not** establish:
-- A specific production GitHub Actions workflow authored and owned by the candidate.
-- The use of a self-hosted runner or a particular runner architecture.
-- Hands-on API Gateway product administration.
-- Kong Gateway installation, configuration or production ownership.
-- PostgreSQL administration specifically for Kong Gateway.
-- Production configuration of Kong authentication plugins.
-- Keycloak implementation, Realm / Client administration or OAuth / OIDC integration.
-
-Where the interviewer asks about Kong, API Gateway authentication or Keycloak, the answers deliberately separate conceptual understanding and a proposed implementation from verified production experience. Do not convert the suggested architecture into a claim that you implemented it.
-
----
-
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. GitHub Actions workflow syntax: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
