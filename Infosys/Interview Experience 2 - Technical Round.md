@@ -254,29 +254,12 @@ A simple Declarative Pipeline for a Maven application would look like this:
 ~~~groovy
 pipeline { // Start the Jenkins pipeline.
     agent any // Use any available agent.
-    stages { // Start the pipeline stages.
-        stage('Checkout') { // Get the source code.
-            steps { // Start the checkout steps.
-                checkout scm // Pull source from the configured repository.
-            } // End checkout steps.
-        } // End Checkout stage.
-        stage('Build') { // Build the Java application.
-            steps { // Start build steps.
-                sh 'mvn clean compile' // Compile the Java code.
-            } // End build steps.
-        } // End Build stage.
-        stage('Test') { // Run application tests.
-            steps { // Start test steps.
-                sh 'mvn test' // Run Maven tests.
-            } // End test steps.
-        } // End Test stage.
-        stage('Package') { // Create the application package.
-            steps { // Start package steps.
-                sh 'mvn package -DskipTests' // Create the JAR or WAR package.
-            } // End package steps.
-        } // End Package stage.
-    } // End pipeline stages.
-} // End the Jenkins pipeline.
+    stages { // Start the stages.
+        stage('Checkout') { steps { checkout scm } } // Get the source code.
+        stage('Build') { steps { sh 'mvn clean package' } } // Build the application.
+        stage('Test') { steps { sh 'mvn test' } } // Run unit tests.
+    } // End the stages.
+} // End the pipeline.
 ~~~
 
 The pipeline checks out the source code, builds it, runs tests and creates the package. In a real project, I can add image creation, registry upload, deployment and approval stages as required.
@@ -332,38 +315,29 @@ The value under `matchLabels` must match the label under the Pod template. Other
 I use Linux commands for navigation, process monitoring, memory, disk and log troubleshooting.
 
 ~~~bash
-# Show the current working directory.
-pwd # Print the current directory.
+# Check the current folder.
+pwd # Print the current path.
 
-# List files and folders.
-ls -l # Show files with permissions.
+# List files.
+ls -l # Show files and permissions.
 
-# Show CPU and process activity.
+# Check CPU and processes.
 top # View running processes.
 
-# Show disk space.
-df -h # Display filesystem usage.
+# Check disk space.
+df -h # Show filesystem usage.
 
-# Show memory.
-free -h # Display RAM and swap usage.
+# Check memory.
+free -h # Show RAM and swap.
 
-# Check the size of the log folder.
-du -sh /var/log # Show folder size.
-
-# Check server uptime and load.
-uptime # Display uptime and load average.
-
-# List running processes.
-ps -ef # Show process details.
+# Check system load.
+uptime # Show uptime and load average.
 
 # Check a service.
-systemctl status nginx # Show Nginx service status.
+systemctl status nginx # Show Nginx status.
 
 # Read service logs.
-journalctl -u nginx # Display Nginx logs.
-
-# Read the latest system log lines.
-tail -n 50 /var/log/messages # Show the last 50 lines.
+journalctl -u nginx # Show Nginx logs.
 ~~~
 
 For example, if a server reports high disk usage, I start with `df -h` to identify the full filesystem and then use `du -sh` to find which directory is consuming space.
