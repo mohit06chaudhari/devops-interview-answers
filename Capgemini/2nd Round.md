@@ -282,7 +282,7 @@ I would use `for_each` so that Terraform creates multiple S3 buckets using one r
 resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
   for_each = toset(["dev", "qa", "prod"]) # Use three environment names.
   bucket   = "company-app-logs-${each.key}" # Give each bucket a unique name.
-}
+} # End the S3 bucket resource.
 ```
 
 Terraform creates one bucket for each value in the set.
@@ -303,7 +303,7 @@ S3 bucket names must be globally unique. In a real environment, I would use an a
 resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
   for_each = toset(["dev", "qa", "prod"]) # Use three environment names.
   bucket   = "company-app-logs-${each.key}" # Give each bucket a unique name.
-}
+} # End the S3 bucket resource.
 ```
 
 # 12. Do not write comments in the Terraform code.
@@ -314,7 +314,7 @@ resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
 resource "aws_s3_bucket" "buckets" { # Create one S3 bucket per environment.
   for_each = toset(["dev", "qa", "prod"]) # Use three environment names.
   bucket   = "company-app-logs-${each.key}" # Give each bucket a unique name.
-}
+} # End the S3 bucket resource.
 ```
 
 # 13. Two Pods are running in different Kubernetes namespaces. How can one Pod communicate with the other, and what DNS URL would it use?
@@ -648,41 +648,41 @@ spec:  # Start the desired configuration
 ### Frontend Deployment and Service
 
 ```yaml
-# Create the backend Service in the backend namespace.
+# Create the backend Service in its own namespace.
 apiVersion: v1 # Use the core Kubernetes API.
 kind: Service # Create a Service.
 metadata: # Set the Service details.
   name: backend-service # Give the Service a name.
-  namespace: backend # Put it in the backend namespace.
+  namespace: backend # Place it in the backend namespace.
 spec: # Set the Service configuration.
   selector: # Select backend Pods.
-    app: backend # Match Pods labelled app=backend.
-  ports: # Set the Service port.
+    app: backend # Match Pods with this label.
+  ports: # Configure the Service port.
     - port: 80 # Port used by other Pods.
       targetPort: 8080 # Port used by the backend container.
----
-# Create the frontend Deployment in a separate namespace.
+--- # Start the next Kubernetes resource.
+# Create a frontend Deployment in another namespace.
 apiVersion: apps/v1 # Use the apps API.
 kind: Deployment # Create a Deployment.
 metadata: # Set the Deployment details.
-  name: frontend # Give the Deployment a name.
-  namespace: frontend # Put it in the frontend namespace.
+  name: frontend # Name this Deployment.
+  namespace: frontend # Place it in the frontend namespace.
 spec: # Set the Deployment configuration.
   replicas: 2 # Run two frontend Pods.
   selector: # Select the frontend Pods.
-    matchLabels: # Match by label.
-      app: frontend # Use this label.
-  template: # Define the Pod template.
+    matchLabels: # Match the label below.
+      app: frontend # Use app=frontend.
+  template: # Define each frontend Pod.
     metadata: # Set Pod details.
-      labels: # Add Pod labels.
+      labels: # Add a Pod label.
         app: frontend # Match the selector above.
-    spec: # Set Pod containers.
+    spec: # Set the Pod containers.
       initContainers: # Run this check before the frontend starts.
         - name: wait-for-backend # Name the waiting container.
           image: busybox:1.36 # Use a small utility image.
           command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Wait for the backend health URL.
       containers: # Start the frontend container.
-        - name: frontend # Name the frontend container.
+        - name: frontend # Name the container.
           image: <frontend-image> # Use the frontend image.
 ```
 
@@ -762,20 +762,20 @@ echo "${IMAGE_URI}"  # Print a message.
 
 ```bash
 # Log in to the ECR registry.
-aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin <account-id>.dkr.ecr.ap-south-1.amazonaws.com
+aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin <account-id>.dkr.ecr.ap-south-1.amazonaws.com  # Authenticate Docker to ECR.
 
 # Build the image with the tag created earlier.
-docker build -t "$IMAGE_URI" .
+docker build -t "$IMAGE_URI" .  # Build the Docker image.
 
 # Push the image to ECR.
-docker push "$IMAGE_URI"
+docker push "$IMAGE_URI"  # Upload the image to ECR.
 ```
 
 ### Step 3: Update the Kubernetes manifest using yq
 
 ```bash
 # Update the image used by the backend Deployment.
-kubectl set image deployment/backend backend="$IMAGE_URI" -n backend
+kubectl set image deployment/backend backend="$IMAGE_URI" -n backend  # Update the running Deployment.
 ```
 
 Now the Deployment manifest contains the exact image URI that was just pushed to ECR.
