@@ -167,7 +167,7 @@
 
 ### Answer
 
-Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
+I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026.
 
 # 2. How many years of experience do you have?
 
@@ -223,9 +223,9 @@ The pipeline checks out the required branch or commit from Git. I make sure the 
 For a Java application, I use Maven commands such as:
 
 ```bash
-mvn clean compile
-mvn test
-mvn package
+mvn clean compile  # Run a Maven build command.
+mvn test  # Run a Maven build command.
+mvn package  # Run a Maven build command.
 ```
 
 ### Step 4: Publish test results
@@ -371,47 +371,47 @@ I generally use Bash for tasks close to the Linux operating system and Python wh
 Yes. A basic Declarative Jenkins pipeline for a Java application can look like this:
 
 ```groovy
-pipeline {
-    agent any
+pipeline {  // Start the Jenkins pipeline.
+    agent any  // Choose where the pipeline runs.
 
-    stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+    stages {  // Start the pipeline stages.
+        stage('Checkout') {  // Name this stage.
+            steps {  // Start the stage steps.
+                checkout scm  // Get the source code.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Build') {
-            steps {
-                sh 'mvn clean compile'
-            }
-        }
+        stage('Build') {  // Name this stage.
+            steps {  // Start the stage steps.
+                sh 'mvn clean compile'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Test') {
-            steps {
-                sh 'mvn test'
-            }
-        }
+        stage('Test') {  // Name this stage.
+            steps {  // Start the stage steps.
+                sh 'mvn test'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Package') {
-            steps {
-                sh 'mvn package -DskipTests'
-            }
-        }
-    }
+        stage('Package') {  // Name this stage.
+            steps {  // Start the stage steps.
+                sh 'mvn package -DskipTests'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
 
-    post {
-        always {
-            junit 'target/surefire-reports/*.xml'
-        }
-        success {
-            echo 'Build completed successfully'
-        }
-        failure {
-            echo 'Build failed. Check the console output.'
-        }
-    }
-}
+    post {  // Configure this pipeline step.
+        always {  // Configure this pipeline step.
+            junit 'target/surefire-reports/*.xml'  // Configure this pipeline step.
+        }  // End this Jenkins block.
+        success {  // Configure this pipeline step.
+            echo 'Build completed successfully'  // Print a message in the Jenkins log.
+        }  // End this Jenkins block.
+        failure {  // Configure this pipeline step.
+            echo 'Build failed. Check the console output.'  // Print a message in the Jenkins log.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ```
 
 This pipeline checks out the code, builds the application, runs unit tests, packages the application and publishes the test results. The actual build command depends on the application's Maven configuration.
@@ -424,64 +424,64 @@ This pipeline checks out the code, builds the application, runs unit tests, pack
 Yes. In Declarative Pipeline, I can define parameters, environment variables, a scheduled trigger and parallel stages.
 
 ```groovy
-pipeline {
-    agent any
+pipeline {  // Start the Jenkins pipeline.
+    agent any  // Choose where the pipeline runs.
 
-    parameters {
-        choice(
-            name: 'ENVIRONMENT',
-            choices: ['SIT', 'UAT', 'PROD'],
-            description: 'Select the deployment environment'
-        )
-    }
+    parameters {  // Start the job parameters.
+        choice(  // Configure this pipeline step.
+            name: 'ENVIRONMENT',  // Configure this pipeline step.
+            choices: ['SIT', 'UAT', 'PROD'],  // Configure this pipeline step.
+            description: 'Select the deployment environment'  // Configure this pipeline step.
+        )  // Configure this pipeline step.
+    }  // End this Jenkins block.
 
-    environment {
-        APP_NAME = 'sample-service'
-        IMAGE_TAG = "${BUILD_NUMBER}"
-    }
+    environment {  // Set pipeline environment values.
+        APP_NAME = 'sample-service'  // Configure this pipeline step.
+        IMAGE_TAG = "${BUILD_NUMBER}"  // Configure this pipeline step.
+    }  // End this Jenkins block.
 
-    triggers {
-        cron('H 2 * * *')
-    }
+    triggers {  // Set when the pipeline starts.
+        cron('H 2 * * *')  // Configure this pipeline step.
+    }  // End this Jenkins block.
 
-    stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+    stages {  // Start the pipeline stages.
+        stage('Checkout') {  // Name this stage.
+            steps {  // Start the stage steps.
+                checkout scm  // Get the source code.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Build') {
-            steps {
-                sh 'mvn clean package'
-            }
-        }
+        stage('Build') {  // Name this stage.
+            steps {  // Start the stage steps.
+                sh 'mvn clean package'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Parallel Validation') {
-            parallel {
-                stage('Unit Tests') {
-                    steps {
-                        sh 'mvn test'
-                    }
-                }
-                stage('Static Checks') {
-                    steps {
-                        echo 'Run the configured static/code-quality checks here'
-                    }
-                }
-            }
-        }
+        stage('Parallel Validation') {  // Name this stage.
+            parallel {  // Run these stages at the same time.
+                stage('Unit Tests') {  // Name this stage.
+                    steps {  // Start the stage steps.
+                        sh 'mvn test'  // Run a shell command.
+                    }  // End this Jenkins block.
+                }  // End this Jenkins block.
+                stage('Static Checks') {  // Name this stage.
+                    steps {  // Start the stage steps.
+                        echo 'Run the configured static/code-quality checks here'  // Print a message in the Jenkins log.
+                    }  // End this Jenkins block.
+                }  // End this Jenkins block.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Deploy') {
-            when {
-                expression { params.ENVIRONMENT != 'PROD' }
-            }
-            steps {
-                echo "Deploying ${env.APP_NAME} to ${params.ENVIRONMENT}"
-            }
-        }
-    }
-}
+        stage('Deploy') {  // Name this stage.
+            when {  // Set a condition for this stage.
+                expression { params.ENVIRONMENT != 'PROD' }  // Configure this pipeline step.
+            }  // End this Jenkins block.
+            steps {  // Start the stage steps.
+                echo "Deploying ${env.APP_NAME} to ${params.ENVIRONMENT}"  // Print a message in the Jenkins log.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ```
 
 This example demonstrates the Jenkins syntax. In a real pipeline, I would keep production deployment behind the required approval, credentials and change-control process. The `cron` schedule should also match the application's build requirement; it is not needed for every pipeline.
@@ -516,17 +516,17 @@ For larger or variable workloads, agents can also be provisioned dynamically thr
 Example:
 
 ```groovy
-pipeline {
-    agent any
+pipeline {  // Start the Jenkins pipeline.
+    agent any  // Choose where the pipeline runs.
 
-    stages {
-        stage('Build') {
-            steps {
-                echo 'Running on an available Jenkins agent'
-            }
-        }
-    }
-}
+    stages {  // Start the pipeline stages.
+        stage('Build') {  // Name this stage.
+            steps {  // Start the stage steps.
+                echo 'Running on an available Jenkins agent'  // Print a message in the Jenkins log.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ```
 
 It is useful when the pipeline does not need a specific operating system or a specific set of tools. If a stage needs Docker or a particular runtime, I would use an appropriate agent label instead.
@@ -543,25 +543,25 @@ It is useful when different stages need different agents or when I want to avoid
 Example:
 
 ```groovy
-pipeline {
-    agent none
+pipeline {  // Start the Jenkins pipeline.
+    agent none  // Choose where the pipeline runs.
 
-    stages {
-        stage('Build') {
-            agent { label 'linux-java' }
-            steps {
-                sh 'mvn clean package'
-            }
-        }
+    stages {  // Start the pipeline stages.
+        stage('Build') {  // Name this stage.
+            agent { label 'linux-java' }  // Choose where the pipeline runs.
+            steps {  // Start the stage steps.
+                sh 'mvn clean package'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
 
-        stage('Container Build') {
-            agent { label 'docker' }
-            steps {
-                sh 'docker build -t sample-app:1.0 .'
-            }
-        }
-    }
-}
+        stage('Container Build') {  // Name this stage.
+            agent { label 'docker' }  // Choose where the pipeline runs.
+            steps {  // Start the stage steps.
+                sh 'docker build -t sample-app:1.0 .'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ```
 
 Here, the build and Docker stages can run on agents that have different tools installed.
@@ -576,20 +576,20 @@ Parallel stages allow Jenkins to execute independent tasks at the same time inst
 For example, unit tests and static checks can run in parallel if neither depends on the output of the other.
 
 ```groovy
-stage('Validation') {
-    parallel {
-        stage('Unit Tests') {
-            steps {
-                sh 'mvn test'
-            }
-        }
-        stage('Code Quality') {
-            steps {
-                echo 'Run code-quality checks'
-            }
-        }
-    }
-}
+stage('Validation') {  // Name this stage.
+    parallel {  // Run these stages at the same time.
+        stage('Unit Tests') {  // Name this stage.
+            steps {  // Start the stage steps.
+                sh 'mvn test'  // Run a shell command.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+        stage('Code Quality') {  // Name this stage.
+            steps {  // Start the stage steps.
+                echo 'Run code-quality checks'  // Print a message in the Jenkins log.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ```
 
 Jenkins schedules the branches on available executors. If separate agents are required, I assign labels or stage-level agents. Parallel execution can reduce pipeline time, but the controller and agents must have enough capacity.
@@ -611,10 +611,10 @@ Examples include:
 Example:
 
 ```groovy
-parameters {
-    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Target environment')
-    string(name: 'RELEASE_VERSION', defaultValue: '', description: 'Approved release version')
-}
+parameters {  // Start the job parameters.
+    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Target environment')  // Configure this pipeline step.
+    string(name: 'RELEASE_VERSION', defaultValue: '', description: 'Approved release version')  // Configure this pipeline step.
+}  // End this Jenkins block.
 ```
 
 Parameters reduce hardcoding and make the pipeline reusable. For sensitive values, I use the credential store or an approved secret manager instead of a normal text parameter.
@@ -629,10 +629,10 @@ Environment variables store configuration values that a pipeline or application 
 For example, a pipeline may need an application name, build version or environment-specific endpoint.
 
 ```groovy
-environment {
-    APP_NAME = 'account-service'
-    DEPLOY_ENV = 'SIT'
-}
+environment {  // Set pipeline environment values.
+    APP_NAME = 'account-service'  // Configure this pipeline step.
+    DEPLOY_ENV = 'SIT'  // Configure this pipeline step.
+}  // End this Jenkins block.
 ```
 
 They help avoid repeating values in multiple stages and make a pipeline easier to maintain. Passwords, access keys and tokens should not be stored as plain environment variables in source code; they should be injected through Jenkins Credentials or the approved secrets platform.
@@ -647,9 +647,9 @@ The `triggers` section allows Jenkins to start a job automatically based on a sc
 For example:
 
 ```groovy
-triggers {
-    cron('H 2 * * *')
-}
+triggers {  // Set when the pipeline starts.
+    cron('H 2 * * *')  // Configure this pipeline step.
+}  // End this Jenkins block.
 ```
 
 This schedules the job daily around 2 AM. The `H` symbol lets Jenkins choose a consistent hashed minute for that job, helping distribute scheduled jobs rather than starting every job at exactly the same minute.
@@ -672,12 +672,12 @@ I first check whether the problem is on the Jenkins controller, the agent machin
 ### Step 2: Check the Linux agent
 
 ```bash
-uptime
-top
-free -h
-df -h
-df -i
-ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head
+uptime  # Check system uptime and load.
+top  # View running processes and resource usage.
+free -h  # Check memory usage.
+df -h  # Check filesystem space.
+df -i  # Check filesystem space.
+ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head  # Set a value used by the script.
 ```
 
 I look for high CPU processes, memory pressure, a full filesystem, inode exhaustion and too many concurrent builds.
@@ -685,8 +685,8 @@ I look for high CPU processes, memory pressure, a full filesystem, inode exhaust
 ### Step 3: Check services and connectivity
 
 ```bash
-systemctl status sshd
-journalctl -u sshd --since "30 minutes ago"
+systemctl status sshd  # Check or manage a Linux service.
+journalctl -u sshd --since "30 minutes ago"  # Read service or system logs.
 ```
 
 If the agent connects through SSH, I also verify SSH access, credentials, firewall rules and name resolution. For an inbound agent, I check the configured controller/agent communication path.
@@ -743,25 +743,25 @@ I keep the pipeline reusable and pass the target environment as a parameter. Env
 For example:
 
 ```groovy
-parameters {
-    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Select environment')
-}
+parameters {  // Start the job parameters.
+    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Select environment')  // Configure this pipeline step.
+}  // End this Jenkins block.
 
-stages {
-    stage('Deploy') {
-        steps {
-            script {
-                if (params.ENVIRONMENT == 'SIT') {
-                    echo 'Deploy using SIT configuration'
-                } else if (params.ENVIRONMENT == 'UAT') {
-                    echo 'Deploy using UAT configuration'
-                } else {
-                    echo 'Deploy using PROD configuration after approval'
-                }
-            }
-        }
-    }
-}
+stages {  // Start the pipeline stages.
+    stage('Deploy') {  // Name this stage.
+        steps {  // Start the stage steps.
+            script {  // Run a small Groovy script.
+                if (params.ENVIRONMENT == 'SIT') {  // Check this condition.
+                    echo 'Deploy using SIT configuration'  // Print a message in the Jenkins log.
+                } else if (params.ENVIRONMENT == 'UAT') {  // Configure this pipeline step.
+                    echo 'Deploy using UAT configuration'  // Print a message in the Jenkins log.
+                } else {  // Configure this pipeline step.
+                    echo 'Deploy using PROD configuration after approval'  // Print a message in the Jenkins log.
+                }  // End this Jenkins block.
+            }  // End this Jenkins block.
+        }  // End this Jenkins block.
+    }  // End this Jenkins block.
+}  // End this Jenkins block.
 ```
 
 In the real deployment, I would call the approved deployment scripts or tools and use the correct credentials for that environment. I would also add a manual approval gate before production and restrict who can trigger it.
@@ -855,14 +855,19 @@ For example, when I run `docker run`, the client sends the request to the daemon
 For a Java application, a basic runtime Dockerfile can look like this. This example assumes the application has already been packaged as a JAR and uses Java 17; the version should match the application's actual runtime.
 
 ```dockerfile
+# Explain this Dockerfile instruction.
 FROM eclipse-temurin:17-jre
 
+# Explain this Dockerfile instruction.
 WORKDIR /app
 
+# Explain this Dockerfile instruction.
 COPY target/*.jar app.jar
 
+# Explain this Dockerfile instruction.
 EXPOSE 8080
 
+# Explain this Dockerfile instruction.
 ENTRYPOINT ["java", "-jar", "app.jar"]
 ```
 
@@ -894,7 +899,9 @@ Provides the default command or default arguments. It can be replaced by argumen
 Example:
 
 ```dockerfile
+# Explain this Dockerfile instruction.
 ENTRYPOINT ["java", "-jar", "app.jar"]
+# Explain this Dockerfile instruction.
 CMD ["--spring.profiles.active=dev"]
 ```
 
@@ -929,7 +936,7 @@ For most Dockerfiles, I use `COPY` because it makes the image build easier to un
 The basic command is:
 
 ```bash
-docker build -t my-app:1.0 .
+docker build -t my-app:1.0 .  # Run a Docker command.
 ```
 
 Here:
@@ -941,7 +948,7 @@ Here:
 To verify the image:
 
 ```bash
-docker images
+docker images  # Run a Docker command.
 ```
 
 
@@ -954,7 +961,7 @@ I use the `docker run` command to create and start a container from an image.
 Example:
 
 ```bash
-docker run -d --name my-app -p 8080:8080 my-app:1.0
+docker run -d --name my-app -p 8080:8080 my-app:1.0  # Run a Docker command.
 ```
 
 Here:
@@ -967,7 +974,7 @@ Here:
 To verify it is running:
 
 ```bash
-docker ps
+docker ps  # Run a Docker command.
 ```
 
 
@@ -978,7 +985,7 @@ docker ps
 I use:
 
 ```bash
-docker stop my-app
+docker stop my-app  # Run a Docker command.
 ```
 
 Docker first sends a termination signal so the application can shut down gracefully. If it does not stop within the configured timeout, Docker forcefully terminates it.
@@ -986,7 +993,7 @@ Docker first sends a termination signal so the application can shut down gracefu
 To remove the stopped container, I can run:
 
 ```bash
-docker rm my-app
+docker rm my-app  # Run a Docker command.
 ```
 
 Stopping and removing are separate operations.
@@ -1037,14 +1044,16 @@ This helps to:
 Example:
 
 ```dockerfile
+# Explain this Dockerfile instruction.
 ARG JAVA_VERSION=17
+# Explain this Dockerfile instruction.
 FROM eclipse-temurin:${JAVA_VERSION}-jre
 ```
 
 It can be supplied using:
 
 ```bash
-docker build --build-arg JAVA_VERSION=17 -t my-app:1.0 .
+docker build --build-arg JAVA_VERSION=17 -t my-app:1.0 .  # Set a value used by the script.
 ```
 
 `ARG` is intended for build-time configuration. I do not use it to pass passwords, tokens or other secrets because build arguments can be exposed through build metadata or logs.
@@ -1059,6 +1068,7 @@ docker build --build-arg JAVA_VERSION=17 -t my-app:1.0 .
 Example:
 
 ```dockerfile
+# Explain this Dockerfile instruction.
 ENV APP_PORT=8080
 ```
 
@@ -1089,31 +1099,31 @@ The main benefit is repeatability. Instead of running the same manual steps ever
 A simple script can copy files from a source directory into a timestamped backup directory.
 
 ```python
-import os
-import shutil
-from datetime import datetime
+import os  # Import the library needed below.
+import shutil  # Import the library needed below.
+from datetime import datetime  # Import the item needed below.
 
-source_dir = "/data/source"
-backup_root = "/data/backup"
+source_dir = "/data/source"  # Set or process this value.
+backup_root = "/data/backup"  # Set or process this value.
 
-try:
-    if not os.path.isdir(source_dir):
-        raise FileNotFoundError(f"Source directory not found: {source_dir}")
+try:  # Start a block that may report an error.
+    if not os.path.isdir(source_dir):  # Check this condition.
+        raise FileNotFoundError(f"Source directory not found: {source_dir}")  # Set or process this value.
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    destination = os.path.join(backup_root, f"backup_{timestamp}")
-    os.makedirs(destination, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")  # Set or process this value.
+    destination = os.path.join(backup_root, f"backup_{timestamp}")  # Set or process this value.
+    os.makedirs(destination, exist_ok=True)  # Set or process this value.
 
-    for filename in os.listdir(source_dir):
-        source_file = os.path.join(source_dir, filename)
+    for filename in os.listdir(source_dir):  # Repeat this step for each item.
+        source_file = os.path.join(source_dir, filename)  # Set or process this value.
 
-        if os.path.isfile(source_file):
-            shutil.copy2(source_file, destination)
+        if os.path.isfile(source_file):  # Check this condition.
+            shutil.copy2(source_file, destination)  # Set or process this value.
 
-    print(f"Backup completed: {destination}")
+    print(f"Backup completed: {destination}")  # Display the result.
 
-except OSError as error:
-    print(f"Backup failed: {error}")
+except OSError as error:  # Handle the error safely.
+    print(f"Backup failed: {error}")  # Display the result.
 ```
 
 ### Explanation
@@ -1133,18 +1143,18 @@ This is a basic example. For production use, I would also add logging, retention
 Yes. I can read the file line by line and print only the entries that contain the word `ERROR`.
 
 ```python
-log_file = "/var/log/application.log"
+log_file = "/var/log/application.log"  # Set or process this value.
 
-try:
-    with open(log_file, "r", encoding="utf-8", errors="replace") as file:
-        for line in file:
-            if "ERROR" in line.upper():
-                print(line.rstrip())
+try:  # Start a block that may report an error.
+    with open(log_file, "r", encoding="utf-8", errors="replace") as file:  # Open the file or resource safely.
+        for line in file:  # Repeat this step for each item.
+            if "ERROR" in line.upper():  # Check this condition.
+                print(line.rstrip())  # Display the result.
 
-except FileNotFoundError:
-    print(f"Log file not found: {log_file}")
-except PermissionError:
-    print(f"Permission denied while reading: {log_file}")
+except FileNotFoundError:  # Handle the error safely.
+    print(f"Log file not found: {log_file}")  # Display the result.
+except PermissionError:  # Handle the error safely.
+    print(f"Permission denied while reading: {log_file}")  # Display the result.
 ```
 
 ### Explanation
@@ -1178,13 +1188,13 @@ Runs whether an exception occurred or not. It is commonly used for cleanup, such
 Example:
 
 ```python
-try:
-    number = int("abc")
-    print(number)
-except ValueError as error:
-    print(f"Invalid number: {error}")
-finally:
-    print("Execution completed")
+try:  # Start a block that may report an error.
+    number = int("abc")  # Set or process this value.
+    print(number)  # Display the result.
+except ValueError as error:  # Handle the error safely.
+    print(f"Invalid number: {error}")  # Display the result.
+finally:  # Run this cleanup step at the end.
+    print("Execution completed")  # Display the result.
 ```
 
 
@@ -1197,13 +1207,13 @@ The `except` block catches and handles an exception raised inside the correspond
 For example:
 
 ```python
-try:
-    with open("data.txt", "r") as file:
-        content = file.read()
-except FileNotFoundError:
-    print("The file does not exist")
-except PermissionError:
-    print("The script does not have permission to read the file")
+try:  # Start a block that may report an error.
+    with open("data.txt", "r") as file:  # Open the file or resource safely.
+        content = file.read()  # Set or process this value.
+except FileNotFoundError:  # Handle the error safely.
+    print("The file does not exist")  # Display the result.
+except PermissionError:  # Handle the error safely.
+    print("The script does not have permission to read the file")  # Display the result.
 ```
 
 Here, the script handles two expected errors separately instead of terminating with an unhandled exception.
@@ -1232,10 +1242,10 @@ Common built-in data types include:
 Example:
 
 ```python
-name = "server-01"       # str
-cpu_count = 4            # int
-memory_gb = 8.0          # float
-is_running = True        # bool
+name = "server-01"       # str  # Set or process this value.
+cpu_count = 4            # int  # Set or process this value.
+memory_gb = 8.0          # float  # Set or process this value.
+is_running = True        # bool  # Set or process this value.
 ```
 
 
@@ -1252,8 +1262,8 @@ The main differences are ordering, mutability and how values are accessed.
 * Accessed by index.
 
 ```python
-servers = ["web01", "web02", "web03"]
-servers.append("web04")
+servers = ["web01", "web02", "web03"]  # Set or process this value.
+servers.append("web04")  # Set or process this value.
 ```
 
 ### Tuple
@@ -1263,7 +1273,7 @@ servers.append("web04")
 * Accessed by index.
 
 ```python
-server = ("web01", "10.0.1.10")
+server = ("web01", "10.0.1.10")  # Set or process this value.
 ```
 
 ### Dictionary
@@ -1273,8 +1283,8 @@ server = ("web01", "10.0.1.10")
 * Values are accessed using keys.
 
 ```python
-server = {"name": "web01", "ip": "10.0.1.10"}
-print(server["ip"])
+server = {"name": "web01", "ip": "10.0.1.10"}  # Set or process this value.
+print(server["ip"])  # Display the result.
 ```
 
 ### Set
@@ -1284,8 +1294,8 @@ print(server["ip"])
 * Useful when duplicate values need to be removed or membership needs to be checked.
 
 ```python
-environments = {"SIT", "UAT", "PROD", "SIT"}
-print(environments)  # each value appears only once
+environments = {"SIT", "UAT", "PROD", "SIT"}  # Set or process this value.
+print(environments)  # each value appears only once  # Display the result.
 ```
 
 
@@ -1383,19 +1393,19 @@ I use Linux commands across process, memory, filesystem, service, network and lo
 ### System and process
 
 ```bash
-uptime
-top
-ps -ef
-free -h
+uptime  # Check system uptime and load.
+top  # View running processes and resource usage.
+ps -ef  # List processes.
+free -h  # Check memory usage.
 ```
 
 ### Filesystem and storage
 
 ```bash
-df -h
-df -i
-du -sh /var/log
-lsblk
+df -h  # Check filesystem space.
+df -i  # Check filesystem space.
+du -sh /var/log  # Check directory size.
+lsblk  # List disks and partitions.
 ```
 
 For LVM, I also use `pvs`, `vgs` and `lvs` to check physical volumes, volume groups and logical volumes.
@@ -1403,29 +1413,29 @@ For LVM, I also use `pvs`, `vgs` and `lvs` to check physical volumes, volume gro
 ### Services and logs
 
 ```bash
-systemctl status <service>
-journalctl -u <service> -n 100
-journalctl -xe
+systemctl status <service>  # Check or manage a Linux service.
+journalctl -u <service> -n 100  # Read service or system logs.
+journalctl -xe  # Read service or system logs.
 ```
 
 ### Networking
 
 ```bash
-ip addr
-ip route
-ss -tulnp
-ping <host>
-curl -I https://<host>
+ip addr  # Run this step.
+ip route  # Run this step.
+ss -tulnp  # Run this step.
+ping <host>  # Test network reachability.
+curl -I https://<host>  # Send a test HTTP request.
 ```
 
 ### Search and file operations
 
 ```bash
-grep -i "error" application.log
-find /var/log -name "*.log"
-ls -l
-chmod
-chown
+grep -i "error" application.log  # Search text in a file.
+find /var/log -name "*.log"  # Find matching files.
+ls -l  # List files and permissions.
+chmod  # Change file permissions.
+chown  # Change file ownership.
 ```
 
 I select the command based on the symptom. For example, if a filesystem is full, I start with `df -h` and then use `du` to locate the directories consuming the space.
@@ -1438,7 +1448,7 @@ I select the command based on the symptom. For example, if a filesystem is full,
 The common command is `grep`.
 
 ```bash
-grep -i "error" /var/log/application.log
+grep -i "error" /var/log/application.log  # Search text in a file.
 ```
 
 * `grep` searches for matching text.
@@ -1448,7 +1458,7 @@ grep -i "error" /var/log/application.log
 To include line numbers:
 
 ```bash
-grep -in "error" /var/log/application.log
+grep -in "error" /var/log/application.log  # Search text in a file.
 ```
 
 
@@ -1461,7 +1471,7 @@ grep -in "error" /var/log/application.log
 ### find example
 
 ```bash
-find /var/log -type f -name "*.log"
+find /var/log -type f -name "*.log"  # Find matching files.
 ```
 
 This finds files ending with `.log` under `/var/log`.
@@ -1469,7 +1479,7 @@ This finds files ending with `.log` under `/var/log`.
 ### grep example
 
 ```bash
-grep -i "error" /var/log/application.log
+grep -i "error" /var/log/application.log  # Search text in a file.
 ```
 
 This searches inside the log file for lines containing `error`.
@@ -1484,19 +1494,19 @@ In simple terms, `find` searches for files; `grep` searches for content.
 Yes. To find all error messages in an application log:
 
 ```bash
-grep -i -n "ERROR" /var/log/application.log
+grep -i -n "ERROR" /var/log/application.log  # Search text in a file.
 ```
 
 To search across multiple log files:
 
 ```bash
-grep -i -n "ERROR" /var/log/*.log
+grep -i -n "ERROR" /var/log/*.log  # Search text in a file.
 ```
 
 To follow a log continuously and filter errors:
 
 ```bash
-tail -f /var/log/application.log | grep --line-buffered -i "ERROR"
+tail -f /var/log/application.log | grep --line-buffered -i "ERROR"  # View the end of a log file.
 ```
 
 These commands are useful when troubleshooting application or service issues on Linux.
@@ -1535,4 +1545,4 @@ This was a question I asked the interviewer, rather than a question asked to me.
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
