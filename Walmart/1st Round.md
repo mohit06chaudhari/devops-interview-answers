@@ -129,33 +129,29 @@ Yes. I have working knowledge of Bash and Python. I use scripting for routine Li
 
 ### Answer
 
-I would use the Linux `find` command. I would first list the matching files and review them. After confirmation, I would delete them. For example:
+I would use the Linux `find` command. First, I would display the files to make sure I am selecting the correct ones. Then I would delete the matching files.
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/bash
+# Select the folder where I want to check old files
+DIR="/path/to/directory"
 
-TARGET_DIR="${1:-}"
+# Display files older than 7 days
+find "$DIR" -type f -mtime +7 -print
 
-if [[ -z "$TARGET_DIR" || ! -d "$TARGET_DIR" ]]; then
-    echo "Usage: $0 /path/to/directory"
-    exit 1
-fi
-
-echo "Files modified more than 7 days ago:"
-find "$TARGET_DIR" -type f -mmin +10080 -print
-
-read -r -p "Do you want to delete these files? [y/N]: " CONFIRM
-
-if [[ "$CONFIRM" =~ ^[Yy]$ ]]; then
-    find "$TARGET_DIR" -type f -mmin +10080 -delete
-    echo "Cleanup completed."
-else
-    echo "Deletion cancelled."
-fi
+# Delete files older than 7 days
+find "$DIR" -type f -mtime +7 -delete
 ```
 
-Here, `-type f` limits the operation to regular files, and `-mmin +10080` selects files modified more than 10,080 minutes ago, which is seven days. I pass the directory as an argument instead of hard-coding it. In production, I would test the command on a non-production path first and ensure the target directory and retention policy are approved.
+In this script:
+- `DIR` is the folder I want to clean. I replace the example path with the actual folder.
+- `find` searches for files in that folder.
+- `-type f` selects files only, not directories.
+- `-mtime +7` selects files older than seven days.
+- `-print` displays the matching files.
+- `-delete` removes the matching files.
+
+In a real environment, I would check the displayed file list first and confirm the correct directory before running the delete command.
 
 
 # 8. Why are you switching jobs?
