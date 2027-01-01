@@ -602,88 +602,72 @@ The frontend can use the backend Service DNS name. If the requirement is to dela
 ### Backend Deployment and Service
 
 ```yaml
-apiVersion: apps/v1  # Choose the Kubernetes API version
-kind: Deployment  # Choose the resource type
-metadata:  # Start the resource details
-  name: backend  # Set the item name
-  namespace: backend  # Choose the namespace
-spec:  # Start the desired configuration
-  replicas: 2  # Set how many Pods should run
-  selector:  # Choose the Pods that receive traffic
-    matchLabels:  # Match Pods using labels
-      app: backend  # Set this configuration value
-  template:  # Define the Pod template
-    metadata:  # Start the resource details
-      labels:  # Set labels for the Pods
-        app: backend  # Set this configuration value
-    spec:  # Start the desired configuration
-      containers:  # List the containers
-        - name: backend  # Add an item to this list
-          image: <backend-image>  # Choose the container image
-          ports:  # List the container ports
-            - containerPort: 8080  # Add an item to this list
-          readinessProbe:  # Check when the Pod can receive traffic
-            httpGet:  # Send an HTTP health-check request
-              path: /actuator/health/readiness  # Set the health-check URL path
-              port: 8080  # Set this configuration value
-            initialDelaySeconds: 10  # Wait before the first health check
-            periodSeconds: 5  # Set the health-check interval
-            timeoutSeconds: 2  # Set this configuration value
-            failureThreshold: 3  # Set allowed failed checks
----  # Start the next YAML resource
-apiVersion: v1  # Choose the Kubernetes API version
-kind: Service  # Choose the resource type
-metadata:  # Start the resource details
-  name: backend-service  # Set the item name
-  namespace: backend  # Choose the namespace
-spec:  # Start the desired configuration
-  type: ClusterIP  # Choose the Service type
-  selector:  # Choose the Pods that receive traffic
-    app: backend  # Set this configuration value
-  ports:  # List the container ports
-    - port: 80  # Add an item to this list
-      targetPort: 8080  # Set the application port
+# Create the backend Deployment.
+apiVersion: apps/v1 # Use the Deployment API.
+kind: Deployment # Create a Deployment.
+metadata: # Set Deployment details.
+  name: backend # Name the Deployment.
+  namespace: backend # Use the backend namespace.
+spec: # Set the desired state.
+  replicas: 2 # Run two backend Pods.
+  selector: # Select backend Pods.
+    matchLabels: # Match by label.
+      app: backend # Use app=backend.
+  template: # Define each Pod.
+    metadata: # Set Pod labels.
+      labels: # Add labels to the Pod.
+        app: backend # Match the selector.
+    spec: # Set container details.
+      containers: # List containers.
+        - name: backend # Name the container.
+          image: <backend-image> # Use your backend image.
+          ports: # List ports.
+            - containerPort: 8080 # The app listens on 8080.
+          readinessProbe: # Check when the Pod is ready.
+            httpGet: # Send an HTTP request.
+              path: /health # Use the health endpoint.
+              port: 8080 # Check port 8080.
+---
+# Create an internal Service for backend Pods.
+apiVersion: v1 # Use the core API.
+kind: Service # Create a Service.
+metadata: # Set Service details.
+  name: backend-service # Name the Service.
+  namespace: backend # Keep it in the backend namespace.
+spec: # Set Service settings.
+  selector: # Select backend Pods.
+    app: backend # Match app=backend.
+  ports: # Set Service port.
+    - port: 80 # Other Pods connect to port 80.
+      targetPort: 8080 # Forward to the app port.
 ```
 
 ### Frontend Deployment and Service
 
 ```yaml
-# Create the backend Service in its own namespace.
-apiVersion: v1 # Use the core Kubernetes API.
-kind: Service # Create a Service.
-metadata: # Set the Service details.
-  name: backend-service # Give the Service a name.
-  namespace: backend # Place it in the backend namespace.
-spec: # Set the Service configuration.
-  selector: # Select backend Pods.
-    app: backend # Match Pods with this label.
-  ports: # Configure the Service port.
-    - port: 80 # Port used by other Pods.
-      targetPort: 8080 # Port used by the backend container.
---- # Start the next Kubernetes resource.
-# Create a frontend Deployment in another namespace.
-apiVersion: apps/v1 # Use the apps API.
+# Create the frontend Deployment.
+apiVersion: apps/v1 # Use the Deployment API.
 kind: Deployment # Create a Deployment.
-metadata: # Set the Deployment details.
-  name: frontend # Name this Deployment.
-  namespace: frontend # Place it in the frontend namespace.
-spec: # Set the Deployment configuration.
+metadata: # Set Deployment details.
+  name: frontend # Name the Deployment.
+  namespace: frontend # Use the frontend namespace.
+spec: # Set the desired state.
   replicas: 2 # Run two frontend Pods.
-  selector: # Select the frontend Pods.
-    matchLabels: # Match the label below.
+  selector: # Select frontend Pods.
+    matchLabels: # Match by label.
       app: frontend # Use app=frontend.
-  template: # Define each frontend Pod.
-    metadata: # Set Pod details.
-      labels: # Add a Pod label.
-        app: frontend # Match the selector above.
-    spec: # Set the Pod containers.
-      initContainers: # Run this check before the frontend starts.
-        - name: wait-for-backend # Name the waiting container.
+  template: # Define each Pod.
+    metadata: # Set Pod labels.
+      labels: # Add labels.
+        app: frontend # Match the selector.
+    spec: # Set container details.
+      initContainers: # Wait for the backend before starting.
+        - name: wait-backend # Name the init container.
           image: busybox:1.36 # Use a small utility image.
-          command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Wait for the backend health URL.
+          command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Check the backend health URL.
       containers: # Start the frontend container.
         - name: frontend # Name the container.
-          image: <frontend-image> # Use the frontend image.
+          image: <frontend-image> # Use your frontend image.
 ```
 
 ### Explanation
