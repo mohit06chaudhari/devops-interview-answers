@@ -125,7 +125,7 @@
 
 ### Answer
 
-Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
+I'm a DevOps Engineer with 5+ years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021 as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes AWS infrastructure provisioning and operations using EC2, VPC, IAM, S3, EBS, EKS, ECS, Lambda, Route 53, Auto Scaling, load balancing and CloudWatch. I work with Terraform and CloudFormation for infrastructure provisioning; Git, Maven, Jenkins and GitLab CI/CD for build and deployment workflows; Docker, Kubernetes and Helm for application delivery; and CloudWatch, Prometheus, Grafana and Nagios for monitoring. I also use Python and Bash for operational automation and support production incidents, changes and releases with Development and QA teams. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026.
 
 # 2. You graduated in Mechanical Engineering. How did you move from Mechanical Engineering into IT?
 
@@ -161,21 +161,21 @@ For example, the package commands depend on the RHEL release and approved reposi
 
 ```bash
 # RHEL 8/9 (use the approved repository and patching policy)
-sudo dnf check-update
-sudo dnf update --security
+sudo dnf check-update  # Run this step.
+sudo dnf update --security  # Run this step.
 
 # SUSE
-sudo zypper refresh
-sudo zypper patch
+sudo zypper refresh  # Run this step.
+sudo zypper patch  # Run this step.
 ```
 
 After patching, I would validate the installed and running kernel, failed services, filesystems and application health:
 
 ```bash
-uname -r
-rpm -q kernel
-systemctl --failed
-df -h
+uname -r  # Run this step.
+rpm -q kernel  # Run this step.
+systemctl --failed  # Check or manage a Linux service.
+df -h  # Check filesystem space.
 ```
 
 I would update the patch-compliance tracker with completed, failed, pending and exception servers, along with an owner and target date. My own contribution should be described accurately as the servers and activities I handled within the wider team; I would not claim that I personally owned all 8,000 servers end to end.
@@ -273,10 +273,10 @@ At the GRUB menu, I would select the previous known-good kernel. I would not imm
 After the server boots, I would confirm the running kernel and installed kernels:
 
 ```bash
-uname -r
-rpm -qa 'kernel*' | sort
-sudo grubby --info=ALL
-sudo grubby --default-kernel
+uname -r  # Run this step.
+rpm -qa 'kernel*' | sort  # Run this step.
+sudo grubby --info=ALL  # Set a value used by the script.
+sudo grubby --default-kernel  # Run this step.
 ```
 
 ### Step 2: Check the failed boot
@@ -284,11 +284,11 @@ sudo grubby --default-kernel
 I would check whether journald retained logs from the failed boot, then review the previous boot and current recovery environment:
 
 ```bash
-sudo journalctl --list-boots
-sudo journalctl -b -1 -p err
-sudo journalctl -b -1
-sudo dmesg -T | tail -100
-systemctl --failed
+sudo journalctl --list-boots  # Run this step.
+sudo journalctl -b -1 -p err  # Run this step.
+sudo journalctl -b -1  # Run this step.
+sudo dmesg -T | tail -100  # Run this step.
+systemctl --failed  # Check or manage a Linux service.
 ```
 
 The `journalctl -b -1` commands are useful when persistent journaling captured the failed boot. If those logs are unavailable, I would use the VM or hardware console and RHEL rescue environment to inspect the boot failure. I would look for storage-driver or initramfs issues, missing modules, filesystem errors, boot-space problems and service failures.
@@ -298,15 +298,15 @@ The `journalctl -b -1` commands are useful when persistent journaling captured t
 I would verify `/boot` space and inspect the initramfs for the affected kernel:
 
 ```bash
-df -h /boot
-ls -lh /boot
-sudo lsinitrd /boot/initramfs-<kernel-version>.img
+df -h /boot  # Check filesystem space.
+ls -lh /boot  # List files and permissions.
+sudo lsinitrd /boot/initramfs-<kernel-version>.img  # Run this step.
 ```
 
 If the initramfs is missing or corrupted, I would rebuild it from the working kernel or rescue environment:
 
 ```bash
-sudo dracut -f --kver <kernel-version>
+sudo dracut -f --kver <kernel-version>  # Run this step.
 ```
 
 If the GRUB configuration itself is damaged, I would regenerate it using the correct command and path for that RHEL release and boot mode.
@@ -324,17 +324,17 @@ Before a kernel update, I would check the server's health, boot configuration, s
 **1. Confirm current OS and kernel**
 
 ```bash
-cat /etc/redhat-release
-uname -r
-rpm -qa 'kernel*' | sort
-sudo grubby --default-kernel
+cat /etc/redhat-release  # Run this step.
+uname -r  # Run this step.
+rpm -qa 'kernel*' | sort  # Run this step.
+sudo grubby --default-kernel  # Run this step.
 ```
 
 **2. Check disk and `/boot` space**
 
 ```bash
-df -h
-lsblk
+df -h  # Check filesystem space.
+lsblk  # List disks and partitions.
 ```
 
 I would make sure `/boot` has enough free space and that old kernels are managed safely without removing the currently running or required fallback kernel.
@@ -342,8 +342,8 @@ I would make sure `/boot` has enough free space and that old kernels are managed
 **3. Check system health and dependencies**
 
 ```bash
-systemctl --failed
-journalctl -p err -b
+systemctl --failed  # Check or manage a Linux service.
+journalctl -p err -b  # Read service or system logs.
 ```
 
 I would also check critical mounts, multipath or storage connectivity, third-party kernel modules, backup agents, security agents and application dependencies.
@@ -564,16 +564,20 @@ For an **Application Load Balancer**, cross-zone load balancing is enabled at th
 
 ```bash
 aws elbv2 modify-target-group-attributes \
+# Continue this command on the next line.
   --target-group-arn <target-group-arn> \
-  --attributes Key=load_balancing.cross_zone.enabled,Value=true
+  # Continue this command on the next line.
+  --attributes Key=load_balancing.cross_zone.enabled,Value=true  # Set a value used by the script.
 ```
 
 For a **Network Load Balancer**, I can configure cross-zone load balancing in the load balancer's **Attributes** tab, or override it at the target-group level. To enable it at the NLB level:
 
 ```bash
 aws elbv2 modify-load-balancer-attributes \
+# Continue this command on the next line.
   --load-balancer-arn <load-balancer-arn> \
-  --attributes Key=load_balancing.cross_zone.enabled,Value=true
+  # Continue this command on the next line.
+  --attributes Key=load_balancing.cross_zone.enabled,Value=true  # Set a value used by the script.
 ```
 
 I would then verify the effective target-group setting. For ALB, I would not try to change the load-balancer-level setting; I would use the target-group attribute when an override is required.
@@ -590,7 +594,8 @@ In the EC2 console, I would open **Target Groups → Targets** and check the tar
 
 ```bash
 aws elbv2 describe-target-health \
-  --target-group-arn <target-group-arn>
+# Continue this command on the next line.
+  --target-group-arn <target-group-arn>  # Run this step.
 ```
 
 ### Step 2: Verify the health-check configuration
@@ -606,17 +611,17 @@ I would verify that the EC2 Security Group allows traffic from the ALB Security 
 On the instance, I would check:
 
 ```bash
-systemctl status <application-service>
-ss -lntp
-df -h
-free -m
-top
+systemctl status <application-service>  # Check or manage a Linux service.
+ss -lntp  # Run this step.
+df -h  # Check filesystem space.
+free -m  # Check memory usage.
+top  # View running processes and resource usage.
 ```
 
 I would review application logs and test the health endpoint locally:
 
 ```bash
-curl -v http://localhost:<port>/<health-path>
+curl -v http://localhost:<port>/<health-path>  # Send a test HTTP request.
 ```
 
 Finally, I would fix the actual cause, confirm the target becomes healthy, and check application traffic and logs after recovery.
@@ -754,15 +759,15 @@ The modules contain the reusable resource logic. Each environment has its own ro
 For AWS, I would store state remotely in S3, use a separate state key for each environment, enable bucket versioning and S3 lock-file state locking with `use_lockfile = true`, and restrict access through IAM roles. A backend configuration would look like this:
 
 ```hcl
-terraform {
-  backend "s3" {
-    bucket       = "<state-bucket>"
-    key          = "<environment>/<application>/terraform.tfstate"
-    region       = "<aws-region>"
-    encrypt      = true
-    use_lockfile = true
-  }
-}
+terraform {  # Set this Terraform value.
+  backend "s3" {  # Set this Terraform value.
+    bucket       = "<state-bucket>"  # Set the bucket name.
+    key          = "<environment>/<application>/terraform.tfstate"  # Set this Terraform value.
+    region       = "<aws-region>"  # Set this Terraform value.
+    encrypt      = true  # Set this Terraform value.
+    use_lockfile = true  # Set this Terraform value.
+  }  # End this Terraform block.
+}  # End this Terraform block.
 ```
 
 The pipeline should run `terraform fmt`, `terraform validate` and `terraform plan`. A production apply should follow the organisation's approval process. I would also pin provider and module versions and review every plan before applying it.
@@ -786,9 +791,9 @@ Environment-specific values are passed through variables or `.tfvars` files. I k
 For example:
 
 ```bash
-terraform init -backend-config=backend-prod.hcl
-terraform workspace show
-terraform plan -var-file=prod.tfvars
+terraform init -backend-config=backend-prod.hcl  # Set a value used by the script.
+terraform workspace show  # Run a Terraform command.
+terraform plan -var-file=prod.tfvars  # Set a value used by the script.
 ```
 
 Before applying, I review the plan and confirm that the backend, AWS account and variable file all point to the intended environment. I would describe only the modules I have personally built or maintained as hands-on experience; the list above is the standard reusable design.
@@ -806,11 +811,12 @@ Instead of logging in to each server and running the same commands manually, a s
 ```bash
 #!/bin/bash
 
-while read -r host; do
-  echo "===== $host ====="
+while read -r host; do  # Run this step.
+  echo "===== $host ====="  # Set a value used by the script.
   ssh -o ConnectTimeout=5 "$host" \
-    'hostname; uptime; free -h; df -h; systemctl --failed'
-done < servers.txt
+  # Set a value used by the script.
+    'hostname; uptime; free -h; df -h; systemctl --failed'  # Run this step.
+done < servers.txt  # Run this step.
 ```
 
 **Illustrative example 2: Filtering application errors using Python**
@@ -818,22 +824,22 @@ done < servers.txt
 For a large log file, Python can read it line by line and write matching error entries to a separate report:
 
 ```python
-from pathlib import Path
+from pathlib import Path  # Import the item needed below.
 
-log_file = Path("application.log")
-output_file = Path("error_summary.log")
+log_file = Path("application.log")  # Set or process this value.
+output_file = Path("error_summary.log")  # Set or process this value.
 
-try:
-    with log_file.open("r", encoding="utf-8", errors="replace") as source:
-        with output_file.open("w", encoding="utf-8") as output:
-            for line in source:
-                if "ERROR" in line.upper():
-                    output.write(line)
-    print(f"Error report created: {output_file}")
-except FileNotFoundError:
-    print(f"Log file not found: {log_file}")
-except OSError as exc:
-    print(f"File operation failed: {exc}")
+try:  # Start a block that may report an error.
+    with log_file.open("r", encoding="utf-8", errors="replace") as source:  # Open the file or resource safely.
+        with output_file.open("w", encoding="utf-8") as output:  # Open the file or resource safely.
+            for line in source:  # Repeat this step for each item.
+                if "ERROR" in line.upper():  # Check this condition.
+                    output.write(line)  # Set or process this value.
+    print(f"Error report created: {output_file}")  # Display the result.
+except FileNotFoundError:  # Handle the error safely.
+    print(f"Log file not found: {log_file}")  # Display the result.
+except OSError as exc:  # Handle the error safely.
+    print(f"File operation failed: {exc}")  # Display the result.
 ```
 
 These examples show the type of repeatable task that can be automated. I would explain the actual manual process, the checks, output and validation from a script I really wrote. I would calculate the effort saved using measured before-and-after timings and would not invent a percentage or number of hours.
@@ -863,13 +869,13 @@ I would confirm recovery by checking that the Pods remain Ready, restart counts 
 I would list Pods in the application namespace and check their status, restart count and node:
 
 ```bash
-kubectl get pods -n <namespace> -o wide
+kubectl get pods -n <namespace> -o wide  # Run a Kubernetes command.
 ```
 
 To quickly filter for the failing state:
 
 ```bash
-kubectl get pods -n <namespace> | grep -E 'CrashLoopBackOff|Error|Pending'
+kubectl get pods -n <namespace> | grep -E 'CrashLoopBackOff|Error|Pending'  # Run a Kubernetes command.
 ```
 
 I would then note the exact Pod name and container name before checking logs and events.
@@ -881,13 +887,13 @@ I would then note the exact Pod name and container name before checking logs and
 For the current container logs:
 
 ```bash
-kubectl logs <pod-name> -n <namespace> -c <container-name> --tail=200
+kubectl logs <pod-name> -n <namespace> -c <container-name> --tail=200  # Set a value used by the script.
 ```
 
 For the previous container instance, which is useful when the container has restarted:
 
 ```bash
-kubectl logs <pod-name> -n <namespace> -c <container-name> --previous --tail=200
+kubectl logs <pod-name> -n <namespace> -c <container-name> --previous --tail=200  # Set a value used by the script.
 ```
 
 If the Pod has multiple containers, I specify the container name using `-c`. I look for application startup errors, missing configuration, authentication failures, connection errors, port binding issues and stack traces.
@@ -900,30 +906,33 @@ I would run the commands in this order. I would replace the namespace, Deploymen
 
 ```bash
 # 1. Check the Deployment and rollout
-kubectl get deployment -n <namespace>
-kubectl rollout status deployment/<deployment-name> -n <namespace>
+kubectl get deployment -n <namespace>  # Run a Kubernetes command.
+kubectl rollout status deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
 
 # 2. Identify Pods and restart counts
-kubectl get pods -n <namespace> -o wide
+kubectl get pods -n <namespace> -o wide  # Run a Kubernetes command.
 
 # 3. Inspect the affected Pod in detail
-kubectl describe pod <pod-name> -n <namespace>
+kubectl describe pod <pod-name> -n <namespace>  # Run a Kubernetes command.
 
 # 4. Check the current container logs
 kubectl logs <pod-name> -n <namespace> \
-  -c <container-name> --tail=200
+# Continue this command on the next line.
+  -c <container-name> --tail=200  # Set a value used by the script.
 
 # 5. Check logs from the previous crashed container
 kubectl logs <pod-name> -n <namespace> \
-  -c <container-name> --previous --tail=200
+# Continue this command on the next line.
+  -c <container-name> --previous --tail=200  # Set a value used by the script.
 
 # 6. Review namespace events in time order
 kubectl get events -n <namespace> \
-  --sort-by='.metadata.creationTimestamp'
+# Continue this command on the next line.
+  --sort-by='.metadata.creationTimestamp'  # Set a value used by the script.
 
 # 7. Check ReplicaSets and Service endpoints
-kubectl get rs -n <namespace>
-kubectl get svc,endpoints,endpointslices -n <namespace>
+kubectl get rs -n <namespace>  # Run a Kubernetes command.
+kubectl get svc,endpoints,endpointslices -n <namespace>  # Run a Kubernetes command.
 ```
 
 In the `describe` output and events, I would look for `OOMKilled`, `BackOff`, failed liveness or readiness probes, image pull errors, missing Secrets or ConfigMaps, volume mount problems and scheduling failures.
@@ -933,8 +942,8 @@ Then I would correlate the event time with the application logs. For example, if
 I would fix the root cause, monitor the new Pods and confirm the rollout and application smoke test are successful. If the new release is clearly responsible and service recovery is urgent, I would use the approved rollback procedure:
 
 ```bash
-kubectl rollout undo deployment/<deployment-name> -n <namespace>
-kubectl rollout status deployment/<deployment-name> -n <namespace>
+kubectl rollout undo deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
+kubectl rollout status deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
 ```
 
 ---
@@ -949,4 +958,4 @@ kubectl rollout status deployment/<deployment-name> -n <namespace>
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
