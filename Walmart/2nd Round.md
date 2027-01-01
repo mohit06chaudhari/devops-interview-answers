@@ -711,7 +711,7 @@ In troubleshooting, I first identify which component generated the response: the
 - The latest resume states approximately one month remaining in the notice period. Use the exact completed notice days confirmed by HR.
 - The interviewer question mentions SAP, but the current resume does not name a client. Do not confirm a client identity from this resume alone; verify it separately before using a direct confirmation.
 - The source material does not independently confirm whether TCS was the candidate's first employer. Confirm before using the direct “yes” answer.
-- The source material confirms general Bash/Python automation, but does not identify the exact automation project or Python functions used in that project. Questions 7–11 include a clearly labelled disk-usage report example only. Do not claim it as personal work unless it is accurate.
+- The resume confirms Bash/Python system-administration automation and cron/crontab, but does not identify a specific automation project, exact Python functions or measured time savings. Questions 7–11 deliberately avoid inventing those details; describe only a genuine script and outcome from your work.
 - The resume supports Kubernetes workload and deployment support. Do not overstate this as independent ownership of the full Kubernetes platform.
 - Database, Kubernetes, incident management, AWS networking, proxy and architecture answers are technical interview explanations. They are not claims that every scenario happened personally.
 - The resume does not establish hands-on Squid Proxy experience. The answer is transparent about that.
