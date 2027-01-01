@@ -131,7 +131,7 @@ I can use the Terraform `for_each` option. It allows me to create the same resou
 resource "aws_s3_bucket" "environment" { # Create S3 buckets for environments
   for_each = toset(["dev", "test", "prod"]) # Create one bucket for each environment
 
-  bucket = "replace-with-unique-name-\${each.key}" # Give each bucket a unique name
+  bucket = "replace-with-unique-name-${each.key}" # Give each bucket a unique name
 
   tags = { # Add tags to the bucket
     Environment = each.key # Mark which environment this bucket belongs to
