@@ -428,7 +428,7 @@ Possible actions include:
 4. Shift traffic to a healthy site if the recovery plan allows it.
 5. Disable a faulty feature if there is an approved method.
 
-After mitigation, I would check application health, error rates and customer-facing functionality. For banking transactions, I would also confirm pending or uncertain transaction status before retrying requests.
+After mitigation, I would check application health, error rates and customer-facing functionality. For business-critical transactions, I would also confirm pending or uncertain transaction status before retrying requests.
 
 Once the service is restored, I would document the root cause and preventive actions.
 
