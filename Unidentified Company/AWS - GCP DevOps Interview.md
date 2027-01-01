@@ -53,9 +53,9 @@ I would distinguish the total five-plus years in cloud and DevOps from the exact
 
 **Suggested answer:**
 
-"My resume confirms GCP cloud exposure and lists Kubernetes with GKE. My work has been around cloud infrastructure operations and application platform support, alongside my broader AWS responsibilities.
+"My V7 resume lists GCP as a cloud-platform skill, but it does not describe specific GCP project responsibilities. I would not claim that I administered particular GCP resources based on the resume alone.
 
-I understand the GCP building blocks such as projects, IAM, VPC networks, regional subnets, Compute Engine and GKE. I would be transparent about which resources I personally administered in the project and which ones I know conceptually, rather than claim a full GCP landing-zone implementation that is not documented in my resume."
+I understand the main GCP building blocks, including projects, IAM, VPC networks, regional subnets, Compute Engine and GKE. I would explain any hands-on work only if I can confirm the exact tasks and project from my records."
 
 **Useful architecture distinction:** A GCP VPC network is global, while its subnets are regional. GKE clusters and Compute Engine workloads are deployed into the relevant regional network and subnet design.
 
