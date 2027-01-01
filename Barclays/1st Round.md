@@ -4,13 +4,13 @@
 
 1. Please introduce yourself and describe your current role, day-to-day responsibilities and projects.
 2. You graduated in Mechanical Engineering. How did you move from Mechanical Engineering into IT?
-3. How did you manage monthly security patching across a large commercial banking server estate of around 8,000 servers?
-4. How would you plan and execute an urgent P1 vulnerability response affecting 100 critical servers, including 30 internet-facing servers, while leading a team of engineers?
-5. How would you avoid downtime during the urgent patching exercise, and what would you do if downtime or an exception were required?
-6. What would you do if the P1 vulnerability response fell outside the normal patching or maintenance window?
-7. A RHEL server fails to boot after a kernel update. How would you investigate and recover it?
-8. What pre-checks would you perform before applying a kernel update to reduce the chance of a boot failure?
-9. Have you completed an AWS certification, or are you preparing for the AWS Solutions Architect certification?
+3. Have you completed an AWS certification, or are you preparing for the AWS Solutions Architect certification?
+4. How did you manage monthly security patching across a large commercial banking server estate of around 8,000 servers?
+5. How would you plan and execute an urgent P1 vulnerability response affecting 100 critical servers, including 30 internet-facing servers, while leading a team of engineers?
+6. How would you avoid downtime during the urgent patching exercise, and what would you do if downtime or an exception were required?
+7. What would you do if the P1 vulnerability response fell outside the normal patching or maintenance window?
+8. A RHEL server fails to boot after a kernel update. How would you investigate and recover it?
+9. What pre-checks would you perform before applying a kernel update to reduce the chance of a boot failure?
 10. What do you understand by a three-tier architecture?
 11. For a three-tier application with a web tier, middleware tier such as JBoss, Tomcat or Apache, and a database tier, which components would you place in public subnets and which in private subnets?
 12. The middleware tier is in a private subnet but needs regular internet access to download updates. How would you configure that access?
@@ -39,8 +39,6 @@
 35. Which command would you use to identify the affected Pod?
 36. How would you inspect the current and previous container logs?
 37. How would you inspect Pod events and describe output, and what complete command sequence would you run?
-
----
 
 ## Interview Questions Category wise
 
