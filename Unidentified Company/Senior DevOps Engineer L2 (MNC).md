@@ -217,27 +217,27 @@ This allows the build and deployment jobs to run on different runners while usin
 ~~~yaml
 name: Share build artifact # Name the workflow.
 
-on:
+on: # Choose when it runs.
   push: # Run after a push.
-    branches: [main] # Only main branch.
+    branches: [main] # Run for main only.
 
-jobs:
+jobs: # Start workflow jobs.
   build: # Build job.
-    runs-on: ubuntu-latest # Hosted runner.
-    steps:
-      - uses: actions/checkout@v4 # Download code.
+    runs-on: ubuntu-latest # Use a hosted runner.
+    steps: # Start build steps.
+      - uses: actions/checkout@v4 # Download source code.
       - run: mvn clean package # Build the JAR.
-      - uses: actions/upload-artifact@v4 # Upload the JAR.
-        with:
+      - uses: actions/upload-artifact@v4 # Upload the build output.
+        with: # Set artifact details.
           name: app-package # Name the artifact.
           path: target/*.jar # Select the JAR file.
 
   deploy: # Deployment job.
-    needs: build # Wait for build to finish.
-    runs-on: ubuntu-latest # Hosted runner.
-    steps:
+    needs: build # Wait for the build job.
+    runs-on: ubuntu-latest # Use a hosted runner.
+    steps: # Start deployment steps.
       - uses: actions/download-artifact@v4 # Download the JAR.
-        with:
+        with: # Set download details.
           name: app-package # Get the same artifact.
       - run: ls -l # Confirm the file is present.
 ~~~
