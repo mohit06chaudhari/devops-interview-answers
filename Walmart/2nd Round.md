@@ -235,16 +235,16 @@ Simple commands:
 
 ```bash
 # Show Pods in the namespace
-kubectl get pods -n <namespace>
+kubectl get pods -n <namespace>  # List a Kubernetes resource.
 
 # Show Services in the namespace
-kubectl get services -n <namespace>
+kubectl get services -n <namespace>  # List a Kubernetes resource.
 
 # Show details and events for one Pod
-kubectl describe pod <pod-name> -n <namespace>
+kubectl describe pod <pod-name> -n <namespace>  # Show details and events.
 
 # Show application logs from one Pod
-kubectl logs <pod-name> -n <namespace>
+kubectl logs <pod-name> -n <namespace>  # Read the container logs.
 ```
 
 I would identify which layer is returning the 503 before restarting anything.
@@ -269,16 +269,16 @@ Simple commands:
 
 ```bash
 # Check Pod status and restart count
-kubectl get pods -n <namespace>
+kubectl get pods -n <namespace>  # List a Kubernetes resource.
 
 # Check why the Pod was terminated
-kubectl describe pod <pod-name> -n <namespace>
+kubectl describe pod <pod-name> -n <namespace>  # Show details and events.
 
 # Check current Pod memory usage
-kubectl top pod <pod-name> -n <namespace>
+kubectl top pod <pod-name> -n <namespace>  # Set or check this value.
 
 # Check logs from the previous container
-kubectl logs <pod-name> -n <namespace> --previous
+kubectl logs <pod-name> -n <namespace> --previous  # Read the container logs.
 ```
 
 I would not simply increase memory without checking the reason.
@@ -296,25 +296,25 @@ Yes. I can write a basic Deployment YAML with the image name, replica count, lab
 I would write a simple YAML like this:
 
 ```yaml
-apiVersion: apps/v1              # Use the apps API
-kind: Deployment                 # Create a Deployment
-metadata:                        # Start Deployment details
-  name: nginx-deployment         # Give the Deployment a name
-spec:                            # Start the desired configuration
-  replicas: 3                    # Run three Pods
-  selector:                      # Tell Deployment which Pods it manages
-    matchLabels:                 # Match Pods using this label
-      app: nginx                 # Select Pods with app=nginx
-  template:                      # Define the Pod template
-    metadata:                    # Start Pod details
-      labels:                    # Add a label to the Pod
-        app: nginx               # This label matches the selector
-    spec:                        # Start container configuration
-      containers:                # List containers in the Pod
-        - name: nginx             # Name the container
-          image: nginx            # Use the Nginx image
-          ports:                  # Declare the container port
-            - containerPort: 80    # Nginx listens on port 80
+apiVersion: apps/v1              # Use the apps API  # Choose the Kubernetes API version.
+kind: Deployment                 # Create a Deployment  # Choose the resource type.
+metadata:                        # Start Deployment details  # Start the resource details.
+  name: nginx-deployment         # Give the Deployment a name  # Set the resource name.
+spec:                            # Start the desired configuration  # Start the desired configuration.
+  replicas: 3                    # Run three Pods  # Set the number of Pods.
+  selector:                      # Tell Deployment which Pods it manages  # Set or check this value.
+    matchLabels:                 # Match Pods using this label  # Set or check this value.
+      app: nginx                 # Select Pods with app=nginx  # Set or check this value.
+  template:                      # Define the Pod template  # Set or check this value.
+    metadata:                    # Start Pod details  # Start the resource details.
+      labels:                    # Add a label to the Pod  # Set or check this value.
+        app: nginx               # This label matches the selector  # Set or check this value.
+    spec:                        # Start container configuration  # Start the desired configuration.
+      containers:                # List containers in the Pod  # Set or check this value.
+        - name: nginx             # Name the container  # Add an item to the list.
+          image: nginx            # Use the Nginx image  # Choose the container image.
+          ports:                  # Declare the container port  # Set or check this value.
+            - containerPort: 80    # Nginx listens on port 80  # Add an item to the list.
 ```
 
 The important point is that `matchLabels` and the Pod template label must match.
@@ -495,13 +495,13 @@ Simple commands:
 
 ```bash
 # Check DNS resolution
-nslookup example.com
+nslookup example.com  # Check DNS resolution.
 
 # Check whether TCP port 443 is reachable
-nc -vz <server-ip> 443
+nc -vz <server-ip> 443  # Set or check this value.
 
 # Check the HTTP or HTTPS connection
-curl -v https://example.com
+curl -v https://example.com  # Test the HTTP endpoint.
 ```
 
 I would compare the results from the client, application VM and load balancer path to isolate the failing network hop.
@@ -633,13 +633,13 @@ For a Linux VM, I would configure the approved proxy address and port in the ope
 
 ```bash
 # Set the HTTP proxy for the current shell
-export http_proxy="http://proxy.company.local:3128"
+export http_proxy="http://proxy.company.local:3128"  # Set an environment variable.
 
 # Set the HTTPS proxy for the current shell
-export https_proxy="http://proxy.company.local:3128"
+export https_proxy="http://proxy.company.local:3128"  # Set an environment variable.
 
 # Bypass the proxy for local and internal addresses
-export no_proxy="localhost,127.0.0.1,.company.local"
+export no_proxy="localhost,127.0.0.1,.company.local"  # Set an environment variable.
 ```
 
 These commands apply to the current shell. For a permanent setup, I would use the approved system or application configuration and restart the required service if needed.
@@ -727,4 +727,4 @@ In troubleshooting, I first identify which component generated the response: the
 
 ## Resume Alignment
 
-Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
