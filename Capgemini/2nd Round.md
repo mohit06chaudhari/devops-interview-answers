@@ -627,7 +627,7 @@ spec: # Set desired state.
             httpGet: # Send an HTTP health check.
               path: /health # Use the health endpoint.
               port: 8080 # Check the app port.
----
+--- # Start the Service resource.
 # Internal Service for backend Pods.
 apiVersion: v1 # Use the core Kubernetes API.
 kind: Service # Create a Service.
