@@ -16,6 +16,10 @@ Company-wise interview preparation notes based on questions shared from actual i
 
 - [NTT DATA – Linux Interview Questions](NTT%20DATA/Interview%20Questions.md) — Linux administration, troubleshooting and high-availability interview questions with structured answers.
 
+## Candidate Profile Source of Truth
+
+All candidate-specific answers must align with the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**. The profile is **DevOps and Cloud Infrastructure Engineer | AWS Cloud | Terraform & CloudFormation | Kubernetes | CI/CD**, with 5+ years of experience at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and approximately one month remaining in the notice period. Linux administration is one part of the broader infrastructure skill set, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or total notice-period duration, or confirm hands-on experience with unlisted tools. Preserve interviewer questions verbatim, but do not confirm unverified premises in candidate answers.
+
 ## Format
 
 Each company folder contains round-wise Markdown files. Original interviewer questions are preserved, followed by practical first-person answers, examples, commands, and configuration snippets where relevant.
