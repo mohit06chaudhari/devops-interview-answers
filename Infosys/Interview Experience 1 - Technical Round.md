@@ -87,13 +87,7 @@ This technical round covered AWS load balancing and storage, Kubernetes architec
 
 ### Answer
 
-Sure. I’m a Cloud and Infrastructure Engineer with over five years of experience in Linux administration, AWS infrastructure and production operations. I’m currently working at Tata Consultancy Services as an AWS Dev Operations Engineer.
-
-My responsibilities include supporting AWS services such as EC2, VPC, IAM, S3, EBS, load balancers and CloudWatch. I also work with Linux administration, Terraform, CI/CD workflows, Docker and Kubernetes deployment support.
-
-For monitoring, I have worked with CloudWatch, Prometheus, Grafana and Nagios. I also use Bash and Python for operational automation and work with development and QA teams during deployments and troubleshooting.
-
-I hold RHCSA and Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate exam in November 2026. I’m now looking to grow further in cloud engineering, DevOps and infrastructure reliability.
+Sure. I’m a DevOps and Cloud Infrastructure Engineer with over five years of experience in AWS infrastructure management, enterprise Linux operations and production application delivery. I have been with Tata Consultancy Services (TCS) since April 2021, currently working as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. My work includes provisioning and operating AWS infrastructure; supporting infrastructure changes through Terraform and AWS CloudFormation; maintaining application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD; and supporting Docker and Kubernetes deployments with Helm. I also work with CloudWatch, Prometheus, Grafana and Nagios for monitoring, and use Bash, Python and cron for system administration automation. I hold RHCSA and Microsoft Azure Fundamentals certifications, and I cleared the AWS Certified Solutions Architect – Associate (SAA-C03) exam on 21 November 2026. I’m looking to continue growing in cloud DevOps, infrastructure engineering and reliability.
 
 # 2. What is load balancing, and what are the different types of load balancers in AWS?
 
@@ -719,3 +713,7 @@ I would explain the services relevant to the role rather than listing every AWS 
 - Kubernetes Persistent Volumes: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 - Kubernetes HPA: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
 - Kubernetes VPA: https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/
+
+## Resume Alignment
+
+Candidate profile is aligned to the latest supplied resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(6).pdf**: DevOps and Cloud Infrastructure Engineer with 5+ years of experience; TCS (April 2021–Present); AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with approximately one month remaining. Linux administration is a supporting competency within the broader DevOps/cloud infrastructure role, not the candidate’s primary job title. The resume does not name a client or specific project, establish prior-employer history or the total notice-period duration, or confirm hands-on experience with tools that it does not list. Keep those details unasserted or explicitly conditional, and preserve the interviewer’s original question wording.
