@@ -513,7 +513,7 @@ stage('Validation') {  // Name this stage.
     parallel {  // Run these stages at the same time.
         stage('Unit Tests') {  // Name this stage.
             steps {  // Start the stage steps.
-                sh 'mvn test'  // Run a shell command.
+                sh 'mvn test'  // Run the Java unit tests with Maven.
             }  // End this Jenkins block.
         }  // End this Jenkins block.
         stage('Code Quality') {  // Name this stage.
