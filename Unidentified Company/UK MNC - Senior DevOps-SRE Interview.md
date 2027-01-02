@@ -502,13 +502,13 @@ I would keep separate state keys for different environments or infrastructure co
 A simplified backend configuration is:
 
 ~~~hcl
-terraform {  # This line sets the required value.
-  backend "s3" {  # This line sets the required value.
-    bucket       = "company-terraform-state"  # Set this Terraform value.
-    key          = "prod/network/terraform.tfstate"  # Set this Terraform value.
-    region       = "ap-south-1"  # Set this Terraform value.
-    encrypt      = true  # Set this Terraform value.
-    use_lockfile = true  # Set this Terraform value.
+terraform {  # Start the Terraform backend settings.
+  backend "s3" {  # Store remote state in an S3 bucket.
+    bucket       = "company-terraform-state"  # Name the bucket that stores state.
+    key          = "prod/network/terraform.tfstate"  # Store the production network state here.
+    region       = "ap-south-1"  # Use the region containing the bucket.
+    encrypt      = true  # Encrypt the state file at rest.
+    use_lockfile = true  # Lock state during Terraform changes.
   }  # End this block.
 }  # End this block.
 ~~~
@@ -525,7 +525,7 @@ For example:
 
 ~~~hcl
 provider "aws" {  # Configure the provider.
-  region = "ap-south-1"  # Set this Terraform value.
+  region = "ap-south-1"  # Deploy AWS resources in this region.
 }  # End this block.
 ~~~
 
