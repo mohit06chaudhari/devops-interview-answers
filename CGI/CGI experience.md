@@ -1,6 +1,6 @@
 # CGI – Interview Experience
 
-> **Preparation note:** All 34 Round 1 questions and both Round 2 client-preparation questions are preserved verbatim. The supplied note says the interviewer specifically recommended the two Round 2 topics and that exact separate round-wise questions were not recorded. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The resume confirms AWS infrastructure operations, CI/CD workflows, Terraform, containers, monitoring, Python and Bash. It does not confirm a dedicated DevSecOps project, named security-scanner integrations, Microsoft Fabric, Power BI, a particular threat-modelling framework or specific Python libraries.
+> **Preparation note:** All 34 Round 1 questions and both Round 2 client-preparation questions are preserved verbatim. The supplied note says the interviewer specifically recommended the two Round 2 topics and that exact separate round-wise questions were not recorded. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The resume confirms AWS infrastructure operations, CI/CD workflows, Terraform, containers, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It does not confirm a dedicated DevSecOps project, named security-scanner integrations, Microsoft Fabric, Power BI, a particular threat-modelling framework or specific Python libraries.
 
 ## Candidate profile to use
 
@@ -11,7 +11,7 @@
 - **Monitoring / security:** CloudWatch, Prometheus, Grafana, Nagios, Splunk, Kibana, IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub.
 - **Automation / operating systems:** Python, Bash, cron, RHEL, SUSE, CentOS 7, Ubuntu, Solaris and HP-UX.
 - **Certifications:** AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
-- **Important boundaries:** V7 does not name SAST/DAST/SCA scanners, an IaC scanner, a threat-modelling framework, Microsoft Fabric, Power BI, or Python libraries. It does not give a detailed production incident narrative or a specific DevSecOps project. Do not invent these details.
+- **Important boundaries:** V8 does not name SAST/DAST/SCA scanners, an IaC scanner, a threat-modelling framework, Microsoft Fabric, Power BI, or Python libraries. It does not give a detailed production incident narrative or a specific DevSecOps project. Do not invent these details.
 
 ---
 
@@ -255,7 +255,7 @@ I would select a genuine incident from my TCS assignment and explain it using ST
 - **Action:** which alerts, dashboards, logs and system checks I used; what I changed; and how I coordinated with other teams.
 - **Result:** how service was restored and what preventive action followed.
 
-My V7 resume documents a 40% reduction in MTTR through monitoring and observability improvements. I can use that result when explaining the monitoring improvement, but the resume does not provide a specific incident narrative. I should add a real incident's timeline and technical details from my own experience rather than invent them.
+My V8 resume documents a 40% reduction in MTTR through monitoring and observability improvements. I can use that result when explaining the monitoring improvement, but the resume does not provide a specific incident narrative. I should add a real incident's timeline and technical details from my own experience rather than invent them.
 
 ### 23. Have you used Python in DevSecOps?
 
@@ -371,7 +371,7 @@ My documented experience is strongest in AWS infrastructure operations and produ
 - **Container security:** use trusted images, non-root execution, restricted permissions and vulnerability checks as part of a secure design.
 - **Monitoring:** use CloudWatch, Prometheus, Grafana and log tools to detect operational issues and investigate events.
 
-My V7 resume documents monitoring and observability improvements that reduced MTTR by 40%. I would use a real incident or change example from my assignment to explain the exact situation, actions and result. I would not claim a named scanner integration or dedicated DevSecOps programme that is not supported by my resume.
+My V8 resume documents monitoring and observability improvements that reduced MTTR by 40%. I would use a real incident or change example from my assignment to explain the exact situation, actions and result. I would not claim a named scanner integration or dedicated DevSecOps programme that is not supported by my resume.
 
 ---
 
@@ -399,8 +399,8 @@ My resume also documents monitoring and observability improvements that reduced 
 
 ## Final interview reminders
 
-1. Keep the introduction consistent with V7: DevOps Engineer with 5+ years of experience, TCS, AWS Dev Operations Engineer in Cloud Infrastructure Operations.
-2. AWS is your strongest documented cloud platform. Azure Fundamentals is certified, but V7 does not show detailed Azure project ownership.
+1. Keep the introduction consistent with V8: DevOps Engineer with 5+ years of experience, TCS, AWS Dev Operations Engineer in Cloud Infrastructure Operations.
+2. AWS is your strongest documented cloud platform. Azure Fundamentals is certified, but V8 does not show detailed Azure project ownership.
 3. There is no AWS service officially named "AWS Key Vault." Clarify Azure Key Vault versus AWS Secrets Manager and AWS KMS.
 4. Do not invent SAST, DAST, SCA or IaC scanner integrations, Python libraries, Microsoft Fabric, Power BI or a threat-modelling implementation.
 5. Use the documented 40% MTTR improvement accurately. Do not change it into a deployment-time reduction or invent an incident story.
@@ -417,4 +417,4 @@ My resume also documents monitoring and observability improvements that reduced 
 
 ---
 
-**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. The resume documents monitoring and observability improvements that reduced MTTR by 40%. It does not name a client or specific project, and does not document dedicated security-scanner integrations, Microsoft Fabric, Power BI, a threat-modelling framework or specific Python libraries. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
+**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. The resume documents monitoring and observability improvements that reduced MTTR by 40%. It does not name a client or specific project, and does not document dedicated security-scanner integrations, Microsoft Fabric, Power BI, a threat-modelling framework or specific Python libraries. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
