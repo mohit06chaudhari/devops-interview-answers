@@ -167,7 +167,7 @@ Managed Identity is an Azure feature that gives an Azure resource an automatical
 
 There are two main types: system-assigned and user-assigned. System-assigned identity is tied to the lifecycle of one Azure resource. User-assigned identity is created as a separate resource and can be assigned to multiple supported resources.
 
-It is similar in purpose to using an IAM role for an AWS workload, although the identity and token mechanisms are platform-specific.
+My V8 resume documents support for passwordless authentication using managed identities. The resume does not specify the exact identity service or project scope, so I would explain only the implementation I personally handled. The Azure Managed Identity feature is similar in purpose to using an IAM role for an AWS workload, although the identity and token mechanisms are platform-specific.
 
 ### 15. What is Infrastructure as Code (IaC)?
 
