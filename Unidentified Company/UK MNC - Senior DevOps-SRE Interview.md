@@ -325,6 +325,7 @@ A cron entry has five schedule fields followed by the command:
 
 ~~~cron
 # This line sets the build or schedule step.
+# Run the server health check every day at 2 AM.
 0 2 * * * /opt/scripts/health-check.sh
 ~~~
 
