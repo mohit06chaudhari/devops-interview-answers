@@ -615,10 +615,10 @@ For AWS, I prefer short-lived role credentials or OIDC federation where supporte
 
 ~~~groovy
 pipeline {  // Start the Jenkins pipeline.
-    agent any  // Choose where the pipeline runs.
-    stages {  // Start the pipeline stages.
+    agent any  // Run the pipeline on an available Jenkins agent.
+    stages {  // Define the steps in this pipeline.
         stage('Call API') {  // Name this stage.
-            steps {  // Start the stage steps.
+            steps {  // Run the command that calls the API.
                 withCredentials([string(credentialsId: 'api-token', variable: 'API_TOKEN')]) {  // Load the token from Jenkins Credentials.
                     sh 'curl --fail --silent -H "Authorization: Bearer $API_TOKEN" https://bank-api.example/health'  // Check the banking API using the stored token.
                 }  // End this Jenkins block.
