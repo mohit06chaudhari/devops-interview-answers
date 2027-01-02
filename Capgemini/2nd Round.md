@@ -599,7 +599,7 @@ I would create a backend Deployment and expose it through a ClusterIP Service. T
 
 The frontend can use the backend Service DNS name. If the requirement is to delay frontend container startup until the backend is ready, I can add an init container that checks the backend readiness endpoint.
 
-### Backend Deployment and Service
+### Backend Deployment
 
 ```yaml
 # Create two backend Pods.
@@ -608,32 +608,36 @@ kind: Deployment # Create a Deployment.
 metadata: # Set Deployment details.
   name: backend # Name the Deployment.
 spec: # Set the desired state.
-  replicas: 2 # Run two copies of the app.
-  selector: # Select the Pods for this Deployment.
-    matchLabels: # Match Pods by label.
+  replicas: 2 # Run two backend Pods.
+  selector: # Select Pods by label.
+    matchLabels: # Match this label.
       app: backend # Use the backend label.
   template: # Define each Pod.
     metadata: # Set Pod labels.
       labels: # Add the label.
-        app: backend # Match the selector above.
+        app: backend # Match the selector.
     spec: # Define the container.
       containers: # List containers.
         - name: backend # Name the container.
           image: <backend-image> # Use the backend image.
           ports: # List container ports.
             - containerPort: 8080 # App listens on port 8080.
----
-# Give the backend Pods one stable Service name.
+```
+
+### Backend Service
+
+```yaml
+# Give backend Pods one stable Service name.
 apiVersion: v1 # Use the core Kubernetes API.
 kind: Service # Create a Service.
 metadata: # Set Service details.
   name: backend-service # Name the Service.
 spec: # Set Service behaviour.
-  selector: # Find Pods with this label.
-    app: backend # Send traffic to backend Pods.
+  selector: # Find backend Pods.
+    app: backend # Match the backend label.
   ports: # Set the Service port.
     - port: 80 # Other Pods connect to port 80.
-      targetPort: 8080 # Forward traffic to port 8080.
+      targetPort: 8080 # Forward traffic to the app.
 ```
 
 ### Frontend Deployment and Service
