@@ -184,9 +184,9 @@ I create CloudWatch alarms with suitable periods and evaluation counts. For exam
 
 **Suggested answer:**
 
-"CloudWatch Logs centralizes log events from applications, operating systems and AWS services. I use log groups and streams, retention settings, metric filters and Logs Insights queries to troubleshoot issues.
+"My resume lists Amazon CloudWatch as a monitoring tool. CloudWatch Logs can centralize log events from applications, operating systems and AWS services. Common features include log groups and streams, retention settings, metric filters and Logs Insights queries.
 
-CloudWatch Events is the former name of Amazon EventBridge. EventBridge receives events from AWS services or custom sources and routes them to targets such as Lambda, SNS, SQS or Step Functions. It also supports scheduled rules and event patterns."
+CloudWatch Events is the former name of Amazon EventBridge. EventBridge receives events from AWS services or custom sources and routes them to targets such as Lambda, SNS, SQS or Step Functions. It also supports scheduled rules and event patterns. I would explain the CloudWatch features I have personally used separately from features I know conceptually."
 
 ## 9. Have you used SNS topics? For what purpose, and how have you integrated them?
 
