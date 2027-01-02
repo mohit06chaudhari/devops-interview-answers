@@ -1,6 +1,6 @@
 # CBC – Interview Experience
 
-> **Preparation note:** All 25 interviewer questions are preserved verbatim from the supplied notes. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The resume confirms AWS infrastructure operations, build/deployment workflows using Git, Maven, Jenkins and GitLab, Terraform, Docker, Kubernetes and monitoring. It does not specify a pipeline count, full pipeline architecture, hybrid-cloud project details, or named production automation scripts. Where the answer gives a recommended implementation pattern, it is labelled as such rather than presented as verified personal work.
+> **Preparation note:** All 25 interviewer questions are preserved verbatim from the supplied notes. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The resume confirms AWS infrastructure operations, build/deployment workflows using Git, Maven, Jenkins and GitLab, Terraform, Docker, Kubernetes and monitoring. It does not specify a pipeline count, full pipeline architecture, hybrid-cloud project details, or named production automation scripts. Where the answer gives a recommended implementation pattern, it is labelled as such rather than presented as verified personal work.
 
 ## Candidate profile to use
 
@@ -12,7 +12,7 @@
 - **Observability / security:** Prometheus, Grafana, CloudWatch, Nagios, Splunk, Kibana, IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub.
 - **Automation / OS:** Python, Bash, cron, RHEL, SUSE, CentOS 7, Ubuntu, Solaris and HP-UX.
 - **Certifications:** AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
-- **Important boundaries:** V7 does not state the number of Jenkins pipelines, whether every pipeline was built from scratch, named Python/Bash scripts, detailed hybrid architecture ownership or dedicated SAST/DAST/SCA scanner integrations. Do not invent those details.
+- **Important boundaries:** V8 does not state the number of Jenkins pipelines, whether every pipeline was built from scratch, named Python/Bash scripts, detailed hybrid architecture ownership or dedicated SAST/DAST/SCA scanner integrations. Do not invent those details.
 
 ---
 
@@ -134,7 +134,7 @@ A practical design is separate state per environment and per logical infrastruct
 
 **Answer:**
 
-My V7 resume confirms build and deployment workflows using Git, Maven, Jenkins and GitLab, and lists AWS security services such as IAM, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not name dedicated SAST, DAST, SCA or container-scanning products as tools I integrated into a pipeline.
+My V8 resume confirms build and deployment workflows using Git, Maven, Jenkins and GitLab, and lists AWS security services such as IAM, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not name dedicated SAST, DAST, SCA or container-scanning products as tools I integrated into a pipeline.
 
 In a secure pipeline design, I would include:
 
@@ -239,7 +239,7 @@ Even after history rewriting, copies may remain outside the central repository. 
 
 **Answer:**
 
-My V7 resume does not describe a specific hybrid-cloud architecture or provide detailed on-premises-to-cloud project responsibilities, so I would not claim ownership of one.
+My V8 resume does not describe a specific hybrid-cloud architecture or provide detailed on-premises-to-cloud project responsibilities, so I would not claim ownership of one.
 
 At a design level, a hybrid architecture connects on-premises systems with cloud resources. For AWS, this could use Site-to-Site VPN or Direct Connect, private VPC subnets, controlled routing, DNS integration, identity federation and centralised logging. Security groups and firewalls should allow only required communication.
 
@@ -308,8 +308,8 @@ Yes, thank you. I would like to understand how the engineering team manages CI/C
 4. For Terraform, use remote state, locking and separate state boundaries for independently managed environments or stacks.
 5. For Kubernetes CrashLoopBackOff and node-memory alerts, use events, logs, resource metrics and recent changes before taking action.
 6. Do not invent a hybrid-cloud project or a named operational script. Use an actual example from your experience.
-7. V7 confirms a 40% MTTR reduction through monitoring and observability improvements. Do not misstate that as a deployment-time reduction.
+7. V8 confirms a 40% MTTR reduction through monitoring and observability improvements. Do not misstate that as a deployment-time reduction.
 
 ---
 
-**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. It does not provide pipeline counts, named scripts, a specific hybrid architecture or dedicated scanner integration details. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
+**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It does not provide pipeline counts, named scripts, a specific hybrid architecture or dedicated scanner integration details. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
