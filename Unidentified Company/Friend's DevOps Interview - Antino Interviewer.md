@@ -135,9 +135,11 @@ complete infrastructure against threats such as SQL injection and DDoS?
 
 **Suggested answer:**
 
-"I apply security at multiple layers. At the application layer, developers should use parameterized queries, input validation and safe error handling to reduce SQL injection risk. At the edge, I use a WAF with managed and custom rules, rate limiting and DDoS protection.
+"My resume confirms AWS security and access-management work with IAM, least privilege, MFA, KMS, GuardDuty, WAF, Security Hub and S3 access controls. It also lists Docker and Kubernetes deployment support.
 
-At the Kubernetes layer, I use RBAC, least-privilege service accounts, NetworkPolicies, restricted Pod security settings, non-root containers, image scanning, resource limits and secret management. At the cloud layer, I use private subnets where possible, restrictive security groups, IAM roles, encryption, logging and monitoring. I also patch images and nodes and maintain an incident-response process."
+At the application layer, developers should use parameterized queries, input validation and safe error handling to reduce SQL injection risk. At the edge, I have worked with AWS WAF as part of the cloud security controls.
+
+For Kubernetes, I would recommend RBAC, least-privilege service accounts, NetworkPolicies, non-root containers, image scanning, resource limits and secure secret handling. These are sound cluster-hardening controls, but I would distinguish this design knowledge from controls I have personally configured. For DDoS, I would consider AWS Shield and WAF protections, load balancing and capacity planning."
 
 **Separate the threats:**
 - SQL injection: primarily addressed in application code and database permissions; WAF rules provide an additional layer.
