@@ -283,14 +283,14 @@ metadata:  # Start the resource details.
   name: backend-service  # Set the resource name.
   namespace: app  # Choose the namespace.
 spec:  # Start the desired configuration.
-  type: ClusterIP  # Set the value required for this field.
-  selector:  # Set the value required for this field.
-    app: backend  # Set the value required for this field.
-  ports:  # Set the value required for this field.
-    - name: http  # Add this option to the list.
-      port: 80  # Set the value required for this field.
-      targetPort: 8080  # Set the value required for this field.
-      protocol: TCP  # Set the value required for this field.
+  type: ClusterIP  # Keep the Service internal to the cluster.
+  selector:  # Select the backend application Pods.
+    app: backend  # Send traffic only to Pods with this label.
+  ports:  # Define the Service ports.
+    - name: http  # Name the HTTP port.
+      port: 80  # Expose port 80 inside the cluster.
+      targetPort: 8080  # Forward traffic to the application port.
+      protocol: TCP  # Use TCP for the connection.
 ~~~
 
 The selector matches Pods labelled `app: backend`. Clients in the cluster can call `backend-service.app.svc.cluster.local` (or simply `backend-service` from the same namespace).
