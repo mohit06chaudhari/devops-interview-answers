@@ -405,9 +405,9 @@ For example:
 
 ~~~groovy
 def showStep(String name) { echo "Running: " + name } // Reuse this small helper.
-pipeline { // Start the pipeline.
+pipeline { // Start the banking service pipeline.
     agent any // Use an available agent.
-    stages { // Start the stages.
+    stages { // Define the build and test stages.
         stage('Build') { steps { script { showStep('Build') } } } // Run the build step.
         stage('Test') { steps { script { showStep('Test') } } } // Run the test step.
     } // End the stages.
