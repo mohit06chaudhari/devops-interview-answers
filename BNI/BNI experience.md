@@ -281,13 +281,13 @@ Example Dockerfile approach:
 
 Example Kubernetes security settings:
 
-    securityContext:
+    securityContext: # Set container security rules.
       runAsNonRoot: true # Reject root execution.
       runAsUser: 10001 # Use the non-root user ID.
       allowPrivilegeEscalation: false # Prevent gaining extra privileges.
       readOnlyRootFilesystem: true # Prevent writes to the container root filesystem.
-      capabilities:
-        drop:
+      capabilities: # Control Linux capabilities.
+        drop: # Remove the capabilities the app does not need.
           - ALL # Remove Linux capabilities not required by the application.
 
 I would validate the setting by checking the process user inside the running container and by testing that the workload starts correctly without root permissions.
