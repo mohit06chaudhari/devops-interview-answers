@@ -35,11 +35,11 @@ I’m a DevOps Engineer with 5+ years of experience in AWS infrastructure operat
 
 **Answer:**
 
-I would use AWS for the example because it is my strongest documented cloud platform. I would divide the application into three tiers:
+I would use AWS for the example because it is my strongest documented cloud platform. For a banking scenario, I would design a customer-facing application with account and payment services in three tiers:
 
-1. **Web / presentation tier:** Route 53 points users to an Application Load Balancer. The load balancer sends requests to web instances or containers in private subnets across at least two Availability Zones.
-2. **Application tier:** application services run on EC2 Auto Scaling or EKS across multiple Availability Zones. The application tier is not directly exposed to the internet and accepts traffic only from the web tier or approved load balancer.
-3. **Database tier:** the database is in private subnets, with Multi-AZ availability where supported. Only the application tier is allowed to connect to the database port.
+1. **Web / presentation tier:** Route 53 points customer web or mobile traffic to an Application Load Balancer. The load balancer sends requests to the application entry point across at least two Availability Zones.
+2. **Application tier:** account and payment services run on EC2 Auto Scaling or EKS across multiple Availability Zones. They stay private and accept traffic only from the approved entry point. Payment requests should use idempotency controls so a retry does not create a duplicate transaction.
+3. **Database tier:** account and transaction data is stored in private subnets, with Multi-AZ availability where supported. Only the required application service can connect to the database port.
 
 I would also consider:
 
@@ -49,7 +49,7 @@ I would also consider:
 - Secrets Manager and KMS protect credentials and sensitive data.
 - Auto Scaling and health checks support recovery and capacity.
 - CloudWatch, Prometheus and Grafana help monitor service health, latency, errors and resource usage.
-- Backups, restore testing, disaster recovery, deployment strategy and recovery objectives are planned before production.
+- Backups, restore testing, disaster recovery, deployment strategy and recovery objectives are planned before production. I would also validate transaction status and reconciliation after recovery.
 
 The exact design depends on traffic, RTO/RPO, data sensitivity, budget and application dependencies. This is how I would design it; I would not present it as a project I personally delivered unless it matches my actual assignment.
 
@@ -144,11 +144,11 @@ I would avoid **git reset** followed by force-push on a shared branch because it
 
 **Answer:**
 
-The three pillars are **metrics, logs and traces**.
+The three pillars are **metrics, logs and traces**. For a banking service, these help us follow a request from the customer API through account/payment services and their dependencies.
 
-- **Metrics:** numerical measurements over time, such as CPU usage, request rate, error rate and latency. Prometheus and CloudWatch can collect or provide metrics; Grafana can display dashboards.
+- **Metrics:** numerical measurements over time, such as CPU usage, request rate, error rate, payment success/failure counts and latency. Prometheus and CloudWatch can collect or provide metrics; Grafana can display dashboards.
 - **Logs:** timestamped event records that explain what happened inside an application or system. CloudWatch Logs, Splunk and Kibana are examples of tools used to search and analyse logs.
-- **Traces:** show how one request moves across multiple services. A trace helps identify which service or dependency is adding latency or failing. OpenTelemetry can instrument and export traces, and Jaeger or Grafana Tempo can store and display them.
+- **Traces:** show how one request moves across services. A correlation ID helps follow a payment request through the account/payment workflow. Do not put account numbers, credentials or other sensitive customer data into trace attributes. OpenTelemetry can instrument traces, while Jaeger or Grafana Tempo can display them.
 
 My resume lists Prometheus, Grafana, CloudWatch, Nagios, Splunk and Kibana. It does not list a distributed tracing product, so I would explain tracing as a concept unless I have separate hands-on experience.
 
@@ -158,11 +158,11 @@ My resume lists Prometheus, Grafana, CloudWatch, Nagios, Splunk and Kibana. It d
 
 **First 0–2 minutes:** acknowledge the alert, confirm the incident and severity, and open or join the incident bridge. Identify who is coordinating the response.
 
-**Minutes 2–5:** check what is affected: all users or a subset, one service or multiple services, and whether the issue is in the application, infrastructure, database or network. Check dashboards, alerts, logs and recent changes.
+**Minutes 2–5:** check what is affected: customer login, account enquiry, payment initiation or transaction status. Identify whether the issue is in the application, infrastructure, database, network or a downstream banking dependency. Check dashboards, alerts, logs and recent changes.
 
-**Minutes 5–10:** identify the safest mitigation. If the outage started after a deployment and rollback is safe, stop the rollout and restore the last known-good version. Otherwise, follow the runbook and involve the service owner or relevant team. Avoid random changes.
+**Minutes 5–10:** identify the safest mitigation. If the outage started after a deployment and rollback is safe, stop the rollout and restore the last known-good version. Do not trigger blind payment retries; first establish whether in-flight transactions completed or are still pending. Follow the runbook and involve the service owner.
 
-**Minutes 10–15:** validate recovery using health checks and user-facing tests, keep stakeholders updated with impact and next steps, and record the timeline and actions.
+**Minutes 10–15:** validate recovery using health checks and a controlled test transaction. Check transaction status through the approved application process, keep stakeholders updated with impact and next steps, and record the timeline and actions.
 
 After service is stable, I would continue root-cause analysis, document the incident and track preventive actions. My priority in the first 15 minutes is to restore service safely and communicate clearly, not to rush into a permanent fix without evidence.
 
@@ -314,7 +314,7 @@ I would design protection in layers. Using AWS as the example:
 
 - **Layer 3 – Network:** use AWS Shield protections for supported public endpoints and work with the cloud provider's network-level DDoS protection. Keep origin resources private where possible.
 - **Layer 4 – Transport:** use supported load-balancing and network protections, restrict exposed ports, use security groups and network ACLs carefully, and avoid exposing backend instances directly.
-- **Layer 7 – Application:** put AWS WAF in front of the API or load balancer and use managed protections, rate-based rules, IP reputation controls and request filtering. For APIs behind API Gateway, apply throttling and usage controls as appropriate.
+- **Layer 7 – Application:** put AWS WAF in front of the public banking API and use managed protections, rate-based rules and request filtering. Apply careful throttling to payment endpoints so abusive traffic is limited without blocking normal customer transactions. For APIs behind API Gateway, apply usage controls as appropriate.
 - **Edge and origin protection:** use CloudFront where appropriate, cache eligible content and ensure clients cannot bypass the protected edge to reach the origin directly.
 - **Resilience and response:** monitor request rates, error rates and latency, set alerts, prepare incident runbooks and test capacity and provider support procedures.
 
