@@ -277,12 +277,12 @@ For a banking example, the customer API should call the payment Service name rat
 **Example:**
 
 ~~~yaml
-apiVersion: v1  # Choose the Kubernetes API version.
-kind: Service  # Choose the resource type.
-metadata:  # Start the resource details.
+apiVersion: v1  # Use the core Kubernetes API.
+kind: Service  # Create a stable network endpoint for the Pods.
+metadata:  # Set the Service name and namespace.
   name: payment-service  # Name the Service for the payment API.
   namespace: banking  # Keep it in the banking namespace.
-spec:  # Start the desired configuration.
+spec:  # Define how the Service sends traffic to Pods.
   type: ClusterIP  # Keep the Service internal to the cluster.
   selector:  # Select the backend application Pods.
     app: payment-api  # Send traffic only to payment API Pods.
