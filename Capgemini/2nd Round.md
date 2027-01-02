@@ -187,11 +187,11 @@ Example:
 
 ```hcl
 resource "aws_instance" "app" {  # Declare the AWS resource.
-  ami           = var.ami_id  # Set this Terraform value.
-  instance_type = "t3.micro"  # Set this Terraform value.
+  ami           = var.ami_id  # Use the approved AMI ID.
+  instance_type = "t3.micro"  # Choose the EC2 instance size.
 
-  provisioner "local-exec" {  # Set this Terraform value.
-    command = "echo ${self.private_ip} >> inventory.txt"  # Set this Terraform value.
+  provisioner "local-exec" {  # Run a command on the Terraform machine.
+    command = "echo ${self.private_ip} >> inventory.txt"  # Save the new private IP in a local file.
   }  # End this Terraform block.
 }  # End this Terraform block.
 ```
@@ -241,11 +241,11 @@ Example:
 
 ```hcl
 resource "aws_secretsmanager_secret_version" "application" {  # Declare the AWS resource.
-  secret_id     = aws_secretsmanager_secret.application.id  # Set this Terraform value.
-  secret_string = var.application_password  # Set this Terraform value.
+  secret_id     = aws_secretsmanager_secret.application.id  # Point to the Secrets Manager secret.
+  secret_string = var.application_password  # Set the secret value from a protected input.
 
   lifecycle {  # Set resource lifecycle behaviour.
-    ignore_changes = [secret_string]  # Set this Terraform value.
+    ignore_changes = [secret_string]  # Do not overwrite values rotated outside Terraform.
   }  # End this Terraform block.
 }  # End this Terraform block.
 ```
@@ -266,7 +266,7 @@ For the AWS Secrets Manager secret version, the attribute is `secret_string`.
 
 ```hcl
 lifecycle {  # Set resource lifecycle behaviour.
-  ignore_changes = [secret_string]  # Set this Terraform value.
+  ignore_changes = [secret_string]  # Do not overwrite values rotated outside Terraform.
 }  # End this Terraform block.
 ```
 
@@ -379,12 +379,12 @@ The common reasons are:
 I would investigate it using:
 
 ```bash
-kubectl get pods -n <namespace>  # Run a Kubernetes command.
-kubectl describe pod <pod-name> -n <namespace>  # Run a Kubernetes command.
-kubectl logs <pod-name> -n <namespace>  # Run a Kubernetes command.
-kubectl logs <pod-name> -n <namespace> --previous  # Run a Kubernetes command.
-kubectl get events -n <namespace> --sort-by=.lastTimestamp  # Set a value used by the script.
-kubectl top pod <pod-name> -n <namespace>  # Run a Kubernetes command.
+kubectl get pods -n <namespace>  # List Pods in the namespace.
+kubectl describe pod <pod-name> -n <namespace>  # Show Pod details and events.
+kubectl logs <pod-name> -n <namespace>  # Show the current container logs.
+kubectl logs <pod-name> -n <namespace> --previous  # Show logs from the previous container.
+kubectl get events -n <namespace> --sort-by=.lastTimestamp  # List the newest namespace events first.
+kubectl top pod <pod-name> -n <namespace>  # Show the Pod CPU and memory usage.
 ```
 
 I would check the last termination reason, previous logs, events, probes and resource limits before changing anything.
@@ -585,10 +585,10 @@ For a customer-facing application, I would also make sure business-critical vali
 Useful commands:
 
 ```bash
-kubectl rollout status deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
-kubectl get pods -n <namespace>  # Run a Kubernetes command.
-kubectl get events -n <namespace> --sort-by=.lastTimestamp  # Set a value used by the script.
-kubectl logs deployment/<deployment-name> -n <namespace> --since=10m  # Set a value used by the script.
+kubectl rollout status deployment/<deployment-name> -n <namespace>  # Wait for the Deployment rollout to finish.
+kubectl get pods -n <namespace>  # List Pods in the namespace.
+kubectl get events -n <namespace> --sort-by=.lastTimestamp  # List the newest namespace events first.
+kubectl logs deployment/<deployment-name> -n <namespace> --since=10m  # Show logs from the last 10 minutes.
 ```
 
 # 28. Can you write code for the frontend/backend configuration?
@@ -602,84 +602,73 @@ The frontend can use the backend Service DNS name. If the requirement is to dela
 ### Backend Deployment and Service
 
 ```yaml
-# Backend Deployment.
+# Create two backend Pods.
 apiVersion: apps/v1 # Use the Deployment API.
 kind: Deployment # Create a Deployment.
 metadata: # Set Deployment details.
   name: backend # Name the Deployment.
-  namespace: backend # Use the backend namespace.
-spec: # Set desired state.
-  replicas: 2 # Run two Pods.
-  selector: # Select backend Pods.
-    matchLabels: # Match by label.
-      app: backend # Match app=backend.
-  template: # Define the Pod template.
-    metadata: # Set Pod details.
-      labels: # Add Pod labels.
-        app: backend # Match the selector.
-    spec: # Set container details.
+spec: # Set the desired state.
+  replicas: 2 # Run two copies of the app.
+  selector: # Select the Pods for this Deployment.
+    matchLabels: # Match Pods by label.
+      app: backend # Use the backend label.
+  template: # Define each Pod.
+    metadata: # Set Pod labels.
+      labels: # Add the label.
+        app: backend # Match the selector above.
+    spec: # Define the container.
       containers: # List containers.
         - name: backend # Name the container.
           image: <backend-image> # Use the backend image.
           ports: # List container ports.
             - containerPort: 8080 # App listens on port 8080.
-          readinessProbe: # Check when the Pod is ready.
-            httpGet: # Send an HTTP health check.
-              path: /health # Use the health endpoint.
-              port: 8080 # Check the app port.
---- # Start the Service resource.
-# Internal Service for backend Pods.
+---
+# Give the backend Pods one stable Service name.
 apiVersion: v1 # Use the core Kubernetes API.
 kind: Service # Create a Service.
 metadata: # Set Service details.
   name: backend-service # Name the Service.
-  namespace: backend # Use the backend namespace.
 spec: # Set Service behaviour.
-  selector: # Select backend Pods.
-    app: backend # Match the backend label.
+  selector: # Find Pods with this label.
+    app: backend # Send traffic to backend Pods.
   ports: # Set the Service port.
     - port: 80 # Other Pods connect to port 80.
-      targetPort: 8080 # Forward to the app port.
+      targetPort: 8080 # Forward traffic to port 8080.
 ```
 
 ### Frontend Deployment and Service
 
 ```yaml
-# Frontend waits for the backend health endpoint.
+# Create two frontend Pods.
 apiVersion: apps/v1 # Use the Deployment API.
 kind: Deployment # Create a Deployment.
 metadata: # Set Deployment details.
   name: frontend # Name the Deployment.
-  namespace: frontend # Use the frontend namespace.
-spec: # Set desired state.
-  replicas: 2 # Run two Pods.
-  selector: # Select frontend Pods.
-    matchLabels: # Match by label.
-      app: frontend # Use app=frontend.
-  template: # Define the Pod template.
-    metadata: # Set Pod details.
-      labels: # Add Pod labels.
-        app: frontend # Match the selector.
-    spec: # Set container details.
-      initContainers: # Run before the frontend starts.
-        - name: wait-backend # Name the init container.
-          image: busybox:1.36 # Use a small utility image.
-          command: ["sh", "-c", "until wget -qO- http://backend-service.backend.svc.cluster.local/health; do sleep 2; done"] # Wait for backend health.
-      containers: # Start the frontend.
+spec: # Set the desired state.
+  replicas: 2 # Run two copies of the app.
+  selector: # Select the frontend Pods.
+    matchLabels: # Match Pods by label.
+      app: frontend # Use the frontend label.
+  template: # Define each Pod.
+    metadata: # Set Pod labels.
+      labels: # Add the label.
+        app: frontend # Match the selector above.
+    spec: # Define the container.
+      containers: # List containers.
         - name: frontend # Name the container.
           image: <frontend-image> # Use the frontend image.
+          ports: # List container ports.
+            - containerPort: 80 # Frontend listens on port 80.
 ```
 
 ### Explanation
 
-* The backend Deployment creates backend Pods in the `backend` namespace.
-* The backend readiness probe checks whether the application can serve requests.
-* The backend Service provides a stable DNS name.
-* The frontend init container waits until the backend readiness endpoint responds successfully.
-* After the init container completes, the frontend container starts.
-* The frontend can use the backend Service DNS name for in-cluster communication.
+* The backend Deployment creates two backend Pods.
+* The backend Service gives those Pods one stable DNS name.
+* Other Pods in the cluster can call `http://backend-service`.
+* The frontend Deployment is separate and can be scaled independently.
 
-This example assumes the frontend container has server-side code or a proxy that reads `BACKEND_URL`. A browser running outside the cluster cannot resolve Kubernetes internal DNS names. For a single-page application called directly by a user's browser, I would expose the backend through an Ingress or API gateway and configure the browser to call that external API route.
+The application should handle a backend that is temporarily unavailable by retrying the request. Kubernetes Service DNS is available without adding a custom init container. A browser outside the cluster cannot resolve internal Service DNS, so a browser-facing app needs an Ingress or API gateway URL.
 
 # 29. You are deploying an application to Kubernetes using a CI/CD pipeline. You build an image, store it in ECR and have a Kubernetes Deployment manifest. How will you update the manifest so it uses the latest image stored in ECR?
 
@@ -731,15 +720,9 @@ For example, in a Jenkins pipeline or another CI/CD tool, I can perform the foll
 ### Step 1: Generate the commit ID and image URI
 
 ```bash
-IMAGE_TAG=$(git rev-parse --short=12 HEAD)  # Set a value used by the script.
-
-AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)  # Set a value used by the script.
-
-ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"  # Set a value used by the script.
-
-IMAGE_URI="${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"  # Set a value used by the script.
-
-echo "${IMAGE_URI}"  # Print a message.
+IMAGE_TAG=$(git rev-parse --short HEAD)  # Use the Git commit as the image tag.
+IMAGE_URI="<account-id>.dkr.ecr.<region>.amazonaws.com/sample-app:$IMAGE_TAG"  # Set the full ECR image name.
+echo "$IMAGE_URI"  # Print the image name for the next steps.
 ```
 
 ### Step 2: Build and push the image to ECR
@@ -771,15 +754,15 @@ If the project uses a GitOps approach with Argo CD, I would commit and push the 
 If the project uses a direct deployment pipeline, the approved deployment stage can apply the updated manifest:
 
 ```bash
-kubectl apply -f k8s/backend-deployment.yaml  # Run a Kubernetes command.
+kubectl apply -f k8s/backend-deployment.yaml  # Apply the backend Kubernetes file.
 ```
 
 Then I verify the rollout:
 
 ```bash
-kubectl rollout status deployment/backend -n backend  # Run a Kubernetes command.
-kubectl get pods -n backend  # Run a Kubernetes command.
-kubectl describe deployment backend -n backend  # Run a Kubernetes command.
+kubectl rollout status deployment/backend -n backend  # Wait for the backend rollout to finish.
+kubectl get pods -n backend  # Check the backend Pods.
+kubectl describe deployment backend -n backend  # Check the backend Deployment and events.
 ```
 
 ### Interview explanation
