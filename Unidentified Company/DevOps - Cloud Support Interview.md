@@ -490,7 +490,7 @@ I understand its purpose, but Rancher is not listed as a hands-on tool in my res
 
 **Suggested answer:**
 
-"Yes. I have worked in 24/7 operations with rotational shifts. I understand that production and cloud support can require shift handovers, incident response and coverage across different time zones, and I am comfortable with rotational shifts."
+"I understand that production and cloud support roles may require rotational shifts, handovers and incident coverage across time zones. I am open to discussing the shift pattern and expectations for this role. I would confirm any previous shift experience separately rather than add a detail that is not in my current resume."
 
 ## 29. Which monitoring tools have you used?
 
