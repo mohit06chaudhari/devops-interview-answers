@@ -263,7 +263,7 @@ jobs: # Start workflow jobs.
 
 "A Kubernetes Service provides a stable network endpoint for a group of Pods. Pods are temporary and their IP addresses can change when they are recreated. A Service selects the matching Pods using labels and forwards traffic to the healthy endpoints.
 
-For example, a frontend application should not connect to a backend Pod IP directly. It should call the backend Service name. Kubernetes maintains the service discovery and sends the connection to an available matching Pod."
+For a banking example, the customer API should call the payment Service name rather than a Pod IP directly. Kubernetes keeps the Service endpoint stable and sends requests to an available payment Pod."
 
 **Common Service types:**
 
@@ -280,12 +280,12 @@ For example, a frontend application should not connect to a backend Pod IP direc
 apiVersion: v1  # Choose the Kubernetes API version.
 kind: Service  # Choose the resource type.
 metadata:  # Start the resource details.
-  name: backend-service  # Set the resource name.
-  namespace: app  # Choose the namespace.
+  name: payment-service  # Name the Service for the payment API.
+  namespace: banking  # Keep it in the banking namespace.
 spec:  # Start the desired configuration.
   type: ClusterIP  # Keep the Service internal to the cluster.
   selector:  # Select the backend application Pods.
-    app: backend  # Send traffic only to Pods with this label.
+    app: payment-api  # Send traffic only to payment API Pods.
   ports:  # Define the Service ports.
     - name: http  # Name the HTTP port.
       port: 80  # Expose port 80 inside the cluster.
@@ -293,7 +293,7 @@ spec:  # Start the desired configuration.
       protocol: TCP  # Use TCP for the connection.
 ~~~
 
-The selector matches Pods labelled `app: backend`. Clients in the cluster can call `backend-service.app.svc.cluster.local` (or simply `backend-service` from the same namespace).
+The selector matches Pods labelled `app: payment-api`. Clients in the cluster can call `payment-service.banking.svc.cluster.local` (or simply `payment-service` from the banking namespace).
 
 ## 9. What is meant by a Kubernetes Service?
 
@@ -301,7 +301,7 @@ The selector matches Pods labelled `app: backend`. Clients in the cluster can ca
 
 "A Kubernetes Service is an abstraction that groups a set of Pods and gives them a stable virtual IP address and DNS name. It decouples application clients from individual Pod IP addresses.
 
-For example, even if a backend Pod is deleted and a new Pod is created with a different IP, the frontend continues connecting to the same Service name. The Service routes traffic to the Pods selected by its labels."
+For example, even if a payment Pod is deleted and a new Pod is created with a different IP, the account or customer API continues connecting to the same payment Service name. The Service routes traffic to the Pods selected by its labels."
 
 **If the interviewer asks how it works:**
 1. A Service defines a label selector and port mapping.
