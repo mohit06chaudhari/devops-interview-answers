@@ -68,7 +68,7 @@ For example, a developer raises a pull request. The pipeline checks the code and
 
 I avoid storing passwords, access keys or tokens directly in source code or pipeline files. I use a secret manager such as AWS Secrets Manager, restrict access through IAM roles, and give each pipeline only the permissions it needs. Secrets should be masked in logs, rotated, and never printed during a build.
 
-For AWS workloads, I prefer temporary role-based credentials over long-lived access keys. My resume lists AWS Secrets Manager, IAM, KMS and least-privilege practices; I would explain the exact implementation only for an environment I have personally worked on.
+For AWS workloads, I prefer temporary role-based credentials over long-lived access keys. V8 also documents support for passwordless authentication using managed identities. My resume lists AWS Secrets Manager, IAM, KMS and least-privilege practices; I would explain the exact implementation only for an environment I have personally worked on.
 
 ### 7. What is immutable infrastructure?
 
