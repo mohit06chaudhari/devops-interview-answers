@@ -161,21 +161,21 @@ For example, the package commands depend on the RHEL release and approved reposi
 
 ```bash
 # RHEL 8/9 (use the approved repository and patching policy)
-sudo dnf check-update  # Run this step.
-sudo dnf update --security  # Run this step.
+sudo dnf check-update  # Check for available RHEL package updates.
+sudo dnf update --security  # Install available RHEL security patches.
 
 # SUSE
-sudo zypper refresh  # Run this step.
-sudo zypper patch  # Run this step.
+sudo zypper refresh  # Refresh the SUSE package repository list.
+sudo zypper patch  # Install approved SUSE patches.
 ```
 
 After patching, I would validate the installed and running kernel, failed services, filesystems and application health:
 
 ```bash
-uname -r  # Run this step.
-rpm -q kernel  # Run this step.
-systemctl --failed  # Check or manage a Linux service.
-df -h  # Check filesystem space.
+uname -r  # Show the kernel that is currently running.
+rpm -q kernel  # Show installed RHEL kernel packages.
+systemctl --failed  # List services that failed to start.
+df -h  # Show filesystem usage and free space.
 ```
 
 I would update the patch-compliance tracker with completed, failed, pending and exception servers, along with an owner and target date. My own contribution should be described accurately as the servers and activities I handled within the wider team; I would not claim that I personally owned all 8,000 servers end to end.
@@ -273,10 +273,10 @@ At the GRUB menu, I would select the previous known-good kernel. I would not imm
 After the server boots, I would confirm the running kernel and installed kernels:
 
 ```bash
-uname -r  # Run this step.
-rpm -qa 'kernel*' | sort  # Run this step.
-sudo grubby --info=ALL  # Set a value used by the script.
-sudo grubby --default-kernel  # Run this step.
+uname -r  # Show the kernel that is currently running.
+rpm -qa 'kernel*' | sort  # List installed kernel packages.
+sudo grubby --info=ALL  # Show available kernel boot entries.
+sudo grubby --default-kernel  # Show the default kernel for the next boot.
 ```
 
 ### Step 2: Check the failed boot
@@ -284,11 +284,11 @@ sudo grubby --default-kernel  # Run this step.
 I would check whether journald retained logs from the failed boot, then review the previous boot and current recovery environment:
 
 ```bash
-sudo journalctl --list-boots  # Run this step.
-sudo journalctl -b -1 -p err  # Run this step.
-sudo journalctl -b -1  # Run this step.
-sudo dmesg -T | tail -100  # Run this step.
-systemctl --failed  # Check or manage a Linux service.
+sudo journalctl --list-boots  # List the recorded system boots.
+sudo journalctl -b -1 -p err  # Show errors from the previous boot.
+sudo journalctl -b -1  # Show logs from the previous boot.
+sudo dmesg -T | tail -100  # Show the latest 100 kernel messages.
+systemctl --failed  # List services that failed to start.
 ```
 
 The `journalctl -b -1` commands are useful when persistent journaling captured the failed boot. If those logs are unavailable, I would use the VM or hardware console and RHEL rescue environment to inspect the boot failure. I would look for storage-driver or initramfs issues, missing modules, filesystem errors, boot-space problems and service failures.
@@ -298,15 +298,15 @@ The `journalctl -b -1` commands are useful when persistent journaling captured t
 I would verify `/boot` space and inspect the initramfs for the affected kernel:
 
 ```bash
-df -h /boot  # Check filesystem space.
+df -h /boot  # Check free space in the boot partition.
 ls -lh /boot  # List files and permissions.
-sudo lsinitrd /boot/initramfs-<kernel-version>.img  # Run this step.
+sudo lsinitrd /boot/initramfs-<kernel-version>.img  # Inspect the initramfs for this kernel.
 ```
 
 If the initramfs is missing or corrupted, I would rebuild it from the working kernel or rescue environment:
 
 ```bash
-sudo dracut -f --kver <kernel-version>  # Run this step.
+sudo dracut -f --kver <kernel-version>  # Rebuild the initramfs for this kernel.
 ```
 
 If the GRUB configuration itself is damaged, I would regenerate it using the correct command and path for that RHEL release and boot mode.
@@ -324,16 +324,16 @@ Before a kernel update, I would check the server's health, boot configuration, s
 **1. Confirm current OS and kernel**
 
 ```bash
-cat /etc/redhat-release  # Run this step.
-uname -r  # Run this step.
-rpm -qa 'kernel*' | sort  # Run this step.
-sudo grubby --default-kernel  # Run this step.
+cat /etc/redhat-release  # Show the installed RHEL version.
+uname -r  # Show the kernel that is currently running.
+rpm -qa 'kernel*' | sort  # List installed kernel packages.
+sudo grubby --default-kernel  # Show the default kernel for the next boot.
 ```
 
 **2. Check disk and `/boot` space**
 
 ```bash
-df -h  # Check filesystem space.
+df -h  # Show filesystem usage and free space.
 lsblk  # List disks and partitions.
 ```
 
@@ -342,8 +342,8 @@ I would make sure `/boot` has enough free space and that old kernels are managed
 **3. Check system health and dependencies**
 
 ```bash
-systemctl --failed  # Check or manage a Linux service.
-journalctl -p err -b  # Read service or system logs.
+systemctl --failed  # List services that failed to start.
+journalctl -p err -b  # Show errors from the current boot.
 ```
 
 I would also check critical mounts, multipath or storage connectivity, third-party kernel modules, backup agents, security agents and application dependencies.
@@ -604,9 +604,9 @@ I would verify that the EC2 Security Group allows traffic from the ALB Security 
 On the instance, I would check:
 
 ```bash
-systemctl status <application-service>  # Check or manage a Linux service.
-ss -lntp  # Run this step.
-df -h  # Check filesystem space.
+systemctl status <application-service>  # Check whether the application service is running.
+ss -lntp  # Show the TCP ports that are listening.
+df -h  # Show filesystem usage and free space.
 free -m  # Check memory usage.
 top  # View running processes and resource usage.
 ```
@@ -752,13 +752,13 @@ The modules contain the reusable resource logic. Each environment has its own ro
 For AWS, I would store state remotely in S3, use a separate state key for each environment, enable bucket versioning and S3 lock-file state locking with `use_lockfile = true`, and restrict access through IAM roles. A backend configuration would look like this:
 
 ```hcl
-terraform {  # Set this Terraform value.
-  backend "s3" {  # Set this Terraform value.
+terraform {  # Start the Terraform backend settings.
+  backend "s3" {  # Store remote state in an S3 bucket.
     bucket       = "<state-bucket>"  # Set the bucket name.
-    key          = "<environment>/<application>/terraform.tfstate"  # Set this Terraform value.
-    region       = "<aws-region>"  # Set this Terraform value.
-    encrypt      = true  # Set this Terraform value.
-    use_lockfile = true  # Set this Terraform value.
+    key          = "<environment>/<application>/terraform.tfstate"  # Keep a separate state path for each environment.
+    region       = "<aws-region>"  # Set the AWS region for the state bucket.
+    encrypt      = true  # Encrypt the state file at rest.
+    use_lockfile = true  # Lock the state during Terraform changes.
   }  # End this Terraform block.
 }  # End this Terraform block.
 ```
@@ -784,9 +784,9 @@ Environment-specific values are passed through variables or `.tfvars` files. I k
 For example:
 
 ```bash
-terraform init -backend-config=backend-prod.hcl  # Set a value used by the script.
-terraform workspace show  # Run a Terraform command.
-terraform plan -var-file=prod.tfvars  # Set a value used by the script.
+terraform init -backend-config=backend-prod.hcl  # Connect Terraform to the production backend.
+terraform workspace show  # Show the active Terraform workspace.
+terraform plan -var-file=prod.tfvars  # Preview changes using production values.
 ```
 
 Before applying, I review the plan and confirm that the backend, AWS account and variable file all point to the intended environment. I would describe only the modules I have personally built or maintained as hands-on experience; the list above is the standard reusable design.
@@ -802,12 +802,11 @@ Yes. My resume confirms that I have used Bash and Python for system-administrati
 Instead of logging in to each server and running the same commands manually, a script can read a server list and collect hostname, uptime, memory, filesystem and failed-service information:
 
 ```bash
-#!/bin/bash  # Run this file with Bash.
+#!/bin/bash  # Run this script with Bash.
 
-while read -r host; do  # Read one server name at a time.
-  echo "Checking $host"  # Show which server is being checked.
-  ssh -o ConnectTimeout=5 "$host" "hostname; uptime; free -h; df -h"  # Run simple health checks on that server.
-done < servers.txt  # Read server names from this file.
+while read -r host; do  # Read one server name from the file.
+  ssh "$host" "uptime; df -h"  # Check load and disk space on that server.
+done < servers.txt  # Read server names from servers.txt.
 ```
 
 **Illustrative example 2: Filtering application errors using Python**
@@ -848,13 +847,13 @@ I would confirm recovery by checking that the Pods remain Ready, restart counts 
 I would list Pods in the application namespace and check their status, restart count and node:
 
 ```bash
-kubectl get pods -n <namespace> -o wide  # Run a Kubernetes command.
+kubectl get pods -n <namespace> -o wide  # List Pods and the nodes running them.
 ```
 
 To quickly filter for the failing state:
 
 ```bash
-kubectl get pods -n <namespace> | grep -E 'CrashLoopBackOff|Error|Pending'  # Run a Kubernetes command.
+kubectl get pods -n <namespace> | grep -E 'CrashLoopBackOff|Error|Pending'  # Show Pods that are not running normally.
 ```
 
 I would then note the exact Pod name and container name before checking logs and events.
@@ -866,13 +865,13 @@ I would then note the exact Pod name and container name before checking logs and
 For the current container logs:
 
 ```bash
-kubectl logs <pod-name> -n <namespace> -c <container-name> --tail=200  # Set a value used by the script.
+kubectl logs <pod-name> -n <namespace> -c <container-name> --tail=200  # Show the latest 200 container log lines.
 ```
 
 For the previous container instance, which is useful when the container has restarted:
 
 ```bash
-kubectl logs <pod-name> -n <namespace> -c <container-name> --previous --tail=200  # Set a value used by the script.
+kubectl logs <pod-name> -n <namespace> -c <container-name> --previous --tail=200  # Show logs from the previous crashed container.
 ```
 
 If the Pod has multiple containers, I specify the container name using `-c`. I look for application startup errors, missing configuration, authentication failures, connection errors, port binding issues and stack traces.
@@ -884,24 +883,20 @@ If the Pod has multiple containers, I specify the container name using `-c`. I l
 I would run the commands in this order. I would replace the namespace, Deployment and Pod placeholders with the actual values.
 
 ```bash
-# Check the Deployment and rollout.
-kubectl get deployment -n <namespace> # List Deployments.
-kubectl rollout status deployment/<deployment-name> -n <namespace> # Check rollout progress.
-
 # Find Pods and restart counts.
-kubectl get pods -n <namespace> # List Pods and restart counts.
+kubectl get pods -n <namespace> # List Pods in the namespace.
 
-# Inspect one Pod and its events.
+# Check why one Pod is failing.
 kubectl describe pod <pod-name> -n <namespace> # Show Pod details and events.
 
-# Read the current container logs.
-kubectl logs <pod-name> -n <namespace> --tail=100 # Show the latest logs.
+# Read the latest application logs.
+kubectl logs <pod-name> -n <namespace> --tail=100 # Show recent logs.
 
-# Read the previous crashed container logs.
-kubectl logs <pod-name> -n <namespace> --previous # Show logs from the previous container.
+# Read logs from the last crashed container.
+kubectl logs <pod-name> -n <namespace> --previous # Show previous container logs.
 
 # Check recent namespace events.
-kubectl get events -n <namespace> # List recent events.
+kubectl get events -n <namespace> # Show recent cluster events.
 ```
 
 In the `describe` output and events, I would look for `OOMKilled`, `BackOff`, failed liveness or readiness probes, image pull errors, missing Secrets or ConfigMaps, volume mount problems and scheduling failures.
@@ -911,8 +906,8 @@ Then I would correlate the event time with the application logs. For example, if
 I would fix the root cause, monitor the new Pods and confirm the rollout and application smoke test are successful. If the new release is clearly responsible and service recovery is urgent, I would use the approved rollback procedure:
 
 ```bash
-kubectl rollout undo deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
-kubectl rollout status deployment/<deployment-name> -n <namespace>  # Run a Kubernetes command.
+kubectl rollout undo deployment/<deployment-name> -n <namespace>  # Roll the Deployment back to its previous revision.
+kubectl rollout status deployment/<deployment-name> -n <namespace>  # Wait until the rollback finishes.
 ```
 
 ---
