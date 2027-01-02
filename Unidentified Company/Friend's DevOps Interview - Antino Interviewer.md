@@ -1,5 +1,13 @@
 # Interview Questions : Friend's DevOps Interview (Interviewer from Antino)
 
+## Banking-domain context for interview answers
+
+Frame practical examples around a banking environment: customer and account services, payment or transfer APIs, transaction processing, reconciliation, and dependencies on core-banking or other downstream services. When a scenario involves a payment or transfer, mention transaction integrity, idempotency, safe retries and avoiding duplicate processing.
+
+For security and operations, consider protection of customer, account and transaction data; least-privilege access; managed secrets and encryption; network segmentation; audit trails; approved change windows; tested rollback; high availability and recovery; and monitoring of latency, errors, transaction outcomes, queue delays and database connections.
+
+Use the AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab, Docker, Kubernetes, Helm, Python/Bash and monitoring experience only to the depth supported by V8. The banking-domain context is supplied by the candidate for interview preparation. V8 does not name a bank client, exact application architecture, transaction volumes or compliance scope. Treat unconfirmed implementation details as design examples, not personal achievements.
+
 This guide preserves the questions from a friend's interview. It is not labelled as an interview the candidate personally attended. Candidate-specific answers below use the available cloud-support resume and clearly separate verified experience from the healthcare/API platform scenario in the questions.
 
 ## Questions
@@ -276,35 +284,28 @@ For example, I can route /api to the API Service and /web to the frontend Servic
 **Example Ingress:**
 
 ~~~yaml
-# ALB Ingress with path-based routing.
+# Route banking API paths through an AWS Application Load Balancer.
 apiVersion: networking.k8s.io/v1 # Use the Ingress API.
 kind: Ingress # Create an Ingress.
 metadata: # Set Ingress details.
-  name: app-ingress # Name the Ingress.
-  namespace: app # Use the app namespace.
-  annotations: # Set AWS load balancer options.
+  name: banking-ingress # Name the Ingress.
+  namespace: banking # Keep the route in the banking namespace.
+  annotations: # Configure the AWS load balancer.
     alb.ingress.kubernetes.io/scheme: internet-facing # Create a public ALB.
-    alb.ingress.kubernetes.io/target-type: ip # Route to Pod IPs.
-spec: # Set routing rules.
-  ingressClassName: alb # Use the ALB controller.
-  rules: # Start host rules.
-    - host: example.com # Match this domain.
+    alb.ingress.kubernetes.io/target-type: ip # Send traffic to Pod IPs.
+spec: # Define the routing rules.
+  ingressClassName: alb # Use the AWS Load Balancer Controller.
+  rules: # Start the host rules.
+    - host: api.bank.example # Match the banking API host.
       http: # Use HTTP routing.
-        paths: # Start path rules.
-          - path: /api # Match the API path.
-            pathType: Prefix # Include child paths.
-            backend: # Choose the backend.
-              service: # Point to a Service.
-                name: api-service # Use API Service.
-                port: # Set Service port.
-                  number: 80 # Use port 80.
-          - path: /web # Match the web path.
-            pathType: Prefix # Include child paths.
-            backend: # Choose the backend.
-              service: # Point to a Service.
-                name: web-service # Use web Service.
-                port: # Set Service port.
-                  number: 80 # Use port 80.
+        paths: # Define API paths.
+          - path: /payments # Route payment requests.
+            pathType: Prefix # Match this path and child paths.
+            backend: # Define the backend.
+              service: # Select a Kubernetes Service.
+                name: payment-service # Send traffic to payment Pods.
+                port: # Set the Service port.
+                  number: 80 # Connect to Service port 80.
 ~~~
 
 In a current cluster, I would follow the installed controller's recommended IngressClass configuration and annotation format, and add TLS and health-check settings required by the application.
@@ -355,18 +356,18 @@ On EKS, for example, a StorageClass can use the EBS CSI driver to dynamically pr
 **Simple dynamic PVC example:**
 
 ~~~yaml
-apiVersion: v1  # Choose the Kubernetes API version.
-kind: PersistentVolumeClaim  # Choose the resource type.
-metadata:  # Start the resource details.
-  name: postgres-data  # Set the resource name.
-  namespace: database  # Choose the namespace.
-spec:  # Start the desired configuration.
-  accessModes:  # This line sets the required value.
-    - ReadWriteOnce  # Add an item to the list.
-  storageClassName: gp3  # This line sets the required value.
-  resources:  # This line sets the required value.
-    requests:  # This line sets the required value.
-      storage: 20Gi  # This line sets the required value.
+apiVersion: v1 # Use the core Kubernetes API.
+kind: PersistentVolumeClaim # Request persistent storage.
+metadata: # Set the claim details.
+  name: database-data # Name the storage claim.
+  namespace: database # Keep it in the database namespace.
+spec: # Define the storage request.
+  accessModes: # Choose the access mode.
+    - ReadWriteOnce # Mount read/write from one node.
+  storageClassName: gp3 # Use the AWS EBS gp3 StorageClass.
+  resources: # Define the requested capacity.
+    requests: # Set the minimum storage size.
+      storage: 20Gi # Request 20 GiB of storage.
 ~~~
 
 The StorageClass must exist and its CSI driver must be installed. EBS volumes are normally zonal, so the Pod and volume topology must be compatible.
@@ -621,3 +622,11 @@ The candidate profile is aligned exclusively to the current source-of-truth resu
 14. Jenkins Pipeline Shared Libraries: https://www.jenkins.io/doc/book/pipeline/shared-libraries/
 15. Jenkins Pipeline credentials binding: https://www.jenkins.io/doc/pipeline/steps/credentials-binding/
 16. Terraform S3 backend and state locking: https://developer.hashicorp.com/terraform/language/backend/s3
+
+## Resume and banking-project alignment
+
+Use **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf (V8)** as the only candidate-profile source. The candidate is a **DevOps Engineer with 5+ years of experience**, employed at Tata Consultancy Services (TCS) from April 2021 to present as an **AWS Dev Operations Engineer – Cloud Infrastructure Operations**. The resume lists Pune, India and serving notice period with one month remaining. It confirms B.E. Mechanical Engineering, University of Mumbai (2019), AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
+
+V8 supports AWS infrastructure provisioning and operations; Terraform, CloudFormation and Ansible; Git, Maven, Jenkins and GitLab CI/CD build/deployment workflows for Java, Python and Node.js applications across development, staging, QA and production; Docker, Kubernetes (EKS, GKE and Minikube) and Helm deployment support; Git branching, merging, tagging and release coordination; CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana; Python, Bash and cron; ServiceNow platform development, ITSM operations, AWS security patching, passwordless authentication using managed identities, and AWS IAM/security controls. The resume records monitoring and observability improvements that contributed to a **40% reduction in MTTR**.
+
+The candidate has confirmed that the interview project context is **banking domain**. Use banking scenarios such as payment/account services, transaction processing and reconciliation to explain reliability, secure delivery and incident handling. Do not invent a client name, specific banking architecture, Spring Boot implementation, database platform, PCI-DSS scope, transaction volume, team size, pipeline count or security-tool ownership. Distinguish actual V8-backed work from conceptual knowledge and proposed designs. Linux administration is a supporting capability, not the candidate's primary job title. GCP is listed in skills, but V8 does not state GCP-only years or detailed GCP project responsibilities. Preserve all interviewer questions verbatim.
