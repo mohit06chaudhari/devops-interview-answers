@@ -404,16 +404,16 @@ For example, if I have four replicas, I can set a minimum of three available. Ku
 **Example:**
 
 ~~~yaml
-apiVersion: policy/v1  # Choose the Kubernetes API version.
-kind: PodDisruptionBudget  # Choose the resource type.
-metadata:  # Start the resource details.
-  name: api-pdb  # Set the resource name.
-  namespace: app  # Choose the namespace.
-spec:  # Start the desired configuration.
+apiVersion: policy/v1  # Use the Kubernetes API for disruption budgets.
+kind: PodDisruptionBudget  # Limit voluntary Pod evictions.
+metadata:  # Set the disruption budget details.
+  name: payment-api-pdb  # Name the payment API budget.
+  namespace: banking  # Keep it in the banking namespace.
+spec:  # Set the minimum availability rule.
   minAvailable: 3  # Keep at least three Pods available during planned maintenance.
   selector:  # Choose which Pods this budget protects.
     matchLabels:  # Match Pods using their labels.
-      app: api  # Protect the API Pods.
+      app: payment-api  # Protect the payment API Pods.
 ~~~
 
 The selector must match the application Pods, and the replica count must make the budget achievable.
