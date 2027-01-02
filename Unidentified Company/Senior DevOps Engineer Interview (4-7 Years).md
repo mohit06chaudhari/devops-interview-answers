@@ -126,11 +126,11 @@ top  # View running processes.
 free -h  # Check memory usage.
 df -h  # Check disk space.
 df -i  # Check disk space.
-iostat -xz 1 5  # This line sets the required value.
-vmstat 1 5  # This line sets the required value.
+iostat -xz 1 5  # Check disk activity and wait time five times.
+vmstat 1 5  # Check memory, swap and CPU activity five times.
 ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head  # List processes.
-sudo journalctl -u sshd --since "30 minutes ago"  # This line sets the required value.
-sudo tail -n 100 /var/log/messages  # This line sets the required value.
+sudo journalctl -u sshd --since "30 minutes ago"  # Read recent SSH service logs.
+sudo tail -n 100 /var/log/messages  # Read the latest system log messages.
 ~~~
 
 Also check EBS metrics, instance limits and network throughput. Preserve diagnostic information before rebooting a production server.
@@ -168,12 +168,12 @@ If capacity is full, I identify the directory consuming space before deleting an
 lsblk  # List disks and partitions.
 df -hT  # Check disk space.
 df -i  # Check disk space.
-sudo du -xhd1 /var 2>/dev/null | sort -h  # This line sets the required value.
-sudo dmesg -T | tail -n 50  # This line sets the required value.
-sudo journalctl -p err --since "1 hour ago"  # This line sets the required value.
-sudo pvs  # This line sets the required value.
-sudo vgs  # This line sets the required value.
-sudo lvs  # This line sets the required value.
+sudo du -xhd1 /var 2>/dev/null | sort -h  # Find the largest folders under /var.
+sudo dmesg -T | tail -n 50  # Check recent kernel messages.
+sudo journalctl -p err --since "1 hour ago"  # Show system errors from the last hour.
+sudo pvs  # List LVM physical volumes.
+sudo vgs  # Show LVM volume groups and free space.
+sudo lvs  # List logical volumes.
 ~~~
 
 For XFS, use the appropriate partition/LVM expansion and then xfs_growfs. For ext4, use the appropriate expansion and then resize2fs. Do not run filesystem repair tools on a mounted production filesystem without following the recovery procedure.
@@ -506,11 +506,11 @@ If disk usage is normal but the server is still slow, I check disk latency and t
 df -hT  # Check disk space.
 df -i  # Check disk space.
 lsblk  # List disks and partitions.
-sudo du -xhd1 /var 2>/dev/null | sort -h  # This line sets the required value.
-sudo find /var/log -type f -size +500M -ls  # This line sets the required value.
-iostat -xz 1 5  # This line sets the required value.
+sudo du -xhd1 /var 2>/dev/null | sort -h  # Find the largest folders under /var.
+sudo find /var/log -type f -size +500M -ls  # Find log files larger than 500 MB.
+iostat -xz 1 5  # Check disk activity and wait time five times.
 top  # View running processes.
-vmstat 1 5  # This line sets the required value.
+vmstat 1 5  # Check memory, swap and CPU activity five times.
 ~~~
 
 ## 34. How would you make an application highly available and scalable?
@@ -575,11 +575,11 @@ I check the exact error in kubectl describe pod, verify the image path and tag, 
 I use ls -l, namei -l, file and mount to inspect the issue. If the script needs execute permission, I use a controlled chmod or group ownership change, following least privilege. I also check whether the filesystem is mounted with noexec."
 
 ~~~bash
-ls -l script.sh  # This line sets the required value.
-namei -l /path/to/script.sh  # This line sets the required value.
-file script.sh  # This line sets the required value.
-head -n 1 script.sh  # This line sets the required value.
-mount | grep noexec  # This line sets the required value.
+ls -l script.sh  # Check the script owner and permissions.
+namei -l /path/to/script.sh  # Check permissions on every folder in the path.
+file script.sh  # Identify the script file type.
+head -n 1 script.sh  # Check the script interpreter line.
+mount | grep noexec  # Check whether the filesystem blocks execution.
 chmod u+x script.sh  # Change file permissions.
 ~~~
 
@@ -620,7 +620,7 @@ pipeline {  // Start the Jenkins pipeline.
         stage('Call API') {  // Name this stage.
             steps {  // Start the stage steps.
                 withCredentials([string(credentialsId: 'api-token', variable: 'API_TOKEN')]) {  // Load the token from Jenkins Credentials.
-                    sh 'curl --fail --silent -H "Authorization: Bearer $API_TOKEN" https://api.example.internal/health'  // Run a shell command.
+                    sh 'curl --fail --silent -H "Authorization: Bearer $API_TOKEN" https://bank-api.example/health'  // Check the banking API using the stored token.
                 }  // End this Jenkins block.
             }  // End this Jenkins block.
         }  // End this Jenkins block.
@@ -672,16 +672,16 @@ If the requirement is to run a task whenever an instance is launched or reaches 
 
 ~~~bash
 #!/bin/bash
-set -euo pipefail  # This line sets the required value.
+set -euo pipefail  # Stop the script if a command fails or a variable is missing.
 
 # Install the monitoring agent package on a compatible Linux AMI.
-dnf install -y amazon-cloudwatch-agent  # This line sets the required value.
+dnf install -y amazon-cloudwatch-agent  # Install the CloudWatch monitoring agent.
 
 # Create a restricted directory for application bootstrap files.
-install -d -m 0750 -o root -g root /opt/app/bootstrap  # This line sets the required value.
+install -d -m 0750 -o root -g root /opt/app/bootstrap  # Create a folder that only approved users can access.
 
 # Write a marker so the initialization can be verified later.
-date -Is > /opt/app/bootstrap/initialized-at.txt  # This line sets the required value.
+date -Is > /opt/app/bootstrap/initialized-at.txt  # Save the time the server setup completed.
 ~~~
 
 The exact package manager and commands depend on the AMI. The resume does not confirm a particular user-data implementation.
