@@ -57,7 +57,7 @@ It helps us answer questions such as:
 - Are there any licence or policy concerns?
 - Can we provide a component inventory during an audit?
 
-For example, if a vulnerability is reported in a particular Java library, an SBOM helps us quickly identify which application builds contain that library instead of manually checking every repository.
+For example, if a vulnerability is reported in a Java library used by a banking payment API, its SBOM helps us find every released payment-service version that contains the affected library.
 
 An SBOM is an inventory, not proof that an application is secure. It needs to be combined with vulnerability analysis, policy checks and remediation.
 
@@ -67,11 +67,11 @@ An SBOM is an inventory, not proof that an application is secure. It needs to be
 
 A practical SBOM flow would look like this:
 
-1. A developer commits code and the CI pipeline starts.
+1. A developer commits code for a banking service, such as an account or payment API, and the CI pipeline starts.
 2. The application is built and its dependencies are resolved.
 3. An SBOM generator inventories the direct and transitive dependencies, versions and package metadata.
 4. The SBOM is generated in a standard format such as CycloneDX or SPDX.
-5. The SBOM is linked to the exact application version, build ID, commit and artifact or image digest.
+5. The SBOM is linked to the exact service version, build ID, commit and JAR or container image digest.
 6. The SBOM is stored with the build artifact and sent to an SBOM management or analysis platform.
 7. The platform checks components for known vulnerabilities, licence issues and internal policies.
 8. Findings are assigned to the relevant owners. Critical findings can block release; approved exceptions must be documented.
@@ -85,7 +85,7 @@ I would generate the SBOM from the same source or image that is being released, 
 
 I would not overwrite yesterday's SBOM with today's file. Each SBOM should be linked to a unique build or release identity.
 
-For example, I would store metadata such as application name, version, build number, source commit, image digest, generation time and pipeline run. The latest build gets a new SBOM, while previous release SBOMs remain available according to the retention policy.
+For example, for an account or payment service, I would store the service name, release version, build number, source commit, image digest, generation time and pipeline run. The latest build gets a new SBOM, while previous release SBOMs remain available according to the retention policy.
 
 I would also ingest each new SBOM into the component analysis platform. That lets us compare versions, identify newly introduced dependencies and re-evaluate old components when new vulnerabilities are disclosed.
 
@@ -124,7 +124,7 @@ A critical issue may block the release. A lower-risk finding may become a tracke
 
 I would use the SBOM inventory and metadata index rather than search through individual pipeline workspaces.
 
-I would filter by the requested date range and application or project, then export the SBOMs and a manifest containing application version, build ID, commit, image digest, generation timestamp and storage location.
+I would filter by the requested date range and banking service, such as the payment API, then export the SBOMs and a manifest containing service version, build ID, commit, image digest, generation timestamp and storage location.
 
 I would also provide evidence that the files were protected from unauthorised modification, such as storage access policies, version history, integrity checks or signatures where implemented, and access logs. I would verify that the export is complete and provide it through an approved, access-controlled channel.
 
@@ -209,7 +209,7 @@ In simple terms: **Trivy helps generate and scan; Dependency-Track helps manage 
 
 **Answer:**
 
-I would avoid keeping the password in the Dockerfile, source code, image layer or plain-text configuration file. V8 also documents my support for passwordless authentication using managed identities, which helps avoid static credentials where the target service supports it.
+For a banking payment or account service, I would avoid keeping the database password in the Dockerfile, source code, image layer or plain-text configuration file. V8 also documents my support for passwordless authentication using managed identities, which helps avoid static credentials where the target service supports it.
 
 My preferred options are:
 
@@ -257,7 +257,7 @@ I would also restrict container exec permissions, node access and secret-file pe
 
 I would avoid manual password entry and use automated credential generation.
 
-For example, during database provisioning, an automation identity can create the database account and store the generated credential directly in a secrets manager. With Vault dynamic database secrets, Vault can create a temporary database user and return the credential only to the authorised workload.
+For example, when provisioning a database for a banking service, an automation identity can create the database account and store the generated credential directly in a secrets manager. With Vault dynamic database secrets, Vault can create a temporary database user and return the credential only to the authorised workload.
 
 The operator manages the policy and automation but does not need to view the generated application credential. I would also separate duties so the person managing the pipeline cannot read the secret value.
 
