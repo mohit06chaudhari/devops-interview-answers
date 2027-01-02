@@ -270,24 +270,21 @@ metadata: # Set policy details.
   namespace: backend # Protect backend Pods.
 spec: # Set policy rules.
   podSelector: # Select the Pods to protect.
-    matchLabels: # Match by label.
+    matchLabels: # Match backend Pods by label.
       app: backend # Select backend Pods.
   policyTypes: # Choose traffic direction.
     - Ingress # Control incoming traffic.
   ingress: # List allowed sources.
-    - from: # Start source rules.
+    - from: # Allow traffic from one namespace.
         - namespaceSelector: # Select the source namespace.
-            matchLabels: # Match namespace labels.
-              name: frontend # Allow frontend namespace.
-          podSelector: # Select source Pods.
-            matchLabels: # Match Pod labels.
-              app: frontend # Allow frontend Pods only.
-      ports: # Set the allowed ports.
-        - protocol: TCP # Use TCP.
-          port: 8080 # Allow backend port 8080.
+            matchLabels: # Match its built-in name label.
+              kubernetes.io/metadata.name: frontend # Allow only the frontend namespace.
+      ports: # Set the allowed port.
+        - protocol: TCP # Allow TCP traffic.
+          port: 8080 # Allow the backend application port.
 ~~~
 
-The namespace must carry the label name: frontend, and the frontend Pods must carry app: frontend. A separate default-deny policy may be required depending on the full policy design.
+The frontend namespace is matched by Kubernetes' built-in kubernetes.io/metadata.name label. This example allows ingress from that namespace to backend Pods on TCP 8080. A separate default-deny policy may be required depending on the full policy design.
 
 ## 14. Are you aware of Kubernetes NetworkPolicy?
 
