@@ -213,11 +213,11 @@ Once the deployment is proven, I would move those same steps into a CI/CD pipeli
 
 ~~~bash
 git clone <repository-url>  # Run the Git command.
-cd <repository>  # This line sets the required value.
+cd <repository>  # Move into the cloned repository folder.
 docker build -t <registry>/api:<commit-id> .  # Run the Docker command.
 docker push <registry>/api:<commit-id>  # Run the Docker command.
 
-kubectl create namespace app  # This line sets the required value.
+kubectl create namespace app  # Create a separate namespace for the application.
 kubectl apply -f deployment.yaml  # Apply the Kubernetes configuration.
 kubectl apply -f service.yaml  # Apply the Kubernetes configuration.
 kubectl apply -f ingress.yaml  # Apply the Kubernetes configuration.
@@ -410,10 +410,10 @@ metadata:  # Start the resource details.
   name: api-pdb  # Set the resource name.
   namespace: app  # Choose the namespace.
 spec:  # Start the desired configuration.
-  minAvailable: 3  # This line sets the required value.
-  selector:  # This line sets the required value.
-    matchLabels:  # This line sets the required value.
-      app: api  # This line sets the required value.
+  minAvailable: 3  # Keep at least three Pods available during planned maintenance.
+  selector:  # Choose which Pods this budget protects.
+    matchLabels:  # Match Pods using their labels.
+      app: api  # Protect the API Pods.
 ~~~
 
 The selector must match the application Pods, and the replica count must make the budget achievable.
@@ -498,9 +498,7 @@ I would include useful labels such as cluster, namespace, workload and severity,
 **Example PromQL idea:**
 
 ~~~promql
-kube_deployment_status_replicas_available  # This line sets the required value.
-<  # This line sets the required value.
-kube_deployment_spec_replicas  # This line sets the required value.
+kube_deployment_status_replicas_available < kube_deployment_spec_replicas  # Alert when fewer Pods are available than requested.
 ~~~
 
 The actual query should include the correct labels and grouping so it compares matching Deployment series.
@@ -524,16 +522,16 @@ PromQL is Prometheus Query Language. It is used to select and calculate metrics 
 **Simple rule example:**
 
 ~~~yaml
-groups:  # This line sets the required value.
-  - name: workload-alerts  # Add an item to the list.
-    rules:  # This line sets the required value.
-      - alert: DeploymentReplicasUnavailable  # Add an item to the list.
-        expr: kube_deployment_status_replicas_available < kube_deployment_spec_replicas  # This line sets the required value.
-        for: 5m  # This line sets the required value.
-        labels:  # This line sets the required value.
-          severity: warning  # This line sets the required value.
-        annotations:  # This line sets the required value.
-          summary: "Deployment has unavailable replicas"  # This line sets the required value.
+groups:  # Start the alert rule groups.
+  - name: workload-alerts  # Group alerts about application workloads.
+    rules:  # List the alert conditions.
+      - alert: DeploymentReplicasUnavailable  # Name the alert for missing replicas.
+        expr: kube_deployment_status_replicas_available < kube_deployment_spec_replicas  # Fire when available replicas are below desired replicas.
+        for: 5m  # Wait five minutes before firing the alert.
+        labels:  # Add labels for alert routing.
+          severity: warning  # Mark this as a warning.
+        annotations:  # Add a readable alert description.
+          summary: "Deployment has unavailable replicas"  # Explain the problem to the support team.
 ~~~
 
 The metric labels and query grouping should be adjusted to the actual cluster and monitoring labels.
