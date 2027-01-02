@@ -405,22 +405,16 @@ This pipeline checks out the code, builds the application, runs unit tests, pack
 Yes. In Declarative Pipeline, I can define parameters, environment variables, a scheduled trigger and parallel stages.
 
 ```groovy
-pipeline { // Start the Jenkins pipeline.
-    agent any // Use an available agent.
-    parameters { choice(name: 'ENV', choices: ['DEV', 'UAT', 'PROD']) } // Let the user choose an environment.
-    environment { APP_NAME = 'sample-app' } // Set a reusable variable.
-    triggers { cron('H 2 * * *') } // Run every day around 2 AM.
-    stages { // Start the stages.
-        stage('Build') { steps { sh 'mvn clean package' } } // Build the application.
-        stage('Tests') { // Run checks in parallel.
-            parallel { // Start parallel stages.
-                stage('Unit') { steps { sh 'mvn test' } } // Run unit tests.
-                stage('Quality') { steps { echo 'Run code checks' } } // Run the configured checks.
-            } // End parallel stages.
-        } // End Tests stage.
-        stage('Deploy') { steps { echo "Deploying ${APP_NAME} to ${ENV}" } } // Deploy to the chosen environment.
-    } // End stages.
-} // End pipeline.
+pipeline { // Start the banking service pipeline.
+    agent any // Run on an available Jenkins agent.
+    parameters { choice(name: 'ENV', choices: ['DEV', 'UAT', 'PROD']) } // Choose the target environment.
+    environment { APP_NAME = 'payment-api' } // Set the banking service name.
+    stages { // Define the pipeline stages.
+        stage('Build') { steps { sh 'mvn clean package' } } // Build the Java service.
+        stage('Test') { steps { sh 'mvn test' } } // Run the unit tests.
+        stage('Deploy') { steps { echo "Deploying ${APP_NAME} to ${ENV}" } } // Show the selected release target.
+    } // End the stages.
+} // End the pipeline.
 ```
 
 This example demonstrates the Jenkins syntax. In a real pipeline, I would keep production deployment behind the required approval, credentials and change-control process. The `cron` schedule should also match the application's build requirement; it is not needed for every pipeline.
