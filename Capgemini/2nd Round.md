@@ -691,12 +691,12 @@ After building the Docker image, I would push it to Amazon ECR and update the `i
 For example:
 
 ```yaml
-spec:  # Start the desired configuration
-  template:  # Define the Pod template
-    spec:  # Start the desired configuration
-      containers:  # List the containers
-        - name: backend  # Add an item to this list
-          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/sample-backend:v1.2.0  # Choose the container image
+spec:  # Set the Pod template for this Deployment.
+  template:  # Define the Pods that this Deployment creates.
+    spec:  # Set the Pod's container settings.
+      containers:  # List the containers in this Pod.
+        - name: backend  # Name the backend container.
+          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/sample-backend:v1.2.0  # Use this exact version stored in ECR.
 ```
 
 The pipeline should generate the image tag and update the manifest automatically.
