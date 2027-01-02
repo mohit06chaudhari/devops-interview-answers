@@ -274,6 +274,7 @@ For example:
 
 ~~~cron
 # Run the backup script every day at 2 AM.
+# Run the backup script every day at 2 AM.
 0 2 * * * /opt/scripts/backup.sh
 ~~~
 
