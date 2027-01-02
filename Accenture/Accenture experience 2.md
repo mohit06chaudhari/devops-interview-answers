@@ -1,6 +1,6 @@
 # Accenture – Interview Experience 2
 
-> **Preparation note:** The interviewer questions below are preserved verbatim from the supplied notes. Answers are aligned to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. They distinguish confirmed resume details from concepts and proposed designs. Do not present a tool, project, team size, pipeline count, client, incident or implementation as personal hands-on experience unless it is independently true.
+> **Preparation note:** The interviewer questions below are preserved verbatim from the supplied notes. Answers are aligned to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. They distinguish confirmed resume details from concepts and proposed designs. Do not present a tool, project, team size, pipeline count, client, incident or implementation as personal hands-on experience unless it is independently true.
 
 ## Candidate profile to use
 
@@ -1095,13 +1095,13 @@ Thank you. I would like to understand how the team is structured across DevOps, 
 
 ## Final interview reminders
 
-1. Keep the introduction consistent with the V7 resume: DevOps Engineer, 5+ years, TCS, AWS Dev Operations Engineer.
+1. Keep the introduction consistent with the V8 resume: DevOps Engineer, 5+ years, TCS, AWS Dev Operations Engineer.
 2. AWS is the strongest documented cloud platform. Do not overstate Azure or GCP project experience.
 3. Do not invent client names, project names, team sizes, pipeline counts, application counts, incidents or previous employers.
-4. Fortify, SonarQube, Trivy, Sonatype, JFrog Artifactory, Microsoft Sentinel, Kong, Azure AKS and GitHub Advanced Security are not confirmed hands-on tools in V7. Explain their concepts or proposed designs honestly.
+4. Fortify, SonarQube, Trivy, Sonatype, JFrog Artifactory, Microsoft Sentinel, Kong, Azure AKS and GitHub Advanced Security are not confirmed hands-on tools in V8. Explain their concepts or proposed designs honestly.
 5. In scenario questions, explain the sequence: assess impact, contain, investigate, communicate, restore, validate and prevent recurrence.
 6. Use a real example from your own assignment when asked for a production incident or implementation. State exactly what you did and what other teams owned.
 
 ---
 
-**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. It does not name a client or a specific project, and does not provide project-specific counts, team size, pipeline count or all the security products mentioned in these interview questions. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
+**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It does not name a client or a specific project, and does not provide project-specific counts, team size, pipeline count or all the security products mentioned in these interview questions. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
