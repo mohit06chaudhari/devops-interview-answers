@@ -1,5 +1,13 @@
 # Antino – Interview Experience 2
 
+## Banking-domain context for interview answers
+
+Frame practical examples around a banking environment: customer and account services, payment or transfer APIs, transaction processing, reconciliation, and dependencies on core-banking or other downstream services. When a scenario involves a payment or transfer, mention transaction integrity, idempotency, safe retries and avoiding duplicate processing.
+
+For security and operations, consider protection of customer, account and transaction data; least-privilege access; managed secrets and encryption; network segmentation; audit trails; approved change windows; tested rollback; high availability and recovery; and monitoring of latency, errors, transaction outcomes, queue delays and database connections.
+
+Use the AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab, Docker, Kubernetes, Helm, Python/Bash and monitoring experience only to the depth supported by V8. The banking-domain context is supplied by the candidate for interview preparation. V8 does not name a bank client, exact application architecture, transaction volumes or compliance scope. Treat unconfirmed implementation details as design examples, not personal achievements.
+
 > **Preparation note:** Round 1 contains the exact 22 questions supplied. Their wording is preserved. Round 2 was attended using an office laptop, so exact questions were not recorded; the topic list is preserved as topics and is not converted into invented interviewer questions. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. Architecture and security designs are presented as interview approaches, not as claims of implementation unless confirmed by the resume.
 
 ## Candidate profile to use
@@ -387,4 +395,10 @@ Start with **kubectl get** and **kubectl describe** to understand resource statu
 
 ---
 
-**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not confirm hands-on use of the security scanners and tracing tools discussed in this guide, nor does it name a client or specific project. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
+## Resume and banking-project alignment
+
+Use **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf (V8)** as the only candidate-profile source. The candidate is a **DevOps Engineer with 5+ years of experience**, employed at Tata Consultancy Services (TCS) from April 2021 to present as an **AWS Dev Operations Engineer – Cloud Infrastructure Operations**. The resume lists Pune, India and serving notice period with one month remaining. It confirms B.E. Mechanical Engineering, University of Mumbai (2019), AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
+
+V8 supports AWS infrastructure provisioning and operations; Terraform, CloudFormation and Ansible; Git, Maven, Jenkins and GitLab CI/CD build/deployment workflows for Java, Python and Node.js applications across development, staging, QA and production; Docker, Kubernetes (EKS, GKE and Minikube) and Helm deployment support; Git branching, merging, tagging and release coordination; CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana; Python, Bash and cron; ServiceNow platform development, ITSM operations, AWS security patching, passwordless authentication using managed identities, and AWS IAM/security controls. The resume records monitoring and observability improvements that contributed to a **40% reduction in MTTR**.
+
+The candidate has confirmed that the interview project context is **banking domain**. Use banking scenarios such as payment/account services, transaction processing and reconciliation to explain reliability, secure delivery and incident handling. Do not invent a client name, specific banking architecture, Spring Boot implementation, database platform, PCI-DSS scope, transaction volume, team size, pipeline count or security-tool ownership. Distinguish actual V8-backed work from conceptual knowledge and proposed designs. Linux administration is a supporting capability, not the candidate's primary job title. GCP is listed in skills, but V8 does not state GCP-only years or detailed GCP project responsibilities. Preserve all interviewer questions verbatim.
