@@ -1,5 +1,13 @@
 # Interview Questions : Unidentified Company – Senior DevOps Engineer Interview (4–7 Years)
 
+## Banking-domain context for interview answers
+
+Frame practical examples around a banking environment: customer and account services, payment or transfer APIs, transaction processing, reconciliation, and dependencies on core-banking or other downstream services. When a scenario involves a payment or transfer, mention transaction integrity, idempotency, safe retries and avoiding duplicate processing.
+
+For security and operations, consider protection of customer, account and transaction data; least-privilege access; managed secrets and encryption; network segmentation; audit trails; approved change windows; tested rollback; high availability and recovery; and monitoring of latency, errors, transaction outcomes, queue delays and database connections.
+
+Use the AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab, Docker, Kubernetes, Helm, Python/Bash and monitoring experience only to the depth supported by V8. The banking-domain context is supplied by the candidate for interview preparation. V8 does not name a bank client, exact application architecture, transaction volumes or compliance scope. Treat unconfirmed implementation details as design examples, not personal achievements.
+
 ## Questions
 
 1. What AWS services have you used in your daily work?
@@ -446,32 +454,20 @@ retrieve the subnet ID and pass it to an EC2 resource in Terraform?
 I would make the query unambiguous. If more than one subnet matches, I would filter by Availability Zone or subnet role rather than arbitrarily choosing the first one."
 
 ~~~hcl
-# Find the existing VPC by its Name tag.
-data "aws_vpc" "existing" { # Look up the VPC.
-  filter { # Add a filter.
-    name   = "tag:Name" # Search the Name tag.
-    values = ["shared-vpc"] # Match this VPC name.
-  } # End the filter.
-} # End the VPC lookup.
+data "aws_vpc" "banking" { # Find the existing banking VPC.
+  tags = { Name = "banking-vpc" } # Find it by its Name tag.
+} # Finish the VPC lookup.
 
-# Find the subnet inside that VPC.
-data "aws_subnet" "app" { # Look up one subnet.
-  filter { # Add a filter.
-    name   = "vpc-id" # Search by VPC ID.
-    values = [data.aws_vpc.existing.id] # Use the VPC found above.
-  } # End the filter.
-  filter { # Add another filter.
-    name   = "tag:Name" # Search the subnet Name tag.
-    values = ["app-private-subnet-a"] # Match this subnet.
-  } # End the filter.
-} # End the subnet lookup.
+data "aws_subnet" "app" { # Find the private application subnet.
+  vpc_id = data.aws_vpc.banking.id # Search inside that VPC.
+  tags = { Name = "banking-private-subnet-a" } # Match the subnet name.
+} # Finish the subnet lookup.
 
-# Launch an EC2 instance in that subnet.
-resource "aws_instance" "app" { # Create an EC2 instance.
-  ami           = var.ami_id # Use the selected AMI.
-  instance_type = "t3.small" # Choose the instance size.
-  subnet_id     = data.aws_subnet.app.id # Place it in the subnet.
-} # End the EC2 resource.
+resource "aws_instance" "app" { # Create the application server.
+  ami           = var.ami_id # Use the approved AMI.
+  instance_type = "t3.small" # Select the instance size.
+  subnet_id     = data.aws_subnet.app.id # Place it in the private subnet.
+} # Finish the EC2 resource.
 ~~~
 
 The one() function fails if zero or more than one IDs are returned, which is safer than silently selecting an arbitrary subnet. In production, also filter for the expected Availability Zone and subnet role.
@@ -725,3 +721,11 @@ The candidate profile is aligned exclusively to the current source-of-truth resu
 12. Jenkins – Credentials Binding: https://www.jenkins.io/doc/pipeline/steps/credentials-binding/
 13. Terraform – S3 backend and state locking: https://developer.hashicorp.com/terraform/language/backend/s3
 14. Terraform – Data sources: https://developer.hashicorp.com/terraform/language/data-sources
+
+## Resume and banking-project alignment
+
+Use **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf (V8)** as the only candidate-profile source. The candidate is a **DevOps Engineer with 5+ years of experience**, employed at Tata Consultancy Services (TCS) from April 2021 to present as an **AWS Dev Operations Engineer – Cloud Infrastructure Operations**. The resume lists Pune, India and serving notice period with one month remaining. It confirms B.E. Mechanical Engineering, University of Mumbai (2019), AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
+
+V8 supports AWS infrastructure provisioning and operations; Terraform, CloudFormation and Ansible; Git, Maven, Jenkins and GitLab CI/CD build/deployment workflows for Java, Python and Node.js applications across development, staging, QA and production; Docker, Kubernetes (EKS, GKE and Minikube) and Helm deployment support; Git branching, merging, tagging and release coordination; CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana; Python, Bash and cron; ServiceNow platform development, ITSM operations, AWS security patching, passwordless authentication using managed identities, and AWS IAM/security controls. The resume records monitoring and observability improvements that contributed to a **40% reduction in MTTR**.
+
+The candidate has confirmed that the interview project context is **banking domain**. Use banking scenarios such as payment/account services, transaction processing and reconciliation to explain reliability, secure delivery and incident handling. Do not invent a client name, specific banking architecture, Spring Boot implementation, database platform, PCI-DSS scope, transaction volume, team size, pipeline count or security-tool ownership. Distinguish actual V8-backed work from conceptual knowledge and proposed designs. Linux administration is a supporting capability, not the candidate's primary job title. GCP is listed in skills, but V8 does not state GCP-only years or detailed GCP project responsibilities. Preserve all interviewer questions verbatim.
