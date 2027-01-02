@@ -487,12 +487,12 @@ If an ordering dependency is not represented by an input reference, I can use mo
 
 ~~~hcl
 module "vpc" {  # Call a reusable module.
-  source = "./modules/vpc"  # Set this Terraform value.
+  source = "./modules/vpc"  # Use the reusable VPC module.
 }  # End this block.
 
 module "database" {  # Call a reusable module.
-  source     = "./modules/rds"  # Set this Terraform value.
-  subnet_ids = module.vpc.private_subnet_ids  # Set this Terraform value.
+  source     = "./modules/rds"  # Use the reusable database module.
+  subnet_ids = module.vpc.private_subnet_ids  # Place the database in the VPC private subnets.
 }  # End this block.
 ~~~
 
@@ -623,7 +623,7 @@ pipeline {  // Start the Jenkins pipeline.
     stages {  // Start the pipeline stages.
         stage('Call API') {  // Name this stage.
             steps {  // Start the stage steps.
-                withCredentials([string(credentialsId: 'api-token', variable: 'API_TOKEN')]) {  // Configure this pipeline step.
+                withCredentials([string(credentialsId: 'api-token', variable: 'API_TOKEN')]) {  // Load the token from Jenkins Credentials.
                     sh 'curl --fail --silent -H "Authorization: Bearer $API_TOKEN" https://api.example.internal/health'  // Run a shell command.
                 }  // End this Jenkins block.
             }  // End this Jenkins block.
