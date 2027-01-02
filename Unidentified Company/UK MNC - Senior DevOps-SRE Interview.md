@@ -424,16 +424,16 @@ I can use commands such as getent, dig, host or nslookup.
 
 ~~~bash
 # Use the system name-service configuration to resolve the hostname.
-getent hosts example.com  # This line sets the required value.
+getent hosts example.com  # Resolve the name using the server's DNS settings.
 
 # Query the DNS A record.
-dig example.com A  # This line sets the required value.
+dig example.com A  # Query the DNS A record.
 
 # Return only the IPv4 address records.
-dig +short example.com A  # This line sets the required value.
+dig +short example.com A  # Print only the returned IPv4 addresses.
 
 # Resolve the hostname with the host command.
-host example.com  # This line sets the required value.
+host example.com  # Check the hostname and its resolved address.
 
 # Check the configured DNS resolver and lookup result.
 nslookup example.com  # Check DNS resolution.
@@ -578,18 +578,18 @@ In HAProxy, I would configure an HTTP health check in the backend section. I can
 For example:
 
 ~~~haproxy
-backend application_servers  # This line sets the required value.
+backend application_servers  # Define the application server group.
     # Enable HTTP-based health checks.
-    option httpchk  # This line sets the required value.
+    option httpchk  # Enable HTTP health checks.
 
     # Send a GET request to the application's readiness endpoint.
-    http-check send meth GET uri /readyz ver HTTP/1.1 hdr Host app.example.com  # This line sets the required value.
+    http-check send meth GET uri /readyz ver HTTP/1.1 hdr Host app.example.com  # Request the application's readiness endpoint.
 
     # Consider the server healthy only when it returns HTTP 200.
-    http-check expect status 200  # This line sets the required value.
+    http-check expect status 200  # Treat HTTP 200 as a healthy response.
 
     # Define the backend application server and health-check thresholds.
-    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2  # This line sets the required value.
+    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2  # Check every five seconds; mark down after three failures.
 ~~~
 
 Here, inter 5s means HAProxy checks every five seconds, fall 3 means three consecutive failures mark the server down, and rise 2 means two consecutive successful checks are needed before it is marked healthy again.
@@ -597,24 +597,24 @@ Here, inter 5s means HAProxy checks every five seconds, fall 3 means three conse
 If the requirement is to check multiple endpoints, supported HAProxy versions can run a sequence of HTTP checks. For example, the proxy can query two local application components on different ports. If either check fails, the overall health check fails.
 
 ~~~haproxy
-backend application_servers  # This line sets the required value.
+backend application_servers  # Define the application server group.
     # Enable HTTP health checks.
-    option httpchk  # This line sets the required value.
+    option httpchk  # Enable HTTP health checks.
 
     # Connect to the first component.
-    http-check connect port 8081  # This line sets the required value.
+    http-check connect port 8081  # Connect to the first application component.
 
     # Check the first component's health endpoint.
-    http-check send meth GET uri /health  # This line sets the required value.
+    http-check send meth GET uri /health  # Check the first component's health endpoint.
 
     # Connect to the second component.
-    http-check connect port 8082  # This line sets the required value.
+    http-check connect port 8082  # Connect to the second application component.
 
     # Check the second component's readiness endpoint.
-    http-check send meth GET uri /ready  # This line sets the required value.
+    http-check send meth GET uri /ready  # Check the second component's readiness endpoint.
 
     # Define the application server.
-    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2  # This line sets the required value.
+    server app1 10.0.1.10:8080 check inter 5s fall 3 rise 2  # Check every five seconds; mark down after three failures.
 ~~~
 
 In practice, if the application can expose one reliable readiness endpoint that checks all required dependencies, I prefer that because it keeps the proxy configuration simpler.
