@@ -537,8 +537,8 @@ Example:
 
 ```groovy
 parameters {  // Start the job parameters.
-    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Target environment')  // Configure this pipeline step.
-    string(name: 'RELEASE_VERSION', defaultValue: '', description: 'Approved release version')  // Configure this pipeline step.
+    choice(name: 'ENVIRONMENT', choices: ['SIT', 'UAT', 'PROD'], description: 'Target environment')  // Let the user choose where to deploy.
+    string(name: 'RELEASE_VERSION', defaultValue: '', description: 'Approved release version')  // Enter the version approved for release.
 }  // End this Jenkins block.
 ```
 
@@ -555,8 +555,8 @@ For example, a pipeline may need an application name, build version or environme
 
 ```groovy
 environment {  // Set pipeline environment values.
-    APP_NAME = 'account-service'  // Configure this pipeline step.
-    DEPLOY_ENV = 'SIT'  // Configure this pipeline step.
+    APP_NAME = 'account-service'  // Store the application name for later stages.
+    DEPLOY_ENV = 'SIT'  // Set the default deployment environment.
 }  // End this Jenkins block.
 ```
 
@@ -573,7 +573,7 @@ For example:
 
 ```groovy
 triggers {  // Set when the pipeline starts.
-    cron('H 2 * * *')  // Configure this pipeline step.
+    cron('H 2 * * *')  // Schedule the job daily around 2 AM.
 }  // End this Jenkins block.
 ```
 
@@ -600,9 +600,9 @@ I first check whether the problem is on the Jenkins controller, the agent machin
 uptime  # Check system uptime and load.
 top  # View running processes and resource usage.
 free -h  # Check memory usage.
-df -h  # Check filesystem space.
-df -i  # Check filesystem space.
-ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head  # Set a value used by the script.
+df -h  # Show filesystem usage and free space.
+df -i  # Show used and free inodes.
+ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head  # Show the processes using the most CPU.
 ```
 
 I look for high CPU processes, memory pressure, a full filesystem, inode exhaustion and too many concurrent builds.
@@ -610,8 +610,8 @@ I look for high CPU processes, memory pressure, a full filesystem, inode exhaust
 ### Step 3: Check services and connectivity
 
 ```bash
-systemctl status sshd  # Check or manage a Linux service.
-journalctl -u sshd --since "30 minutes ago"  # Read service or system logs.
+systemctl status sshd  # Check whether the SSH service is running.
+journalctl -u sshd --since "30 minutes ago"  # Show SSH service logs from the last 30 minutes.
 ```
 
 If the agent connects through SSH, I also verify SSH access, credentials, firewall rules and name resolution. For an inbound agent, I check the configured controller/agent communication path.
@@ -854,7 +854,7 @@ For most Dockerfiles, I use `COPY` because it makes the image build easier to un
 The basic command is:
 
 ```bash
-docker build -t my-app:1.0 .  # Run a Docker command.
+docker build -t my-app:1.0 .  # Build an image named my-app with tag 1.0.
 ```
 
 Here:
@@ -866,7 +866,7 @@ Here:
 To verify the image:
 
 ```bash
-docker images  # Run a Docker command.
+docker images  # List the images stored locally.
 ```
 
 
@@ -879,7 +879,7 @@ I use the `docker run` command to create and start a container from an image.
 Example:
 
 ```bash
-docker run -d --name my-app -p 8080:8080 my-app:1.0  # Run a Docker command.
+docker run -d --name my-app -p 8080:8080 my-app:1.0  # Start the app and map port 8080.
 ```
 
 Here:
@@ -892,7 +892,7 @@ Here:
 To verify it is running:
 
 ```bash
-docker ps  # Run a Docker command.
+docker ps  # Show running containers.
 ```
 
 
@@ -903,7 +903,7 @@ docker ps  # Run a Docker command.
 I use:
 
 ```bash
-docker stop my-app  # Run a Docker command.
+docker stop my-app  # Stop the container gracefully.
 ```
 
 Docker first sends a termination signal so the application can shut down gracefully. If it does not stop within the configured timeout, Docker forcefully terminates it.
@@ -911,7 +911,7 @@ Docker first sends a termination signal so the application can shut down gracefu
 To remove the stopped container, I can run:
 
 ```bash
-docker rm my-app  # Run a Docker command.
+docker rm my-app  # Remove the stopped container.
 ```
 
 Stopping and removing are separate operations.
@@ -972,7 +972,7 @@ FROM eclipse-temurin:${JAVA_VERSION}-jre
 It can be supplied using:
 
 ```bash
-docker build --build-arg JAVA_VERSION=17 -t my-app:1.0 .  # Set a value used by the script.
+docker build --build-arg JAVA_VERSION=17 -t my-app:1.0 .  # Build the image with Java version 17.
 ```
 
 `ARG` is intended for build-time configuration. I do not use it to pass passwords, tokens or other secrets because build arguments can be exposed through build metadata or logs.
@@ -1086,7 +1086,7 @@ try:  # Start the code that may fail.
     print(number)  # Display the number.
 except ValueError:  # Handle an invalid number.
     print("Please enter a valid number")  # Show a simple error message.
-finally:  # Run this step at the end.
+finally:  # Run this block whether an error happens or not.
     print("Script finished")  # Confirm the script has finished.
 ```
 
@@ -1293,8 +1293,8 @@ free -h  # Check memory usage.
 ### Filesystem and storage
 
 ```bash
-df -h  # Check filesystem space.
-df -i  # Check filesystem space.
+df -h  # Show filesystem usage and free space.
+df -i  # Show used and free inodes.
 du -sh /var/log  # Check directory size.
 lsblk  # List disks and partitions.
 ```
@@ -1304,17 +1304,17 @@ For LVM, I also use `pvs`, `vgs` and `lvs` to check physical volumes, volume gro
 ### Services and logs
 
 ```bash
-systemctl status <service>  # Check or manage a Linux service.
-journalctl -u <service> -n 100  # Read service or system logs.
-journalctl -xe  # Read service or system logs.
+systemctl status <service>  # Check whether the named service is running.
+journalctl -u <service> -n 100  # Show the latest 100 lines for the service.
+journalctl -xe  # Show recent system events and errors.
 ```
 
 ### Networking
 
 ```bash
-ip addr  # Run this step.
-ip route  # Run this step.
-ss -tulnp  # Run this step.
+ip addr  # Show the server network addresses.
+ip route  # Show the server routing table.
+ss -tulnp  # Show ports that are listening.
 ping <host>  # Test network reachability.
 curl -I https://<host>  # Send a test HTTP request.
 ```
