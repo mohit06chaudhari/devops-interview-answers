@@ -529,7 +529,7 @@ mpstat -P ALL 1  # Check CPU usage.
 vmstat 1  # Check CPU and memory activity.
 
 # Show the processes using the most CPU
-ps -eo pid,comm,%cpu --sort=-%cpu  # Set a value used by the script.
+ps -eo pid,comm,%cpu --sort=-%cpu  # List processes using the most CPU.
 ~~~
 
 I generally start with top to check overall CPU usage and identify which processes are consuming the most CPU.
