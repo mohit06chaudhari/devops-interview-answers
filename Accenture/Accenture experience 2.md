@@ -247,15 +247,15 @@ For example, application logs, operating-system logs and load-balancer logs can 
 
 **Answer:**
 
-I first assess the impact and confirm whether the issue started with the latest release. I check deployment status, application logs, health checks, resource usage, configuration, secrets, network connectivity and dependency availability.
+I first assess the impact and confirm whether the issue started with the latest release. For a banking payment API, I check deployment status, application logs, health checks, resource usage, configuration, secrets, network connectivity, database connections and downstream banking dependencies.
 
-If users are affected and rollback is safe, I restore the last known-good version. Once service is stable, I identify the root cause, document the timeline and actions, and work with Development and QA to prevent recurrence.
+If users are affected and rollback is safe, I restore the last known-good version. I also confirm transaction status and reconcile in-flight requests before retrying, so a rollback does not create duplicate payments. Once service is stable, I identify the root cause, document the timeline and actions, and work with Development and QA to prevent recurrence.
 
 ### 27. If your CI pipeline becomes very slow, how would you optimize it?
 
 **Answer:**
 
-I would inspect stage-wise duration first to find the bottleneck. Then I would check whether independent tests can run in parallel, cache dependencies, avoid rebuilding unchanged components, use suitable runners and reduce unnecessary image layers.
+I would inspect stage-wise duration first to find the bottleneck. For a banking Java service, I would check Maven dependency downloads, unit tests, security checks, image build and deployment stages. Then I would parallelise independent checks, cache dependencies and avoid rebuilding unchanged components.
 
 I would not remove mandatory security or quality gates just to make the pipeline faster. I would compare pipeline duration before and after the change to confirm the improvement.
 
@@ -507,17 +507,17 @@ The resume does not name a specific client or project. I would explain the real 
 
 **Answer:**
 
-A typical workflow starts when a developer pushes code to GitLab and raises a merge request. After review and approval, Jenkins can execute the build and deployment stages.
+For a banking example, take a Java payment API. A developer pushes code to GitLab and raises a merge request. After review and approval, Jenkins can execute the build and deployment stages.
 
 The flow is:
 
 1. Pull the approved source code.
-2. Install dependencies and build the application, for example with Maven for a Java application.
+2. Install dependencies and build the Java payment API with Maven.
 3. Run unit tests and quality checks.
-4. Run the configured security and dependency checks.
+4. Run the configured security and dependency checks, including checks for vulnerable libraries used by the payment API.
 5. Package the build output and store it in the approved artifact repository.
-6. Deploy to the target environment.
-7. Run health checks and smoke tests.
+6. Deploy the approved build to the test environment, then to production after the required change approval.
+7. Run health checks and a safe test transaction to validate the payment flow without using real customer funds.
 8. Monitor the release and roll back if validation fails.
 
 My resume confirms build and deployment workflows using Git, Maven, Jenkins and GitLab for Java, Python and Node.js applications. I would describe the exact stages, scanner products and deployment targets only if they were part of the pipeline I actually handled.
