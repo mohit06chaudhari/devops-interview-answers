@@ -257,15 +257,15 @@ I would not rely only on a backup file. I would test whether Jenkins can actuall
 
 ### Answer
 
-A simple Declarative Pipeline for a Maven application would look like this:
+For a banking Java service, a simple Declarative Pipeline for Maven would look like this:
 
 ~~~groovy
 pipeline { // Start the Jenkins pipeline.
-    agent any // Use any available agent.
-    stages { // Start the stages.
-        stage('Checkout') { steps { checkout scm } } // Get the source code.
-        stage('Build') { steps { sh 'mvn clean package' } } // Build the application.
-        stage('Test') { steps { sh 'mvn test' } } // Run unit tests.
+    agent any // Run the job on an available Jenkins agent.
+    stages { // List the steps in the CI pipeline.
+        stage('Checkout') { steps { checkout scm } } // Get the approved banking service code.
+        stage('Build') { steps { sh 'mvn clean package' } } // Compile and package the Java service.
+        stage('Test') { steps { sh 'mvn test' } } // Run unit tests for the service.
     } // End the stages.
 } // End the pipeline.
 ~~~
