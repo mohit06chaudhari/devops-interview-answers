@@ -402,7 +402,7 @@ This pipeline checks out the code, builds the application, runs unit tests, pack
 
 ### Answer
 
-Yes. In Declarative Pipeline, I can define parameters, environment variables, a scheduled trigger and parallel stages.
+Yes. Declarative Pipeline supports parameters, environment variables, scheduled triggers and parallel stages. For a live interview, I would first show a small build-test-deploy example and explain that a schedule or parallel block can be added only when the project needs it.
 
 ```groovy
 pipeline { // Start the banking service pipeline.
@@ -417,7 +417,7 @@ pipeline { // Start the banking service pipeline.
 } // End the pipeline.
 ```
 
-This example demonstrates the Jenkins syntax. In a real pipeline, I would keep production deployment behind the required approval, credentials and change-control process. The `cron` schedule should also match the application's build requirement; it is not needed for every pipeline.
+This short example shows parameters, an environment variable and the main stages. A schedule can be added with a `cron` trigger, and independent checks can run in a `parallel` block. For a banking payment service, production deployment must remain behind the required approval, credentials and change-control process.
 
 
 # 13. How do you configure Jenkins agents?
