@@ -381,7 +381,7 @@ Yes. A basic Declarative Jenkins pipeline for a Java application can look like t
 ```groovy
 pipeline { // Start the Jenkins pipeline.
     agent any // Use any available Jenkins agent.
-    stages { // Start the stages.
+    stages { // Define the steps in the pipeline.
         stage('Checkout') { // Get the source code.
             steps { checkout scm } // Check out the Git repository.
         } // End Checkout stage.
@@ -450,11 +450,11 @@ Example:
 
 ```groovy
 pipeline {  // Start the Jenkins pipeline.
-    agent any  // Choose where the pipeline runs.
+    agent any  // Use an available Jenkins agent.
 
     stages {  // Start the pipeline stages.
         stage('Build') {  // Name this stage.
-            steps {  // Start the stage steps.
+            steps {  // Run the commands for this stage.
                 echo 'Running on an available Jenkins agent'  // Print a message in the Jenkins log.
             }  // End this Jenkins block.
         }  // End this Jenkins block.
@@ -478,14 +478,14 @@ Example:
 ```groovy
 pipeline { // Start the Jenkins pipeline.
     agent none // Do not assign one agent to the whole pipeline.
-    stages { // Start the stages.
-        stage('Build') { // Build on a Linux agent.
+    stages { // Define the build and image stages.
+        stage('Build') { // Build the Java payment service.
             agent { label 'linux-java' } // Select a Java build agent.
             steps { sh 'mvn clean package' } // Build the application.
         } // End Build stage.
-        stage('Docker') { // Build the container image.
+        stage('Docker') { // Package the payment service as an image.
             agent { label 'docker' } // Select an agent with Docker.
-            steps { sh 'docker build -t sample-app:1.0 .' } // Build the image.
+            steps { sh 'docker build -t payment-api:1.0 .' } // Build the image.
         } // End Docker stage.
     } // End stages.
 } // End pipeline.
@@ -506,7 +506,7 @@ For example, unit tests and static checks can run in parallel if neither depends
 stage('Validation') {  // Name this stage.
     parallel {  // Run these stages at the same time.
         stage('Unit Tests') {  // Name this stage.
-            steps {  // Start the stage steps.
+            steps {  // Run the checks in this stage.
                 sh 'mvn test'  // Run the Java unit tests with Maven.
             }  // End this Jenkins block.
         }  // End this Jenkins block.
