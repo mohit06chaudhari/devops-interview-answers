@@ -302,9 +302,9 @@ configuration for them?
 
 **Suggested answer:**
 
-"I use reusable Terraform modules for common resources and keep environment-specific values such as instance sizes, CIDRs and replica counts in separate configuration. I keep each environment's state isolated, ideally with separate backend keys or separate state storage and access controls.
+"For a multi-environment Terraform design, I would use reusable modules for common resources and keep environment-specific values such as instance sizes, CIDRs and replica counts in separate configuration. Each environment should have isolated state, ideally with separate backend keys or separate state storage and access controls.
 
-For AWS, I would use an S3 remote backend with versioning, encryption, restricted IAM permissions and state locking using the supported S3 lock-file mechanism. Production should have tighter approvals and separate credentials. I run plan and apply as controlled pipeline stages and never commit state files or secret values to Git."
+For AWS, I would use an S3 remote backend with versioning, encryption, restricted IAM permissions and state locking using the supported S3 lock-file mechanism. Production should have tighter approvals and separate credentials. I would run plan and apply as controlled pipeline stages and never commit state files or secret values to Git. My resume confirms Terraform provisioning, but does not specify the exact module/state layout used by my team."
 
 Example state-key layout:
 
