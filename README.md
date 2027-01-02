@@ -4,6 +4,8 @@ Company-wise interview preparation notes based on questions shared from actual i
 
 ## Companies
 
+- [CGI – Interview Experience](CGI/CGI%20experience.md) — DevSecOps, secure CI/CD, Azure identity and Key Vault, IaC, SSDLC, threat modelling, monitoring and client-round preparation.
+- [CBC – Interview Experience](CBC/CBC%20experience.md) — Jenkins CI/CD, Kubernetes RBAC and troubleshooting, Terraform state, SAST release gates, credential exposure and operational automation.
 - [BNI – Interview Experience](BNI/BNI%20experience.md) — SBOM lifecycle, supply-chain security, secrets management, container hardening, IaC scanning and PCI-DSS interview questions.
 - [Antino – Interview Experience 2](Antino/Antino%20experience%202.md) — DevOps / DevSecOps technical interview covering high availability, Kubernetes, CI/CD security, vulnerability management, Terraform drift and DDoS protection.
 - [Accenture – Interview Experience 2](Accenture/Accenture%20experience%202.md) — Four rounds covering DevSecOps, CI/CD, AWS/Azure, Kubernetes, Terraform, security controls and client technical scenarios.
