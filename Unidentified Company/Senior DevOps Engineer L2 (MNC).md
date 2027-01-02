@@ -1,5 +1,13 @@
 # Interview Questions : Unidentified Company – Senior DevOps Engineer L2 (MNC)
 
+## Banking-domain context for interview answers
+
+Frame practical examples around a banking environment: customer and account services, payment or transfer APIs, transaction processing, reconciliation, and dependencies on core-banking or other downstream services. When a scenario involves a payment or transfer, mention transaction integrity, idempotency, safe retries and avoiding duplicate processing.
+
+For security and operations, consider protection of customer, account and transaction data; least-privilege access; managed secrets and encryption; network segmentation; audit trails; approved change windows; tested rollback; high availability and recovery; and monitoring of latency, errors, transaction outcomes, queue delays and database connections.
+
+Use the AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab, Docker, Kubernetes, Helm, Python/Bash and monitoring experience only to the depth supported by V8. The banking-domain context is supplied by the candidate for interview preparation. V8 does not name a bank client, exact application architecture, transaction volumes or compliance scope. Treat unconfirmed implementation details as design examples, not personal achievements.
+
 ## Questions
 
 1. What are your technical skills, project experience and current roles and responsibilities?
@@ -275,14 +283,14 @@ metadata:  # Start the resource details.
   name: backend-service  # Set the resource name.
   namespace: app  # Choose the namespace.
 spec:  # Start the desired configuration.
-  type: ClusterIP  # This line sets the required value.
-  selector:  # This line sets the required value.
-    app: backend  # This line sets the required value.
-  ports:  # This line sets the required value.
-    - name: http  # Add an item to the list.
-      port: 80  # This line sets the required value.
-      targetPort: 8080  # This line sets the required value.
-      protocol: TCP  # This line sets the required value.
+  type: ClusterIP  # Set the value required for this field.
+  selector:  # Set the value required for this field.
+    app: backend  # Set the value required for this field.
+  ports:  # Set the value required for this field.
+    - name: http  # Add this option to the list.
+      port: 80  # Set the value required for this field.
+      targetPort: 8080  # Set the value required for this field.
+      protocol: TCP  # Set the value required for this field.
 ~~~
 
 The selector matches Pods labelled `app: backend`. Clients in the cluster can call `backend-service.app.svc.cluster.local` (or simply `backend-service` from the same namespace).
@@ -507,3 +515,11 @@ The candidate profile is aligned exclusively to the current source-of-truth resu
 11. Kong Gateway OpenID Connect: https://developer.konghq.com/gateway/openid-connect/
 12. Keycloak – Securing applications and services with OpenID Connect: https://www.keycloak.org/securing-apps/oidc-layers
 13. Keycloak Server Administration Guide: https://www.keycloak.org/docs/latest/server_admin/
+
+## Resume and banking-project alignment
+
+Use **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf (V8)** as the only candidate-profile source. The candidate is a **DevOps Engineer with 5+ years of experience**, employed at Tata Consultancy Services (TCS) from April 2021 to present as an **AWS Dev Operations Engineer – Cloud Infrastructure Operations**. The resume lists Pune, India and serving notice period with one month remaining. It confirms B.E. Mechanical Engineering, University of Mumbai (2019), AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
+
+V8 supports AWS infrastructure provisioning and operations; Terraform, CloudFormation and Ansible; Git, Maven, Jenkins and GitLab CI/CD build/deployment workflows for Java, Python and Node.js applications across development, staging, QA and production; Docker, Kubernetes (EKS, GKE and Minikube) and Helm deployment support; Git branching, merging, tagging and release coordination; CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana; Python, Bash and cron; ServiceNow platform development, ITSM operations, AWS security patching, passwordless authentication using managed identities, and AWS IAM/security controls. The resume records monitoring and observability improvements that contributed to a **40% reduction in MTTR**.
+
+The candidate has confirmed that the interview project context is **banking domain**. Use banking scenarios such as payment/account services, transaction processing and reconciliation to explain reliability, secure delivery and incident handling. Do not invent a client name, specific banking architecture, Spring Boot implementation, database platform, PCI-DSS scope, transaction volume, team size, pipeline count or security-tool ownership. Distinguish actual V8-backed work from conceptual knowledge and proposed designs. Linux administration is a supporting capability, not the candidate's primary job title. GCP is listed in skills, but V8 does not state GCP-only years or detailed GCP project responsibilities. Preserve all interviewer questions verbatim.
