@@ -65,7 +65,7 @@ I work with Terraform, CloudFormation, Jenkins, GitLab CI/CD, Docker and Kuberne
 
 **Answer:**
 
-I would add security from source control through deployment:
+For a banking application, such as an account or payment API, I would add security from source control through deployment:
 
 1. Protect source branches and require pull-request reviews.
 2. Scan for exposed secrets before code is merged.
@@ -75,7 +75,7 @@ I would add security from source control through deployment:
 6. Store versioned artifacts in a controlled repository.
 7. Use short-lived deployment credentials and environment approvals.
 8. Deploy through a controlled rollout and run health checks.
-9. Keep pipeline logs and security findings for audit and investigation.
+9. Keep pipeline logs and security findings for audit and investigation, without logging customer data, account numbers or payment credentials.
 
 Critical findings should block release according to policy. Exceptions need approval, an owner and an expiry date. My resume confirms build/deployment workflows and cloud security technologies, but not every named scanning integration.
 
@@ -238,7 +238,7 @@ In a common workflow, Terraform creates the cloud infrastructure and Kubernetes 
 
 I monitor infrastructure, application and service health using metrics, logs and alerts.
 
-My resume lists CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana. I would monitor CPU, memory, disk, network, request latency, error rate, availability and application-specific metrics. Logs help investigate events, while dashboards and alerts help detect issues early.
+My resume lists CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana. For a banking service, I would monitor CPU, memory, disk, request latency, error rate, availability, database connections, queue lag and payment success/failure counts. I would use a correlation or transaction ID to trace a request across services, but never put sensitive customer or card data in logs.
 
 I would also define meaningful thresholds, avoid noisy alerts, and ensure every critical alert has an owner and a runbook.
 
@@ -256,7 +256,7 @@ In simple terms, the SLI is what we measure, the SLO is the target, and the SLA 
 
 **Answer:**
 
-I would select a genuine incident from my TCS assignment and explain it using STAR:
+I would select a genuine incident from my TCS assignment and explain it using STAR. For a banking example, I would choose a real issue affecting an account or payment service, not invent an incident:
 
 - **Situation:** what service was affected and what users or business process were impacted.
 - **Task:** what I was responsible for during the incident.
@@ -332,7 +332,7 @@ Threat Modeling is a structured way to identify how an application or system cou
 
 We look at assets, users, trust boundaries, data flows, entry points and dependencies. Then we identify threats, assess their impact and decide which controls reduce the risk.
 
-For example, for a public API, I would consider unauthorised access, credential theft, injection, data exposure, denial of service and abuse of privileged functions.
+For example, for a banking payment API, I would consider unauthorised transfers, credential theft, request tampering, duplicate payment requests, data exposure, denial of service and misuse of privileged operations.
 
 ### 30. Which threat modeling framework have you used?
 
@@ -360,7 +360,7 @@ Yes, thank you. I would like to understand how security is integrated into the e
 
 **Answer:**
 
-I would first review the finding and understand why the scanner flagged the code or configuration. I would check the affected line, data flow, dependency version and whether the issue is actually exploitable.
+I would first review the finding and understand why the scanner flagged the code or configuration. For a banking payment API, I would check the affected validation logic and data flow, confirm whether transaction or customer data is exposed, and verify whether the issue is actually exploitable.
 
 If it is genuine, I would raise a remediation task and work with the owner to fix it. If it is a false positive, I would collect evidence, document the reason and request approval from the security owner before suppressing it.
 
@@ -370,14 +370,14 @@ I would keep suppressions narrow and traceable, with an owner and review date. I
 
 **Answer:**
 
-My documented experience is strongest in AWS infrastructure operations and production application delivery. I can explain how security controls fit into the real workflows I support:
+My documented experience is strongest in AWS infrastructure operations and production application delivery. In the banking-domain context, I can explain how security controls fit into account or payment service workflows:
 
 - **Access security:** use IAM roles, least privilege and MFA rather than shared credentials.
 - **Secret handling:** keep credentials out of source code and use Secrets Manager and KMS with controlled access.
 - **Infrastructure changes:** use Terraform or CloudFormation with review and controlled deployment.
 - **Application delivery:** use Git, Maven, Jenkins and GitLab workflows with validation and approvals.
 - **Container security:** use trusted images, non-root execution, restricted permissions and vulnerability checks as part of a secure design.
-- **Monitoring:** use CloudWatch, Prometheus, Grafana and log tools to detect operational issues and investigate events.
+- **Monitoring:** use CloudWatch, Prometheus, Grafana and log tools to detect service issues, transaction failures, latency spikes and downstream dependency problems.
 
 My V8 resume documents monitoring and observability improvements that reduced MTTR by 40%. I would use a real incident or change example from my assignment to explain the exact situation, actions and result. I would not claim a named scanner integration or dedicated DevSecOps programme that is not supported by my resume.
 
