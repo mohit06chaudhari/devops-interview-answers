@@ -201,7 +201,7 @@ In simple terms: **Trivy helps generate and scan; Dependency-Track helps manage 
 
 **Answer:**
 
-I would avoid keeping the password in the Dockerfile, source code, image layer or plain-text configuration file.
+I would avoid keeping the password in the Dockerfile, source code, image layer or plain-text configuration file. V8 also documents my support for passwordless authentication using managed identities, which helps avoid static credentials where the target service supports it.
 
 My preferred options are:
 
