@@ -276,28 +276,28 @@ The pipeline checks out the source code, builds it, runs tests and creates the p
 
 ### Answer
 
-A basic Deployment YAML with three Nginx replicas would be:
+A simple Deployment YAML with two replicas of a banking payment API would be:
 
 ~~~yaml
 apiVersion: apps/v1  # Use the apps API.
 kind: Deployment  # Create a Deployment.
 metadata:  # Set Deployment details.
-  name: nginx-deployment  # Name this Deployment.
+  name: payment-api  # Name the payment API Deployment.
 spec:  # Set the desired state.
-  replicas: 3  # Run three Pods.
+  replicas: 2  # Run two payment API Pods.
   selector:  # Select the Pods managed by this Deployment.
     matchLabels:  # Match the label below.
-      app: nginx  # Use app=nginx.
+      app: payment-api  # Identify payment API Pods.
   template:  # Define each Pod.
     metadata:  # Set Pod details.
       labels:  # Add a Pod label.
-        app: nginx  # Match the selector above.
+        app: payment-api  # Match the Deployment selector.
     spec:  # Set container details.
       containers:  # List the containers.
-        - name: nginx  # Name the container.
-          image: nginx  # Use the Nginx image.
+        - name: payment-api  # Name the application container.
+          image: payment-api:v1.0.0  # Use a versioned payment API image.
           ports:  # List container ports.
-            - containerPort: 80  # Nginx listens on port 80.
+            - containerPort: 8080  # The payment API listens on port 8080.
 ~~~
 
 **Line-by-line explanation:**
@@ -305,7 +305,7 @@ spec:  # Set the desired state.
 - `apiVersion`: tells Kubernetes which API version to use.
 - `kind`: tells Kubernetes that we want to create a Deployment.
 - `metadata.name`: gives the Deployment its name.
-- `spec.replicas`: tells Kubernetes to run three Pods.
+- `spec.replicas`: tells Kubernetes to run two payment API Pods.
 - `selector.matchLabels`: tells the Deployment how to identify its Pods.
 - `template`: defines how the Pods should be created.
 - `template.metadata.labels`: adds the label to each new Pod.
