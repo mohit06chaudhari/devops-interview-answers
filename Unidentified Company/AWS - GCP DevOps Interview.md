@@ -139,9 +139,9 @@ For a public application, I normally expose HTTPS on 443, attach an ACM certific
 
 **Suggested answer:**
 
-"First, I would confirm the impact and whether the problem is actually the load balancer or the targets behind it. I would check the AWS Health Dashboard, load balancer state, listener rules, target-group health, recent deployments and CloudWatch metrics.
+"For a public banking API, I would first confirm whether customer login, account enquiry or payment requests are affected, and whether the problem is the load balancer or the targets behind it. I would check the AWS Health Dashboard, load balancer state, listener rules, target-group health, recent deployments and CloudWatch metrics.
 
-Then I would test the load balancer DNS name and the application targets directly from an approved network path. I would review security groups, network ACLs, subnet routes, target health-check path and port, certificates and recent configuration changes. If the targets are unhealthy, I would focus on the application or target connectivity; if the load balancer resource itself is impaired, I would follow the AWS service-recovery process and fail over using the approved DNS or architecture design."
+Then I would test the load balancer DNS name and the payment API targets directly from an approved network path. I would review security groups, network ACLs, subnet routes, target health-check path and port, certificates and recent configuration changes. After recovery, I would validate the API with an approved test transaction and check that no in-flight request is retried blindly. If the targets are unhealthy, I would focus on the application or target connectivity; if the load balancer resource itself is impaired, I would follow the AWS service-recovery process and fail over using the approved DNS or architecture design."
 
 **First diagnostic split:**
 - Load balancer state and AWS service health.
@@ -171,7 +171,7 @@ For operations, I use CloudWatch for monitoring, EBS and S3 for storage and back
 
 **Suggested answer:**
 
-"Amazon Route 53 is AWS's highly available and scalable DNS service. It can register domains, host public or private DNS zones and route user traffic using policies such as simple, weighted, latency-based, failover and geolocation routing.
+"Amazon Route 53 is AWS's highly available and scalable DNS service. For a banking customer or payment API, it can host the public DNS name and route traffic to the approved load balancer. It supports policies such as simple, weighted, latency-based, failover and geolocation routing.
 
 Common record types include A, AAAA, CNAME, MX, NS, SOA, TXT, SRV, PTR, CAA and NAPTR. Route 53 also supports Alias records, which are AWS-specific and can point to supported AWS resources such as load balancers and CloudFront distributions. Alias records can be used at the zone apex, unlike a standard CNAME."
 
