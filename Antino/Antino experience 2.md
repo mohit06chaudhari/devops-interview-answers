@@ -1,6 +1,6 @@
 # Antino – Interview Experience 2
 
-> **Preparation note:** Round 1 contains the exact 22 questions supplied. Their wording is preserved. Round 2 was attended using an office laptop, so exact questions were not recorded; the topic list is preserved as topics and is not converted into invented interviewer questions. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. Architecture and security designs are presented as interview approaches, not as claims of implementation unless confirmed by the resume.
+> **Preparation note:** Round 1 contains the exact 22 questions supplied. Their wording is preserved. Round 2 was attended using an office laptop, so exact questions were not recorded; the topic list is preserved as topics and is not converted into invented interviewer questions. Candidate-specific answers are aligned to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. Architecture and security designs are presented as interview approaches, not as claims of implementation unless confirmed by the resume.
 
 ## Candidate profile to use
 
@@ -376,7 +376,7 @@ Start with **kubectl get** and **kubectl describe** to understand resource statu
 
 ## Final interview reminders
 
-1. Keep your introduction consistent with V7: DevOps Engineer with 5+ years of experience, TCS, AWS Dev Operations Engineer in Cloud Infrastructure Operations.
+1. Keep your introduction consistent with V8: DevOps Engineer with 5+ years of experience, TCS, AWS Dev Operations Engineer in Cloud Infrastructure Operations.
 2. AWS is your strongest documented cloud platform. Use AWS examples for architecture and IAM questions.
 3. Do not claim hands-on implementation of SonarQube, Checkmarx, Semgrep, Trivy, Jaeger, OpenTelemetry or a formal SBOM platform unless you have actually used them.
 4. For scenario questions, explain the sequence clearly: understand impact, contain risk, investigate with evidence, communicate, restore service, validate and prevent recurrence.
@@ -387,4 +387,4 @@ Start with **kubectl get** and **kubectl describe** to understand resource statu
 
 ---
 
-**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not confirm hands-on use of the security scanners and tracing tools discussed in this guide, nor does it name a client or specific project. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
+**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not confirm hands-on use of the security scanners and tracing tools discussed in this guide, nor does it name a client or specific project. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
