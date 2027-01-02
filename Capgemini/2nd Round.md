@@ -607,71 +607,53 @@ I would create a backend Deployment and expose it through a ClusterIP Service. T
 
 The frontend can use the backend Service DNS name. If the requirement is to delay frontend container startup until the backend is ready, I can add an init container that checks the backend readiness endpoint.
 
-### Backend Deployment
+### Payment API Deployment
 
-```yaml
-# Create two backend Pods.
+~~~yaml
+# Create two payment API Pods.
 apiVersion: apps/v1 # Use the Deployment API.
-kind: Deployment # Create a Deployment.
-metadata: # Set Deployment details.
-  name: backend # Name the Deployment.
-spec: # Set the desired state.
-  replicas: 2 # Run two backend Pods.
-  selector: # Select Pods by label.
-    matchLabels: # Match this label.
-      app: backend # Use the backend label.
+kind: Deployment # Manage the payment API Pods.
+metadata: # Set the Deployment details.
+  name: payment-api # Name the Deployment.
+  namespace: banking # Keep it in the banking namespace.
+spec: # Define the desired state.
+  replicas: 2 # Run two copies of the service.
+  selector: # Select the Pods managed by this Deployment.
+    matchLabels: # Match the Pod label.
+      app: payment-api # Identify payment API Pods.
   template: # Define each Pod.
     metadata: # Set Pod labels.
-      labels: # Add the label.
-        app: backend # Match the selector.
-    spec: # Define the container.
-      containers: # List containers.
-        - name: backend # Name the container.
-          image: <backend-image> # Use the backend image.
-          ports: # List container ports.
-            - containerPort: 8080 # App listens on port 8080.
-```
+      labels: # Add the label used by the Service.
+        app: payment-api # Mark this as a payment API Pod.
+    spec: # Define the Pod containers.
+      containers: # List the containers.
+        - name: payment-api # Name the application container.
+          image: payment-api:v1.0.0 # Use a versioned application image.
+          ports: # Declare the application port.
+            - containerPort: 8080 # The service listens on port 8080.
+~~~
 
-### Backend Service
+### Payment API Service
 
-```yaml
-# Give backend Pods one stable Service name.
+~~~yaml
+# Give the payment API Pods one stable network name.
 apiVersion: v1 # Use the core Kubernetes API.
 kind: Service # Create a Service.
-metadata: # Set Service details.
-  name: backend-service # Name the Service.
-spec: # Set Service behaviour.
-  selector: # Find backend Pods.
-    app: backend # Match the backend label.
-  ports: # Set the Service port.
+metadata: # Set the Service details.
+  name: payment-service # Name the stable endpoint.
+  namespace: banking # Keep it in the banking namespace.
+spec: # Define Service routing.
+  type: ClusterIP # Keep the Service internal.
+  selector: # Select payment API Pods.
+    app: payment-api # Match the Deployment label.
+  ports: # Define the Service port.
     - port: 80 # Other Pods connect to port 80.
-      targetPort: 8080 # Forward traffic to the app.
-```
+      targetPort: 8080 # Forward traffic to the application.
+~~~
 
-### Frontend Deployment and Service
+### Frontend
 
-```yaml
-# Create two frontend Pods.
-apiVersion: apps/v1 # Use the Deployment API.
-kind: Deployment # Create a Deployment.
-metadata: # Set Deployment details.
-  name: frontend # Name the Deployment.
-spec: # Set the desired state.
-  replicas: 2 # Run two copies of the app.
-  selector: # Select the frontend Pods.
-    matchLabels: # Match Pods by label.
-      app: frontend # Use the frontend label.
-  template: # Define each Pod.
-    metadata: # Set Pod labels.
-      labels: # Add the label.
-        app: frontend # Match the selector above.
-    spec: # Define the container.
-      containers: # List containers.
-        - name: frontend # Name the container.
-          image: <frontend-image> # Use the frontend image.
-          ports: # List container ports.
-            - containerPort: 80 # Frontend listens on port 80.
-```
+The customer-facing frontend has its own Deployment and calls the backend using `http://payment-service`. It does not need to know the individual Pod IP addresses. The frontend Deployment follows the same simple pattern, using its own name and label.
 
 ### Explanation
 
