@@ -45,7 +45,7 @@ Systems Manager Session Manager. How would you retrieve access to the instance?
 
 **Suggested answer:**
 
-"I have 5+ years of overall DevOps and cloud infrastructure experience, mainly in AWS. My AWS work includes EC2, VPC, IAM, S3, EBS, EKS, ECS, Auto Scaling, load balancing, Route 53 and CloudWatch. GCP is also listed in my V7 technical skills, but the resume does not give a separate GCP-only duration or describe specific GCP project responsibilities.
+"I have 5+ years of overall DevOps and cloud infrastructure experience, mainly in AWS. My AWS work includes EC2, VPC, IAM, S3, EBS, EKS, ECS, Auto Scaling, load balancing, Route 53 and CloudWatch. GCP is also listed in my V8 technical skills, but the resume does not give a separate GCP-only duration or describe specific GCP project responsibilities.
 
 I would confirm the exact time spent on each cloud from my project records rather than count all my DevOps experience as AWS or GCP experience."
 
@@ -53,7 +53,7 @@ I would confirm the exact time spent on each cloud from my project records rathe
 
 **Suggested answer:**
 
-"My V7 resume lists GCP as a cloud-platform skill, but it does not describe specific GCP project responsibilities. I would not claim that I administered particular GCP resources based on the resume alone.
+"My V8 resume lists GCP as a cloud-platform skill, but it does not describe specific GCP project responsibilities. I would not claim that I administered particular GCP resources based on the resume alone.
 
 I understand the main GCP building blocks, including projects, IAM, VPC networks, regional subnets, Compute Engine and GKE. I would explain any hands-on work only if I can confirm the exact tasks and project from my records."
 
@@ -181,7 +181,7 @@ Common record types include A, AAAA, CNAME, MX, NS, SOA, TXT, SRV, PTR, CAA and 
 
 # Resume Alignment and Accuracy Notes
 
-The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
+The candidate profile is aligned exclusively to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**: **DevOps Engineer** with 5+ years of experience; TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations; Pune, India; serving notice period with one month remaining; B.E. Mechanical Engineering, University of Mumbai, 2019; AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals. The resume supports AWS infrastructure operations, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. Linux administration is a supporting skill, not the candidate’s primary job title. GCP is listed in the skills section, but the resume does not state GCP-only years or give detailed GCP project responsibilities. The resume does not name a client or a specific project. Do not claim tools, implementation details, project metrics or ownership that the resume does not support. Preserve each interviewer question exactly as provided.
 # Technical References
 
 1. AWS – Elastic Load Balancing types: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
