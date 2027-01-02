@@ -193,18 +193,18 @@ A Jenkinsfile can use either **Declarative Pipeline** or **Scripted Pipeline** s
 
 ### Answer
 
-A typical Jenkins CI/CD flow for a Java application is:
+For a banking example, a Jenkins pipeline for a Java account or payment service would look like this:
 
 1. **Developer commits code:** The developer pushes code to Git.
 2. **Pipeline starts:** A webhook or configured trigger starts Jenkins.
 3. **Checkout:** Jenkins downloads the latest code from the repository.
-4. **Build:** Maven compiles the application and downloads dependencies.
-5. **Test:** Jenkins runs unit tests and publishes the results.
+4. **Build:** Maven compiles the service and downloads its dependencies.
+5. **Test:** Jenkins runs unit tests for the service logic and publishes the results.
 6. **Quality checks:** The pipeline can run code-quality and security checks if configured.
 7. **Package:** Jenkins creates the application artifact.
 8. **Docker image:** If the application is containerized, Jenkins builds the Docker image and pushes it to the approved registry.
 9. **Deploy:** Jenkins or the deployment tool deploys the application to the target environment.
-10. **Validation:** The team checks application health and performs smoke testing.
+10. **Validation:** The team checks application health and runs an approved test flow, without using real customer funds.
 
 For production, I would include the required approval and change process before deployment.
 
