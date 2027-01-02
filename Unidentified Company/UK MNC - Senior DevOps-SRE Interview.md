@@ -377,7 +377,7 @@ I have worked with these tools across application delivery workflows, but I woul
 
 ### Answer
 
-For a Java application, the flow starts when a developer pushes code to Git and raises a pull request. The pipeline checks out the approved source and runs the build using Maven.
+For a banking Java service, such as an account or payment API, the flow starts when a developer pushes code to Git and raises a pull request. The pipeline checks out the approved source and runs the build using Maven.
 
 The stages are:
 
@@ -388,7 +388,7 @@ The stages are:
 5. **Package:** Build a Docker image using the application artifact.
 6. **Publish:** Tag the image with a unique version or commit ID and push it to the approved container registry.
 7. **Deploy:** Deploy to the target environment using Kubernetes and Helm, following the project's release process.
-8. **Validate:** Check rollout status, Pod readiness, service health and application response.
+8. **Validate:** Check rollout status, Pod readiness, service health and the approved banking test flow.
 9. **Promote:** After approval and validation, promote the same version through the next environment.
 
 In a production environment, I would also include credentials management, approval gates, release records, rollback steps and notifications.
@@ -542,17 +542,17 @@ The right choice depends on whether the requirement is Layer 4 or Layer 7 routin
 
 ### Answer
 
-I would avoid marking an endpoint healthy based only on whether its port is open. I would check the application readiness and the dependencies that are important for serving requests.
+I would avoid marking a banking payment endpoint healthy based only on whether its port is open. I would check the application readiness and the dependencies needed to serve account or payment requests.
 
 A good design is to expose an application readiness endpoint, such as /readyz. The application endpoint can verify the required dependencies, for example:
 
 - Application process is running and able to serve requests.
 - Database connection is available.
 - Required cache or messaging dependency is reachable, if the application needs it.
-- Required downstream service is responding.
+- Required downstream banking service is responding.
 - The application is not in a maintenance or startup state.
 
-The readiness endpoint should return success only when all mandatory checks pass. If any mandatory dependency fails, it should return an unhealthy status.
+The readiness endpoint should return success only when all mandatory checks pass. If the payment service cannot reach its required database or downstream dependency, it should return an unhealthy status. A health check should not create a real payment; transaction validation should use a separate approved test flow.
 
 I would keep liveness and readiness separate. Liveness should answer whether the process needs to be restarted; readiness should answer whether it should receive traffic. I would not make a temporary downstream issue cause unnecessary process restarts.
 
