@@ -418,11 +418,11 @@ I would replace the API key and site with the values provided by the organizatio
 A simple command-line installation example, from an elevated Command Prompt or PowerShell, is:
 
 ~~~powershell
-# Install the Datadog Agent using the organization's API key
-msiexec /qn /i datadog-agent-7-latest.amd64.msi APIKEY="YOUR_API_KEY" SITE="datadoghq.com"  # Set a value used by the script.
+# Install the Datadog Agent from the approved MSI package.
+msiexec /qn /i datadog-agent-7-latest.amd64.msi SITE="datadoghq.com"  # Use the approved deployment configuration for the API key.
 ~~~
 
-The installer file should be downloaded first, and the command should be run with administrator permissions.
+The installer file should be downloaded first, and the command should be run with administrator permissions. The API key should be injected by the approved secure deployment process, not typed into the command line or saved in shell history.
 
 # 16. Have you worked with Helm charts? What is a Helm chart?
 
