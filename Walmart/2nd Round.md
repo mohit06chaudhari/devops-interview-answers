@@ -143,7 +143,7 @@ I am currently serving my notice period, and my latest resume states that approx
 
 My day-to-day work is focused on AWS DevOps and cloud infrastructure operations. I support AWS infrastructure provisioning and operations, including compute, networking, identity and storage services. I work with Terraform and CloudFormation for infrastructure changes, and support application build and deployment workflows using Git, Maven, Jenkins and GitLab CI/CD. I also support Docker and Kubernetes deployments with Helm, monitor infrastructure and applications with CloudWatch, Prometheus, Grafana and Nagios, and use Bash, Python and cron for system-administration automation.
 
-From an operations perspective, I handle infrastructure incidents, service requests and change tickets through ServiceNow and JIRA. I review the impact and priority, check system and application health, investigate logs and monitoring data, carry out approved actions, coordinate with Development and QA when needed, and record the validation result before closing the ticket.
+From an operations perspective, I handle infrastructure incidents, service requests and change tickets through ServiceNow and JIRA. My V8 resume also includes ServiceNow platform development. I review the impact and priority, check system and application health, investigate logs and monitoring data, carry out approved actions, coordinate with Development and QA when needed, and record the validation result before closing the ticket.
 
 *This answer describes the responsibilities listed in the current resume; it does not assume a named client or project.*
 
