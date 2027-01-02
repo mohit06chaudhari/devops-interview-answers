@@ -383,9 +383,11 @@ For an application dashboard, I would include CPU, memory, disk, request count, 
 
 ### Answer
 
+**Note:** Datadog is not listed in V8 as a monitoring tool I have used. The steps below explain the installation approach; I would not claim production Datadog administration unless I have separately confirmed that experience.
+
 **On Linux:**
 
-1. Get the Datadog API key and confirm the correct Datadog site.
+1. Get the Datadog API key through the approved secure process and confirm the correct Datadog site.
 2. Open a terminal with the required administrator/root permissions.
 3. Run the official Datadog Agent installation command.
 4. Verify that the Agent service is running.
