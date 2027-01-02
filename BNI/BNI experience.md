@@ -1,6 +1,6 @@
 # BNI – Interview Experience
 
-> **Preparation note:** All 34 Round 1 questions below are preserved verbatim from the supplied notes. Answers are aligned to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The resume confirms AWS infrastructure operations, cloud security-related services, CI/CD workflows, Terraform, containers and monitoring. It does not document hands-on ownership of an SBOM programme, a named SBOM generator, HashiCorp Vault, IaC scanning tools or PCI-DSS compliance. Those topics are explained as technical knowledge and recommended designs, not represented as personal implementation.
+> **Preparation note:** All 34 Round 1 questions below are preserved verbatim from the supplied notes. Answers are aligned to the current source-of-truth resume, **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The resume confirms AWS infrastructure operations, cloud security-related services, CI/CD workflows, Terraform, containers and monitoring. It does not document hands-on ownership of an SBOM programme, a named SBOM generator, HashiCorp Vault, IaC scanning tools or PCI-DSS compliance. Those topics are explained as technical knowledge and recommended designs, not represented as personal implementation.
 
 ## Candidate profile to use
 
@@ -11,7 +11,7 @@
 - **Monitoring and logs listed:** CloudWatch, Prometheus, Grafana, Nagios, Splunk and Kibana.
 - **Automation / operating systems:** Python, Bash, cron, RHEL, SUSE, CentOS 7, Ubuntu, Solaris and HP-UX.
 - **Certifications:** AWS Certified Solutions Architect – Associate (SAA-C03) exam cleared on 21 November 2026, RHCSA and Microsoft Azure Fundamentals.
-- **Important boundaries:** V7 does not name an SBOM generator, SCA platform, IaC scanner, Vault implementation, PCI-DSS assessment or ownership of PCI controls. It does not name a client or specific project. Do not claim hands-on work with tools such as Trivy, Syft, Dependency-Track, Sonatype Lifecycle, HashiCorp Vault, Checkov or tfsec unless that experience is independently true.
+- **Important boundaries:** V8 does not name an SBOM generator, SCA platform, IaC scanner, Vault implementation, PCI-DSS assessment or ownership of PCI controls. It does not name a client or specific project. Do not claim hands-on work with tools such as Trivy, Syft, Dependency-Track, Sonatype Lifecycle, HashiCorp Vault, Checkov or tfsec unless that experience is independently true.
 
 ---
 
@@ -126,7 +126,7 @@ The retention period must be defined by organisational policy, contracts and app
 
 **Answer:**
 
-My current V7 resume does not identify a primary SBOM generation tool, so I should not claim one as hands-on experience.
+My current V8 resume does not identify a primary SBOM generation tool, so I should not claim one as hands-on experience.
 
 For a practical open-source design, I would consider Trivy or Syft to generate an SBOM in CycloneDX or SPDX format, then use Dependency-Track to manage the component inventory and continuously analyse risk. The choice depends on the build ecosystem and organisation's requirements.
 
@@ -296,7 +296,7 @@ I would validate the setting by checking the process user inside the running con
 
 **Answer:**
 
-My V7 resume confirms Terraform, CloudFormation and Ansible, but it does not name a dedicated IaC security scanner such as Checkov or tfsec. I should not claim hands-on use of a scanner that is not documented.
+My V8 resume confirms Terraform, CloudFormation and Ansible, but it does not name a dedicated IaC security scanner such as Checkov or tfsec. I should not claim hands-on use of a scanner that is not documented.
 
 I understand the purpose and where it fits: scan infrastructure definitions during pull requests, identify insecure configurations before deployment and block serious policy violations. If asked about my actual work, I would explain the Terraform validation and review activities I performed and clearly separate them from dedicated security scanning.
 
@@ -343,7 +343,7 @@ For example, a Terraform security group allowing SSH from anywhere or an S3 buck
 
 **Answer:**
 
-I would first clarify my exact role. My current V7 resume does not document direct PCI-DSS control ownership or a PCI assessment role, so I should only claim activities I actually performed in an in-scope environment.
+I would first clarify my exact role. My current V8 resume does not document direct PCI-DSS control ownership or a PCI assessment role, so I should only claim activities I actually performed in an in-scope environment.
 
 A practical operating rhythm could look like this:
 
@@ -447,7 +447,7 @@ These are the principal requirement headings; each includes more detailed requir
 
 **Answer:**
 
-My V7 resume does not document direct PCI-DSS assessment ownership or responsibility for implementing all 12 requirements. It does confirm related infrastructure and security experience, including AWS IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF, Security Hub, S3 access controls, monitoring, infrastructure operations and CI/CD workflows.
+My V8 resume does not document direct PCI-DSS assessment ownership or responsibility for implementing all 12 requirements. It does confirm related infrastructure and security experience, including AWS IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF, Security Hub, S3 access controls, monitoring, infrastructure operations and CI/CD workflows.
 
 I would explain the specific controls I actually supported, such as access management, infrastructure changes, monitoring or security-related operations, only where they were genuinely part of my assignment. I would not claim that I led PCI-DSS compliance, worked directly with a QSA or owned the full audit unless that is true.
 
@@ -472,8 +472,8 @@ The exact applicability, evidence and testing method must be confirmed against t
 
 ## Final interview reminders
 
-1. Keep your introduction consistent with V7: DevOps Engineer with 5+ years of experience, TCS, AWS Dev Operations Engineer in Cloud Infrastructure Operations.
-2. Do not invent an SBOM generator, SCA platform, IaC scanner, Vault implementation or PCI-DSS ownership. V7 does not identify those as hands-on tools or responsibilities.
+1. Keep your introduction consistent with V8: DevOps Engineer with 5+ years of experience, TCS, AWS Dev Operations Engineer in Cloud Infrastructure Operations.
+2. Do not invent an SBOM generator, SCA platform, IaC scanner, Vault implementation or PCI-DSS ownership. V8 does not identify those as hands-on tools or responsibilities.
 3. Explain SBOM as the inventory, Trivy as a generator/scanner, and Dependency-Track as a portfolio and continuous component-analysis platform.
 4. Remember that a secrets manager protects storage and delivery, but a privileged user may still access a secret exposed to a running process. Dynamic credentials or workload identity are stronger than long-lived passwords.
 5. IaC scanning checks configuration before deployment. It does not by itself prove that deployed resources remain secure.
@@ -496,4 +496,4 @@ The exact applicability, evidence and testing method must be confirmed against t
 
 ---
 
-**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(7).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not name a client or specific project and does not document a primary SBOM tool, named IaC scanner, Vault implementation or PCI-DSS compliance ownership. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
+**Candidate profile source of truth:** This guide is aligned exclusively to **DevOps_SRE_Engineer_Mohit_Chaudhari(8).pdf**. The candidate is a DevOps Engineer with 5+ years of experience and is employed at TCS (April 2021–Present) as an AWS Dev Operations Engineer in Cloud Infrastructure Operations. The resume lists Pune, India and serving notice period with one month remaining. It confirms AWS, Terraform, CloudFormation, Ansible, Jenkins, GitLab CI/CD, Git/GitHub/GitHub Actions, Docker, Kubernetes (EKS, GKE, Minikube), Helm, monitoring, Python and Bash. V8 also documents ServiceNow platform development, AWS security patching and passwordless authentication using managed identities. It lists IAM, least privilege, MFA, Secrets Manager, KMS, GuardDuty, WAF and Security Hub. It does not name a client or specific project and does not document a primary SBOM tool, named IaC scanner, Vault implementation or PCI-DSS compliance ownership. Linux administration is a supporting skill, not the candidate's primary job title. Preserve interviewer questions verbatim and distinguish verified experience from conceptual knowledge or suggested designs.
