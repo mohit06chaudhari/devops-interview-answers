@@ -4,6 +4,7 @@ Company-wise interview preparation notes based on questions shared from actual i
 
 ## Companies
 
+- [BNI – Interview Experience](BNI/BNI%20experience.md) — SBOM lifecycle, supply-chain security, secrets management, container hardening, IaC scanning and PCI-DSS interview questions.
 - [Antino – Interview Experience 2](Antino/Antino%20experience%202.md) — DevOps / DevSecOps technical interview covering high availability, Kubernetes, CI/CD security, vulnerability management, Terraform drift and DDoS protection.
 - [Accenture – Interview Experience 2](Accenture/Accenture%20experience%202.md) — Four rounds covering DevSecOps, CI/CD, AWS/Azure, Kubernetes, Terraform, security controls and client technical scenarios.
 - [Barclays](Barclays/1st%20Round.md) — First-round questions and structured interview answers.
